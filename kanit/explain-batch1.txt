@@ -69,7 +69,7 @@ Condition : isnotnull(sensor_id#1591)
 
 (7) BroadcastExchange
 Input [2]: [sensor_id#1591, model#1593]
-Arguments: HashedRelationBroadcastMode(List(input[0, string, false]),false), [plan_id=3554]
+Arguments: HashedRelationBroadcastMode(List(input[0, string, false]),false), [plan_id=3537]
 
 (8) BroadcastQueryStage
 Output [2]: [sensor_id#1591, model#1593]
@@ -94,7 +94,7 @@ Results [5]: [model#1593, count#2242L, sum#2243L, sum#2244L, sum#2245L]
 
 (12) Exchange
 Input [5]: [model#1593, count#2242L, sum#2243L, sum#2244L, sum#2245L]
-Arguments: hashpartitioning(model#1593, 8), ENSURE_REQUIREMENTS, [plan_id=3628]
+Arguments: hashpartitioning(model#1593, 8), ENSURE_REQUIREMENTS, [plan_id=3611]
 
 (13) ShuffleQueryStage
 Output [5]: [model#1593, count#2242L, sum#2243L, sum#2244L, sum#2245L]
@@ -117,7 +117,7 @@ Input [5]: [model#1593, toplam_kayit#2124L, sicaklik_anomali_sayisi#2126L, titre
 
 (17) Exchange
 Input [6]: [model#1593, toplam_kayit#2124L, sicaklik_anomali_sayisi#2126L, titresim_anomali_sayisi#2128L, toplam_anomali#2130L, anomali_orani#2136]
-Arguments: rangepartitioning(anomali_orani#2136 DESC NULLS LAST, 8), ENSURE_REQUIREMENTS, [plan_id=3673]
+Arguments: rangepartitioning(anomali_orani#2136 DESC NULLS LAST, 8), ENSURE_REQUIREMENTS, [plan_id=3656]
 
 (18) ShuffleQueryStage
 Output [6]: [model#1593, toplam_kayit#2124L, sicaklik_anomali_sayisi#2126L, titresim_anomali_sayisi#2128L, toplam_anomali#2130L, anomali_orani#2136]
@@ -145,7 +145,7 @@ Condition : isnotnull(sensor_id#1591)
 
 (24) BroadcastExchange
 Input [2]: [sensor_id#1591, model#1593]
-Arguments: HashedRelationBroadcastMode(List(input[0, string, false]),false), [plan_id=3517]
+Arguments: HashedRelationBroadcastMode(List(input[0, string, false]),false), [plan_id=3500]
 
 (25) BroadcastHashJoin
 Left keys [1]: [sensor_id#1561]
@@ -166,7 +166,7 @@ Results [5]: [model#1593, count#2242L, sum#2243L, sum#2244L, sum#2245L]
 
 (28) Exchange
 Input [5]: [model#1593, count#2242L, sum#2243L, sum#2244L, sum#2245L]
-Arguments: hashpartitioning(model#1593, 8), ENSURE_REQUIREMENTS, [plan_id=3522]
+Arguments: hashpartitioning(model#1593, 8), ENSURE_REQUIREMENTS, [plan_id=3505]
 
 (29) HashAggregate
 Input [5]: [model#1593, count#2242L, sum#2243L, sum#2244L, sum#2245L]
@@ -181,7 +181,7 @@ Input [5]: [model#1593, toplam_kayit#2124L, sicaklik_anomali_sayisi#2126L, titre
 
 (31) Exchange
 Input [6]: [model#1593, toplam_kayit#2124L, sicaklik_anomali_sayisi#2126L, titresim_anomali_sayisi#2128L, toplam_anomali#2130L, anomali_orani#2136]
-Arguments: rangepartitioning(anomali_orani#2136 DESC NULLS LAST, 8), ENSURE_REQUIREMENTS, [plan_id=3526]
+Arguments: rangepartitioning(anomali_orani#2136 DESC NULLS LAST, 8), ENSURE_REQUIREMENTS, [plan_id=3509]
 
 (32) Sort
 Input [6]: [model#1593, toplam_kayit#2124L, sicaklik_anomali_sayisi#2126L, titresim_anomali_sayisi#2128L, toplam_anomali#2130L, anomali_orani#2136]

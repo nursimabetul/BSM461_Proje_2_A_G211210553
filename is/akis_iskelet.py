@@ -9,6 +9,7 @@ Varsayılan hâliyle her 1 dakikalık pencerede anahtar başına olay sayısın�
 "TODO" yerlerini doldurmanız ve kararlarınızı raporda gerekçelendirmeniz beklenir.
 Bağlantılı haftalar: H3 (idempotentlik) · H10 (Kafka, ofset, teslim) · H11 (pencere, watermark, garanti)
 """
+
 import argparse
 from pyspark.sql import SparkSession, functions as F, types as T
 
@@ -32,41 +33,223 @@ SEMA = {
 spark = SparkSession.builder.appName(f"akis-{a.sablon}").getOrCreate()
 spark.sparkContext.setLogLevel("WARN")
 
+
 # ── 1. Kafka'dan oku ───────────────────────────────────────────────────────
-# TODO (H10): startingOffsets "latest" mi "earliest" mi? İş yeniden başlarsa nereden devam eder?
+
 ham = (spark.readStream.format("kafka")
        .option("kafka.bootstrap.servers", "kafka:29092")
        .option("subscribe", KONU)
        .option("startingOffsets", "latest")
        .load())
 
-olaylar = (ham.select(F.from_json(F.col("value").cast("string"), SEMA).alias("o"),
-                      F.col("timestamp").alias("islem_zamani"))     # Kafka'ya ulaştığı an
-              .select("o.*", "islem_zamani")
-              .withColumn("olay_zamani", F.to_timestamp("olay_zamani")))   # olayın gerçekte olduğu an
 
-# ── 2. Pencere ve watermark ────────────────────────────────────────────────
-# TODO (H11): watermark süresini seçin ve gerekçelendirin. Üretici olayların ~%5'ini 1–10 dakika
-#             GEÇ gönderiyor. 2 dakikalık watermark bunların ne kadarını kaçırır? Ölçün.
-# TODO (H11): pencere türü (sabit / kayan / oturum) ve boyutu sizin sorunuza uygun mu?
-# TODO (H10–H11): üretici bazı olayları İKİ KEZ gönderiyor. Sayımınız bundan etkileniyor mu?
-#                 Nasıl önlersiniz (dropDuplicates + watermark, idempotent yazma)?
-pencereli = (olaylar
-             .withWatermark("olay_zamani", "2 minutes")
-             .groupBy(F.window("olay_zamani", "1 minute"), F.col(ANAHTAR))
-             .agg(F.count("*").alias("olay_sayisi")))
+# ── 2. JSON ayrıştırma ve veri doğrulama ──────────────────────────────────
 
-# ── 3. Çıktı ───────────────────────────────────────────────────────────────
-# TODO (H11): "konsol" yalnızca geliştirme içindir. Gerçek çıktınız nereye gidiyor (S3/Delta, ES,
-#             servis deposu)? Teslim garantiniz ne: en az bir kez mi, tam bir kez mi? Neden?
+olaylar = (
+    ham.select(
+        F.from_json(
+            F.col("value").cast("string"),
+            SEMA
+        ).alias("o")
+    )
+    .select("o.*")
+    .withColumn("olay_zamani", F.to_timestamp("olay_zamani"))
+    .withColumn("islem_zamani", F.current_timestamp())
+)
+
+# Geçerli IoT olaylarını ayır
+gecerli_olaylar = (
+    olaylar
+    .filter(F.col("olay_zamani").isNotNull())
+    .filter(F.col("sensor_id").isNotNull())
+    .filter(F.col("sensor_id") != "")
+    .filter(F.col("bolge").isNotNull())
+    .filter(F.col("bolge") != "")
+    .filter(F.col("sicaklik").isNotNull())
+    .filter(F.col("nem").isNotNull())
+    .filter(F.col("titresim").isNotNull())
+)
+
+# Olay zamanı ile Spark işleme zamanı arasındaki gecikme
+gecerli_olaylar = (
+    gecerli_olaylar
+    .withColumn(
+        "gecikme_saniye",
+        F.col("islem_zamani").cast("double") -
+        F.col("olay_zamani").cast("double")
+    )
+)
+
+
+# ── 3. Sorgu 1: Bölgesel olay sayısı ve ortalama gecikme ───────────────────
+
+bolgesel_akis = (
+    gecerli_olaylar
+    .withWatermark("olay_zamani", "30 minutes")
+    .groupBy(
+        F.window("olay_zamani", "1 minute"),
+        F.col("bolge")
+    )
+    .agg(
+        F.count("*").alias("gecerli_olay_sayisi"),
+        F.round(
+            F.avg("gecikme_saniye"), 2
+        ).alias("ortalama_gecikme_saniye")
+    )
+)
+
+
+# ── 4. Sorgu 2: Bölgesel ortalama sensör ölçümleri ─────────────────────────
+
+olcum_akisi = (
+    gecerli_olaylar
+    .withWatermark("olay_zamani", "30 minutes")
+    .groupBy(
+        F.window("olay_zamani", "1 minute"),
+        F.col("bolge")
+    )
+    .agg(
+        F.count("*").alias("olay_sayisi"),
+        F.round(
+            F.avg("sicaklik"), 2
+        ).alias("ortalama_sicaklik"),
+        F.round(
+            F.avg("nem"), 2
+        ).alias("ortalama_nem"),
+        F.round(
+            F.avg("titresim"), 3
+        ).alias("ortalama_titresim")
+    )
+)
+
+
+# ── 5. Çıktı ve streaming sorgularının başlatılması ────────────────────────
+
 if a.cikti == "konsol":
-    sorgu = (pencereli.writeStream.outputMode("update").format("console")
-             .option("truncate", False).option("numRows", 20)
-             .trigger(processingTime="10 seconds").start())
-else:
-    sorgu = (pencereli.writeStream.outputMode("append").format("parquet")
-             .option("path", f"s3a://islenmis/akis/{a.sablon}/")
-             .option("checkpointLocation", f"s3a://islenmis/_checkpoint/{a.sablon}/")   # kalınan yer
-             .trigger(processingTime="30 seconds").start())
 
-sorgu.awaitTermination()
+    # Sorgu 1: Gerekli alanları göster
+    bolgesel_akis_gorunum = bolgesel_akis.select(
+        F.date_format(
+            F.col("window.start"), "yyyy-MM-dd HH:mm:ss"
+        ).alias("pencere_baslangic"),
+        F.date_format(
+            F.col("window.end"), "HH:mm:ss"
+        ).alias("pencere_bitis"),
+        F.col("bolge"),
+        F.col("gecerli_olay_sayisi"),
+        F.col("ortalama_gecikme_saniye")
+    )
+
+    # Sorgu 2: Bölgesel sensör ortalamalarını göster
+    olcum_akisi_gorunum = olcum_akisi.select(
+        F.date_format(
+            F.col("window.start"), "yyyy-MM-dd HH:mm:ss"
+        ).alias("pencere_baslangic"),
+        F.date_format(
+            F.col("window.end"), "HH:mm:ss"
+        ).alias("pencere_bitis"),
+        F.col("bolge"),
+        F.col("olay_sayisi"),
+        F.col("ortalama_sicaklik"),
+        F.col("ortalama_nem"),
+        F.col("ortalama_titresim")
+    )
+
+    # İlk sorgunun konsol çıktısı
+    sorgu1 = (
+        bolgesel_akis_gorunum.writeStream
+        .outputMode("update")
+        .format("console")
+        .option("truncate", False)
+        .option("numRows", 20)
+        .queryName("Bolgesel_Olay_Gecikme")
+        .trigger(processingTime="10 seconds")
+        .start()
+    )
+
+    # İkinci sorgunun konsol çıktısı
+    sorgu2 = (
+        olcum_akisi_gorunum.writeStream
+        .outputMode("update")
+        .format("console")
+        .option("truncate", False)
+        .option("numRows", 20)
+        .queryName("Bolgesel_Sensor_Olcumleri")
+        .trigger(processingTime="10 seconds")
+        .start()
+    )
+
+
+    # Deney ölçümü: Watermark sonrasında kabul edilen toplam geçerli olay
+    toplam_sayim_akisi = (
+        gecerli_olaylar
+        .withWatermark("olay_zamani", "30 minutes")
+        .groupBy(F.window("olay_zamani", "1 minute"))
+        .agg(
+            F.count("*").alias("gecerli_olay_sayisi")
+        )
+    )
+
+    sorgu3 = (
+        toplam_sayim_akisi
+        .select(
+            F.date_format(
+                F.col("window.start"), "yyyy-MM-dd HH:mm:ss"
+            ).alias("pencere_baslangic"),
+            F.date_format(
+                F.col("window.end"), "HH:mm:ss"
+            ).alias("pencere_bitis"),
+            F.col("gecerli_olay_sayisi")
+        )
+        .writeStream
+        .outputMode("update")
+        .format("console")
+        .option("truncate", False)
+        .option("numRows", 50)
+        .queryName("Watermark_Toplam_Sayim")
+        .trigger(processingTime="10 seconds")
+        .start()
+    )
+
+
+else:
+    
+    # Birinci sorgu: Bölgesel olay sayısı ve gecikme
+    sorgu1 = (
+        bolgesel_akis.writeStream
+        .outputMode("append")
+        .format("parquet")
+        .option(
+            "path",
+            "s3a://islenmis/akis/iot/bolgesel_olay_gecikme/"
+        )
+        .option(
+            "checkpointLocation",
+            "s3a://islenmis/_checkpoint/iot/bolgesel_olay_gecikme/"
+        )
+        .queryName("bolgesel_olay_gecikme")
+        .trigger(processingTime="30 seconds")
+        .start()
+    )
+
+    # İkinci sorgu: Bölgesel ortalama sensör ölçümleri
+    sorgu2 = (
+        olcum_akisi.writeStream
+        .outputMode("append")
+        .format("parquet")
+        .option(
+            "path",
+            "s3a://islenmis/akis/iot/bolgesel_sensor_olcumleri/"
+        )
+        .option(
+            "checkpointLocation",
+            "s3a://islenmis/_checkpoint/iot/bolgesel_sensor_olcumleri/"
+        )
+        .queryName("bolgesel_sensor_olcumleri")
+        .trigger(processingTime="30 seconds")
+        .start()
+    )
+
+
+# Her iki sorgunun da çalışmasını bekle
+spark.streams.awaitAnyTermination()

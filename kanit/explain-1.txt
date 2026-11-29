@@ -29,7 +29,7 @@ Results [2]: [sensor_id#5378, count#6160L]
 
 (4) Exchange
 Input [2]: [sensor_id#5378, count#6160L]
-Arguments: hashpartitioning(sensor_id#5378, 8), ENSURE_REQUIREMENTS, [plan_id=5279]
+Arguments: hashpartitioning(sensor_id#5378, 8), ENSURE_REQUIREMENTS, [plan_id=5262]
 
 (5) HashAggregate
 Input [2]: [sensor_id#5378, count#6160L]
@@ -40,7 +40,7 @@ Results [2]: [sensor_id#5378, count(1)#5517L AS count#5518L]
 
 (6) Exchange
 Input [2]: [sensor_id#5378, count#5518L]
-Arguments: rangepartitioning(count#5518L DESC NULLS LAST, 8), ENSURE_REQUIREMENTS, [plan_id=5282]
+Arguments: rangepartitioning(count#5518L DESC NULLS LAST, 8), ENSURE_REQUIREMENTS, [plan_id=5265]
 
 (7) Sort
 Input [2]: [sensor_id#5378, count#5518L]
