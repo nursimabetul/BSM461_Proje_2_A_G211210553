@@ -1,0 +1,410 @@
+{
+  "deney": "iot_akis_mongo_kontrol",
+  "kosu": "20261129T194255Z_a94f245c",
+  "akis_id": "G211210553_mongo_v1",
+  "kontrol_zamani": "2026-11-29T19:42:55.726029+00:00",
+  "mongo_surumu": "7.0.48",
+  "pymongo_surumu": "4.10.1",
+  "aktif_akis": {
+    "_id": "aktif_akis",
+    "akis_id": "G211210553_mongo_v1",
+    "durum": "veri_var",
+    "kaynak_kod_sha256": "c8ad1c177f606f89ce9820a0b2029c1e639d0a337340e7a7cade7cf8ecdce885",
+    "checkpoint_taban": "s3a://islenmis/_checkpoint/iot_mongo/G211210553_mongo_v1",
+    "pencere_saniye": 60,
+    "watermark_dakika": 30,
+    "tetikleme_saniye": 10,
+    "sonuc_turu": "guncellenebilir",
+    "son_aktarim": "2026-11-29T19:34:13.866000+00:00",
+    "koleksiyonlar": {
+      "bolgesel_olay_gecikme": "akis_bolgesel_olay_gecikme",
+      "bolgesel_sensor_olcumleri": "akis_bolgesel_sensor_olcumleri"
+    },
+    "not": "Iki sorgu ayri mikro-batch'lerle guncellenir; aralarinda ortak transaction yok."
+  },
+  "kontroller": {
+    "bolgesel_olay_gecikme_dolu": true,
+    "bolgesel_olay_gecikme_anahtarlar_tekil": true,
+    "bolgesel_olay_gecikme_alanlar": true,
+    "bolgesel_olay_gecikme_kimlikler": true,
+    "bolgesel_olay_gecikme_tekrar_yazim_kaniti": true,
+    "bolgesel_sensor_olcumleri_dolu": true,
+    "bolgesel_sensor_olcumleri_anahtarlar_tekil": true,
+    "bolgesel_sensor_olcumleri_alanlar": true,
+    "bolgesel_sensor_olcumleri_kimlikler": true,
+    "bolgesel_sensor_olcumleri_tekrar_yazim_kaniti": true,
+    "iki_sorgunun_pencere_anahtarlari_ayni": true,
+    "iki_sorgunun_pencere_sayimlari_ayni": true
+  },
+  "basarili": true,
+  "metrikler": [
+    {
+      "kapsam": "bolgesel_olay_gecikme",
+      "metrik": "pencere_bolge_belge",
+      "deger": 226,
+      "birim": "belge",
+      "tekrar": "1"
+    },
+    {
+      "kapsam": "bolgesel_olay_gecikme",
+      "metrik": "pencere_olay_toplami",
+      "deger": 5871,
+      "birim": "olay",
+      "tekrar": "turetilmis"
+    },
+    {
+      "kapsam": "bolgesel_olay_gecikme",
+      "metrik": "tekrar_yazim_test_edilen_batch",
+      "deger": 2,
+      "birim": "batch",
+      "tekrar": "1"
+    },
+    {
+      "kapsam": "bolgesel_olay_gecikme",
+      "metrik": "tekrar_yazim_belge_artisi_toplami",
+      "deger": 0,
+      "birim": "belge",
+      "tekrar": "turetilmis"
+    },
+    {
+      "kapsam": "bolgesel_sensor_olcumleri",
+      "metrik": "pencere_bolge_belge",
+      "deger": 226,
+      "birim": "belge",
+      "tekrar": "1"
+    },
+    {
+      "kapsam": "bolgesel_sensor_olcumleri",
+      "metrik": "pencere_olay_toplami",
+      "deger": 5871,
+      "birim": "olay",
+      "tekrar": "turetilmis"
+    },
+    {
+      "kapsam": "bolgesel_sensor_olcumleri",
+      "metrik": "tekrar_yazim_test_edilen_batch",
+      "deger": 2,
+      "birim": "batch",
+      "tekrar": "1"
+    },
+    {
+      "kapsam": "bolgesel_sensor_olcumleri",
+      "metrik": "tekrar_yazim_belge_artisi_toplami",
+      "deger": 0,
+      "birim": "belge",
+      "tekrar": "turetilmis"
+    },
+    {
+      "kapsam": "kontrol",
+      "metrik": "bolgesel_olay_gecikme_dolu",
+      "deger": 1,
+      "birim": "0_hayir_1_evet",
+      "tekrar": "1"
+    },
+    {
+      "kapsam": "kontrol",
+      "metrik": "bolgesel_olay_gecikme_anahtarlar_tekil",
+      "deger": 1,
+      "birim": "0_hayir_1_evet",
+      "tekrar": "1"
+    },
+    {
+      "kapsam": "kontrol",
+      "metrik": "bolgesel_olay_gecikme_alanlar",
+      "deger": 1,
+      "birim": "0_hayir_1_evet",
+      "tekrar": "1"
+    },
+    {
+      "kapsam": "kontrol",
+      "metrik": "bolgesel_olay_gecikme_kimlikler",
+      "deger": 1,
+      "birim": "0_hayir_1_evet",
+      "tekrar": "1"
+    },
+    {
+      "kapsam": "kontrol",
+      "metrik": "bolgesel_olay_gecikme_tekrar_yazim_kaniti",
+      "deger": 1,
+      "birim": "0_hayir_1_evet",
+      "tekrar": "1"
+    },
+    {
+      "kapsam": "kontrol",
+      "metrik": "bolgesel_sensor_olcumleri_dolu",
+      "deger": 1,
+      "birim": "0_hayir_1_evet",
+      "tekrar": "1"
+    },
+    {
+      "kapsam": "kontrol",
+      "metrik": "bolgesel_sensor_olcumleri_anahtarlar_tekil",
+      "deger": 1,
+      "birim": "0_hayir_1_evet",
+      "tekrar": "1"
+    },
+    {
+      "kapsam": "kontrol",
+      "metrik": "bolgesel_sensor_olcumleri_alanlar",
+      "deger": 1,
+      "birim": "0_hayir_1_evet",
+      "tekrar": "1"
+    },
+    {
+      "kapsam": "kontrol",
+      "metrik": "bolgesel_sensor_olcumleri_kimlikler",
+      "deger": 1,
+      "birim": "0_hayir_1_evet",
+      "tekrar": "1"
+    },
+    {
+      "kapsam": "kontrol",
+      "metrik": "bolgesel_sensor_olcumleri_tekrar_yazim_kaniti",
+      "deger": 1,
+      "birim": "0_hayir_1_evet",
+      "tekrar": "1"
+    },
+    {
+      "kapsam": "kontrol",
+      "metrik": "iki_sorgunun_pencere_anahtarlari_ayni",
+      "deger": 1,
+      "birim": "0_hayir_1_evet",
+      "tekrar": "1"
+    },
+    {
+      "kapsam": "kontrol",
+      "metrik": "iki_sorgunun_pencere_sayimlari_ayni",
+      "deger": 1,
+      "birim": "0_hayir_1_evet",
+      "tekrar": "1"
+    }
+  ],
+  "kanitlar": {
+    "bolgesel_olay_gecikme": {
+      "ornekler": [
+        {
+          "_id": "009247bd65a701fc9b21bb303920d4ab100b0ddb7522be221a2682f09a821d46",
+          "akis_id": "G211210553_mongo_v1",
+          "batch_id": 2,
+          "bolge": "Doğu Anadolu",
+          "gecerli_olay_sayisi": 11,
+          "ortalama_gecikme_saniye": 1997.81,
+          "pencere_baslangic": "2026-11-29T19:00:00+00:00",
+          "pencere_bitis": "2026-11-29T19:01:00+00:00",
+          "sonuc_turu": "guncellenebilir",
+          "yazim_zamani": "2026-11-29T19:34:04.247000+00:00"
+        },
+        {
+          "_id": "024366023b7f096a894bc497971916246b764ed54ab16725fd6e56153eb92fb3",
+          "akis_id": "G211210553_mongo_v1",
+          "batch_id": 2,
+          "bolge": "Ege",
+          "gecerli_olay_sayisi": 4,
+          "ortalama_gecikme_saniye": 1879.42,
+          "pencere_baslangic": "2026-11-29T19:02:00+00:00",
+          "pencere_bitis": "2026-11-29T19:03:00+00:00",
+          "sonuc_turu": "guncellenebilir",
+          "yazim_zamani": "2026-11-29T19:34:04.247000+00:00"
+        },
+        {
+          "_id": "024e1a9b8b5c2188621036408bc578c3f5865c1e0fef34d7fd4ab977126c4056",
+          "akis_id": "G211210553_mongo_v1",
+          "batch_id": 2,
+          "bolge": "Marmara",
+          "gecerli_olay_sayisi": 74,
+          "ortalama_gecikme_saniye": 354.05,
+          "pencere_baslangic": "2026-11-29T19:28:00+00:00",
+          "pencere_bitis": "2026-11-29T19:29:00+00:00",
+          "sonuc_turu": "guncellenebilir",
+          "yazim_zamani": "2026-11-29T19:34:04.247000+00:00"
+        },
+        {
+          "_id": "06a9289f5385e9ee9dfc16c6483abb27a7be81afc86b4e10c12af077545074f0",
+          "akis_id": "G211210553_mongo_v1",
+          "batch_id": 2,
+          "bolge": "Ege",
+          "gecerli_olay_sayisi": 5,
+          "ortalama_gecikme_saniye": 1107.94,
+          "pencere_baslangic": "2026-11-29T19:15:00+00:00",
+          "pencere_bitis": "2026-11-29T19:16:00+00:00",
+          "sonuc_turu": "guncellenebilir",
+          "yazim_zamani": "2026-11-29T19:34:04.247000+00:00"
+        },
+        {
+          "_id": "06af08a75f8188d3f9d7a4b7b544a866a7c37abe660d33a5c25d5d86ec99e944",
+          "akis_id": "G211210553_mongo_v1",
+          "batch_id": 2,
+          "bolge": "Karadeniz",
+          "gecerli_olay_sayisi": 3,
+          "ortalama_gecikme_saniye": 2000.78,
+          "pencere_baslangic": "2026-11-29T19:00:00+00:00",
+          "pencere_bitis": "2026-11-29T19:01:00+00:00",
+          "sonuc_turu": "guncellenebilir",
+          "yazim_zamani": "2026-11-29T19:34:04.247000+00:00"
+        }
+      ],
+      "yazma_kanitlari": [
+        {
+          "_id": "G211210553_mongo_v1:bolgesel_olay_gecikme:1",
+          "akis_id": "G211210553_mongo_v1",
+          "sorgu": "bolgesel_olay_gecikme",
+          "batch_id": 1,
+          "ozet_satir": 46,
+          "onceki_belge": 46,
+          "ilk_yazim_belge": 46,
+          "tekrar_yazim_belge": 46,
+          "tekrar_yazim_artisi": 0,
+          "icerik_dogrulandi": true,
+          "ikinci_yazim_modified_count": 0,
+          "ikinci_yazma_test_edildi": true,
+          "yazim_zamani": "2026-11-29T19:34:01.409000+00:00",
+          "checkpoint": "s3a://islenmis/_checkpoint/iot_mongo/G211210553_mongo_v1/bolgesel_olay_gecikme",
+          "kaynak_kod_sha256": "c8ad1c177f606f89ce9820a0b2029c1e639d0a337340e7a7cade7cf8ecdce885",
+          "baglanti_kodu_sha256": "7438beff21271f79a7c0302510855ad52986567e740ae3351d359cef76ecffc0",
+          "oturum": "943456f56ee24ad2a22f6b4f421b7f02",
+          "not": "Tam pencere degerleri upsert edildi. Kaynak duplicate olaylar arkadasin sorgusunda oldugu gibi sayilir. Tekrar sink yazimi belge artirmadi; uc uca exactly-once iddiasi degil."
+        },
+        {
+          "_id": "G211210553_mongo_v1:bolgesel_olay_gecikme:2",
+          "akis_id": "G211210553_mongo_v1",
+          "sorgu": "bolgesel_olay_gecikme",
+          "batch_id": 2,
+          "ozet_satir": 225,
+          "onceki_belge": 46,
+          "ilk_yazim_belge": 226,
+          "tekrar_yazim_belge": 226,
+          "tekrar_yazim_artisi": 0,
+          "icerik_dogrulandi": true,
+          "ikinci_yazim_modified_count": 0,
+          "ikinci_yazma_test_edildi": true,
+          "yazim_zamani": "2026-11-29T19:34:04.247000+00:00",
+          "checkpoint": "s3a://islenmis/_checkpoint/iot_mongo/G211210553_mongo_v1/bolgesel_olay_gecikme",
+          "kaynak_kod_sha256": "c8ad1c177f606f89ce9820a0b2029c1e639d0a337340e7a7cade7cf8ecdce885",
+          "baglanti_kodu_sha256": "7438beff21271f79a7c0302510855ad52986567e740ae3351d359cef76ecffc0",
+          "oturum": "943456f56ee24ad2a22f6b4f421b7f02",
+          "not": "Tam pencere degerleri upsert edildi. Kaynak duplicate olaylar arkadasin sorgusunda oldugu gibi sayilir. Tekrar sink yazimi belge artirmadi; uc uca exactly-once iddiasi degil."
+        }
+      ],
+      "tum_sonuc_sha256": "a4502723cf995c1d05f9cc97272d305824da0664d8b35f021c77c4a62bde71d8"
+    },
+    "bolgesel_sensor_olcumleri": {
+      "ornekler": [
+        {
+          "_id": "00d51046db7e0673025df43c41fcf0c9f3320748d71d22e79bc9e0362fe5b401",
+          "akis_id": "G211210553_mongo_v1",
+          "batch_id": 2,
+          "bolge": "Marmara",
+          "olay_sayisi": 3,
+          "ortalama_nem": 46.87,
+          "ortalama_sicaklik": 20.08,
+          "ortalama_titresim": 0.2,
+          "pencere_baslangic": "2026-11-29T19:07:00+00:00",
+          "pencere_bitis": "2026-11-29T19:08:00+00:00",
+          "sonuc_turu": "guncellenebilir",
+          "yazim_zamani": "2026-11-29T19:34:04.175000+00:00"
+        },
+        {
+          "_id": "0420cbc3a4392a01857a237c41f44aa8f83d6ebf2e0d2f14bb7790f0413c8032",
+          "akis_id": "G211210553_mongo_v1",
+          "batch_id": 2,
+          "bolge": "Güneydoğu",
+          "olay_sayisi": 8,
+          "ortalama_nem": 47.03,
+          "ortalama_sicaklik": 28.86,
+          "ortalama_titresim": 0.204,
+          "pencere_baslangic": "2026-11-29T19:07:00+00:00",
+          "pencere_bitis": "2026-11-29T19:08:00+00:00",
+          "sonuc_turu": "guncellenebilir",
+          "yazim_zamani": "2026-11-29T19:34:04.175000+00:00"
+        },
+        {
+          "_id": "055d2e1a61e30ada11354a73019f2361c415d98e298c35439a32576a86bdf7e8",
+          "akis_id": "G211210553_mongo_v1",
+          "batch_id": 2,
+          "bolge": "Güneydoğu",
+          "olay_sayisi": 3,
+          "ortalama_nem": 47.03,
+          "ortalama_sicaklik": 30.7,
+          "ortalama_titresim": 0.201,
+          "pencere_baslangic": "2026-11-29T19:02:00+00:00",
+          "pencere_bitis": "2026-11-29T19:03:00+00:00",
+          "sonuc_turu": "guncellenebilir",
+          "yazim_zamani": "2026-11-29T19:34:04.175000+00:00"
+        },
+        {
+          "_id": "0626153eaf59d7b24a94bca760b23518486767585374b864df3f3076badbfaef",
+          "akis_id": "G211210553_mongo_v1",
+          "batch_id": 2,
+          "bolge": "İç Anadolu",
+          "olay_sayisi": 6,
+          "ortalama_nem": 58.18,
+          "ortalama_sicaklik": 15.55,
+          "ortalama_titresim": 0.199,
+          "pencere_baslangic": "2026-11-29T19:20:00+00:00",
+          "pencere_bitis": "2026-11-29T19:21:00+00:00",
+          "sonuc_turu": "guncellenebilir",
+          "yazim_zamani": "2026-11-29T19:34:04.175000+00:00"
+        },
+        {
+          "_id": "06461faecfe369da51589e09b043fad0493b130a03ab4283a9c7add40d68ab17",
+          "akis_id": "G211210553_mongo_v1",
+          "batch_id": 2,
+          "bolge": "Karadeniz",
+          "olay_sayisi": 7,
+          "ortalama_nem": 59.59,
+          "ortalama_sicaklik": 13.94,
+          "ortalama_titresim": 0.202,
+          "pencere_baslangic": "2026-11-29T19:03:00+00:00",
+          "pencere_bitis": "2026-11-29T19:04:00+00:00",
+          "sonuc_turu": "guncellenebilir",
+          "yazim_zamani": "2026-11-29T19:34:04.175000+00:00"
+        }
+      ],
+      "yazma_kanitlari": [
+        {
+          "_id": "G211210553_mongo_v1:bolgesel_sensor_olcumleri:1",
+          "akis_id": "G211210553_mongo_v1",
+          "sorgu": "bolgesel_sensor_olcumleri",
+          "batch_id": 1,
+          "ozet_satir": 46,
+          "onceki_belge": 46,
+          "ilk_yazim_belge": 46,
+          "tekrar_yazim_belge": 46,
+          "tekrar_yazim_artisi": 0,
+          "icerik_dogrulandi": true,
+          "ikinci_yazim_modified_count": 0,
+          "ikinci_yazma_test_edildi": true,
+          "yazim_zamani": "2026-11-29T19:34:01.062000+00:00",
+          "checkpoint": "s3a://islenmis/_checkpoint/iot_mongo/G211210553_mongo_v1/bolgesel_sensor_olcumleri",
+          "kaynak_kod_sha256": "c8ad1c177f606f89ce9820a0b2029c1e639d0a337340e7a7cade7cf8ecdce885",
+          "baglanti_kodu_sha256": "7438beff21271f79a7c0302510855ad52986567e740ae3351d359cef76ecffc0",
+          "oturum": "943456f56ee24ad2a22f6b4f421b7f02",
+          "not": "Tam pencere degerleri upsert edildi. Kaynak duplicate olaylar arkadasin sorgusunda oldugu gibi sayilir. Tekrar sink yazimi belge artirmadi; uc uca exactly-once iddiasi degil."
+        },
+        {
+          "_id": "G211210553_mongo_v1:bolgesel_sensor_olcumleri:2",
+          "akis_id": "G211210553_mongo_v1",
+          "sorgu": "bolgesel_sensor_olcumleri",
+          "batch_id": 2,
+          "ozet_satir": 225,
+          "onceki_belge": 46,
+          "ilk_yazim_belge": 226,
+          "tekrar_yazim_belge": 226,
+          "tekrar_yazim_artisi": 0,
+          "icerik_dogrulandi": true,
+          "ikinci_yazim_modified_count": 0,
+          "ikinci_yazma_test_edildi": true,
+          "yazim_zamani": "2026-11-29T19:34:04.175000+00:00",
+          "checkpoint": "s3a://islenmis/_checkpoint/iot_mongo/G211210553_mongo_v1/bolgesel_sensor_olcumleri",
+          "kaynak_kod_sha256": "c8ad1c177f606f89ce9820a0b2029c1e639d0a337340e7a7cade7cf8ecdce885",
+          "baglanti_kodu_sha256": "7438beff21271f79a7c0302510855ad52986567e740ae3351d359cef76ecffc0",
+          "oturum": "943456f56ee24ad2a22f6b4f421b7f02",
+          "not": "Tam pencere degerleri upsert edildi. Kaynak duplicate olaylar arkadasin sorgusunda oldugu gibi sayilir. Tekrar sink yazimi belge artirmadi; uc uca exactly-once iddiasi degil."
+        }
+      ],
+      "tum_sonuc_sha256": "81b7c83d23b611ad5dea5f7d2ad1ddb413b697c6554e2fda239afa40a97cae1e"
+    }
+  },
+  "betik_sha256": "4b9f011183b34bf5de95b5b63074d69a0104d05f4943e591f89553af58138a57",
+  "not": "Kaynak duplicate olaylar tekillestirilmedi; arkadasin sorgusuyla ayni semantik. Belgeler bir dakikalik pencere-bolge ozetleridir. Iki salt-okunur gorunum ayni bulundu. Bu, ureticinin tum Kafka mesajlarinin kayipsiz islendiginin veya uc uca exactly-once garantisinin kaniti degildir. Sonuclar watermark oncesi guncellenebilir."
+}
