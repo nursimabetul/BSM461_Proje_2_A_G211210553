@@ -1,0 +1,85 @@
+{
+  "islem": "ortak_olcum_tablosuna_ekleme",
+  "kosu": "20261129T205833Z_a57f91e2",
+  "onceki_satir": 846,
+  "eklenen_satir": 0,
+  "son_satir": 846,
+  "eski_satirlar_aynen_korundu": true,
+  "ortak_dosya_degisti": false,
+  "onceki_sha256": "9e280e6a8c439a409688c855ef44a04863f15c0dd45e9da0f83a1152acf98e42",
+  "son_sha256": "9e280e6a8c439a409688c855ef44a04863f15c0dd45e9da0f83a1152acf98e42",
+  "kaynaklar": [
+    {
+      "dosya": "olcumler/iot_delta_zaman_yolculugu_20261124T175718Z_36011672.csv",
+      "sha256": "9c05776ba359931e5fee61542a37aecfcd7d6c164fb80dd2203dc9820648dfc3",
+      "kaynak_satir": 6,
+      "eklenen": 0,
+      "zaten_var": 6
+    },
+    {
+      "dosya": "olcumler/iot_atomik_20261124T181936Z_3ca91060_delta_kontrol.csv",
+      "sha256": "d5bb7e918cbda516075eebd710f44413bc10026f6fe3ef686d5a89fb8090cabf",
+      "kaynak_satir": 6,
+      "eklenen": 0,
+      "zaten_var": 6
+    },
+    {
+      "dosya": "olcumler/iot_atomik_20261124T181936Z_3ca91060_parquet_kontrol.csv",
+      "sha256": "5c294a60a6924b3328ce2c28fc6ef06a5d19087587ff15b271d9d458fc1a13b9",
+      "kaynak_satir": 5,
+      "eklenen": 0,
+      "zaten_var": 5
+    },
+    {
+      "dosya": "olcumler/iot_mongo_aktarim_20261124T185013Z_a62ee8dc.csv",
+      "sha256": "ea6bea72a86380117c3fa395a2b922d7ecb9166e8f1b90c01b1004c12adbde7e",
+      "kaynak_satir": 10,
+      "eklenen": 0,
+      "zaten_var": 10
+    },
+    {
+      "dosya": "olcumler/iot_mongo_sorgu_20261124T185641Z_25024778.csv",
+      "sha256": "9f6d7ce3d8a35910b7016e55593dca76c30b918d453b4c003d72273ae4d155be",
+      "kaynak_satir": 168,
+      "eklenen": 0,
+      "zaten_var": 168
+    },
+    {
+      "dosya": "olcumler/iot_akis_mongo_kontrol_20261129T194255Z_a94f245c.csv",
+      "sha256": "91275fe917214e037e0b0418151e5f6b6aa2393364e91243e83323440b3a15bc",
+      "kaynak_satir": 20,
+      "eklenen": 0,
+      "zaten_var": 20
+    },
+    {
+      "dosya": "olcumler/iot_pano_akis_kanit_20261129T202521Z_44bd242b.csv",
+      "sha256": "6a4589d12f42f737e32ccf6689e7a4a007d6fbc8e3589f5e28da0f632a2c8c60",
+      "kaynak_satir": 5,
+      "eklenen": 0,
+      "zaten_var": 5
+    },
+    {
+      "dosya": "olcumler/iot_akis_mongo_kontrol_20261129T203019Z_fbafee50.csv",
+      "sha256": "76bb3bd12504a576128ab19154e33e5bf5d1df46d6e4e52b46cb25e0337c5aff",
+      "kaynak_satir": 20,
+      "eklenen": 0,
+      "zaten_var": 20
+    },
+    {
+      "dosya": "olcumler/iot_akis_mongo_kontrol_20261129T203543Z_e660fbda.csv",
+      "sha256": "41b2e8c3d7249d03c09fa32faa2ef5fca911d4a0239c54c76747bcae767f3af4",
+      "kaynak_satir": 20,
+      "eklenen": 0,
+      "zaten_var": 20
+    },
+    {
+      "dosya": "olcumler/iot_akis_mongo_kontrol_20261129T204708Z_f703a0ab.csv",
+      "sha256": "e9bedaabbe95c09e6ab704101f426c527fe89c9bb5eaf049b90f6913f8371820",
+      "kaynak_satir": 20,
+      "eklenen": 0,
+      "zaten_var": 20
+    }
+  ],
+  "betik_sha256": "d053d83c87fecba858b184c8a1ebbbd69654d6cd3ab0644ab758326aa36db5c0",
+  "not": "Yeni olcum yapilmadi. Secili ozetler birlestirildi; eski satirlar ve baytlar korundu. Ayni satir yeniden eklenmez. Farkli kosular ayri gozlemlerdir."
+}
