@@ -1,0 +1,50 @@
+{"event_id":"EO-0051","olay_zamani":"2026-11-29T12:00:28.287Z","sensor_id":"sensor-002","bolge":"Marmara","sicaklik":22.7,"nem":56.8,"titresim":0.125}
+{"event_id":"EO-0052","olay_zamani":"2026-11-29T12:00:29.287Z","sensor_id":"sensor-003","bolge":"Ege","sicaklik":23.4,"nem":57.6,"titresim":0.15}
+{"event_id":"EO-0053","olay_zamani":"2026-11-29T12:00:30.287Z","sensor_id":"sensor-004","bolge":"Akdeniz","sicaklik":24.1,"nem":58.4,"titresim":0.175}
+{"event_id":"EO-0054","olay_zamani":"2026-11-29T12:00:31.287Z","sensor_id":"sensor-005","bolge":"Karadeniz","sicaklik":24.8,"nem":59.2,"titresim":0.2}
+{"event_id":"EO-0055","olay_zamani":"2026-11-29T12:00:32.287Z","sensor_id":"sensor-006","bolge":"Ic Anadolu","sicaklik":25.5,"nem":60,"titresim":0.225}
+{"event_id":"EO-0056","olay_zamani":"2026-11-29T12:00:33.287Z","sensor_id":"sensor-007","bolge":"Marmara","sicaklik":26.2,"nem":60.8,"titresim":0.25}
+{"event_id":"EO-0057","olay_zamani":"2026-11-29T12:00:34.287Z","sensor_id":"sensor-008","bolge":"Ege","sicaklik":26.9,"nem":61.6,"titresim":0.275}
+{"event_id":"EO-0058","olay_zamani":"2026-11-29T12:00:35.287Z","sensor_id":"sensor-009","bolge":"Akdeniz","sicaklik":27.6,"nem":62.4,"titresim":0.3}
+{"event_id":"EO-0059","olay_zamani":"2026-11-29T12:00:36.287Z","sensor_id":"sensor-010","bolge":"Karadeniz","sicaklik":28.3,"nem":63.2,"titresim":0.325}
+{"event_id":"EO-0060","olay_zamani":"2026-11-29T12:00:37.287Z","sensor_id":"sensor-001","bolge":"Ic Anadolu","sicaklik":15,"nem":40,"titresim":0.1}
+{"event_id":"EO-0061","olay_zamani":"2026-11-29T12:00:38.287Z","sensor_id":"sensor-002","bolge":"Marmara","sicaklik":15.7,"nem":40.8,"titresim":0.125}
+{"event_id":"EO-0062","olay_zamani":"2026-11-29T12:00:39.287Z","sensor_id":"sensor-003","bolge":"Ege","sicaklik":16.4,"nem":41.6,"titresim":0.15}
+{"event_id":"EO-0063","olay_zamani":"2026-11-29T12:00:40.287Z","sensor_id":"sensor-004","bolge":"Akdeniz","sicaklik":17.1,"nem":42.4,"titresim":0.175}
+{"event_id":"EO-0064","olay_zamani":"2026-11-29T12:00:41.287Z","sensor_id":"sensor-005","bolge":"Karadeniz","sicaklik":17.8,"nem":43.2,"titresim":0.2}
+{"event_id":"EO-0065","olay_zamani":"2026-11-29T12:00:42.287Z","sensor_id":"sensor-006","bolge":"Ic Anadolu","sicaklik":18.5,"nem":44,"titresim":0.225}
+{"event_id":"EO-0066","olay_zamani":"2026-11-29T12:00:43.287Z","sensor_id":"sensor-007","bolge":"Marmara","sicaklik":19.2,"nem":44.8,"titresim":0.25}
+{"event_id":"EO-0067","olay_zamani":"2026-11-29T12:00:44.287Z","sensor_id":"sensor-008","bolge":"Ege","sicaklik":19.9,"nem":45.6,"titresim":0.275}
+{"event_id":"EO-0068","olay_zamani":"2026-11-29T12:00:45.287Z","sensor_id":"sensor-009","bolge":"Akdeniz","sicaklik":20.6,"nem":46.4,"titresim":0.3}
+{"event_id":"EO-0069","olay_zamani":"2026-11-29T12:00:46.287Z","sensor_id":"sensor-010","bolge":"Karadeniz","sicaklik":21.3,"nem":47.2,"titresim":0.325}
+{"event_id":"EO-0070","olay_zamani":"2026-11-29T12:00:47.287Z","sensor_id":"sensor-001","bolge":"Ic Anadolu","sicaklik":22,"nem":48,"titresim":0.1}
+{"event_id":"EO-0071","olay_zamani":"2026-11-29T12:00:48.287Z","sensor_id":"sensor-002","bolge":"Marmara","sicaklik":22.7,"nem":48.8,"titresim":0.125}
+{"event_id":"EO-0072","olay_zamani":"2026-11-29T12:00:49.287Z","sensor_id":"sensor-003","bolge":"Ege","sicaklik":23.4,"nem":49.6,"titresim":0.15}
+{"event_id":"EO-0073","olay_zamani":"2026-11-29T12:00:50.287Z","sensor_id":"sensor-004","bolge":"Akdeniz","sicaklik":24.1,"nem":50.4,"titresim":0.175}
+{"event_id":"EO-0074","olay_zamani":"2026-11-29T12:00:51.287Z","sensor_id":"sensor-005","bolge":"Karadeniz","sicaklik":24.8,"nem":51.2,"titresim":0.2}
+{"event_id":"EO-0075","olay_zamani":"2026-11-29T12:00:52.287Z","sensor_id":"sensor-006","bolge":"Ic Anadolu","sicaklik":25.5,"nem":52,"titresim":0.225}
+{"event_id":"EO-0076","olay_zamani":"2026-11-29T12:00:53.287Z","sensor_id":"sensor-007","bolge":"Marmara","sicaklik":26.2,"nem":52.8,"titresim":0.25}
+{"event_id":"EO-0077","olay_zamani":"2026-11-29T12:00:54.287Z","sensor_id":"sensor-008","bolge":"Ege","sicaklik":26.9,"nem":53.6,"titresim":0.275}
+{"event_id":"EO-0078","olay_zamani":"2026-11-29T12:00:55.287Z","sensor_id":"sensor-009","bolge":"Akdeniz","sicaklik":27.6,"nem":54.4,"titresim":0.3}
+{"event_id":"EO-0079","olay_zamani":"2026-11-29T12:00:56.287Z","sensor_id":"sensor-010","bolge":"Karadeniz","sicaklik":28.3,"nem":55.2,"titresim":0.325}
+{"event_id":"EO-0080","olay_zamani":"2026-11-29T12:00:57.287Z","sensor_id":"sensor-001","bolge":"Ic Anadolu","sicaklik":15,"nem":56,"titresim":0.1}
+{"event_id":"EO-0081","olay_zamani":"2026-11-29T12:00:58.287Z","sensor_id":"sensor-002","bolge":"Marmara","sicaklik":15.7,"nem":56.8,"titresim":0.125}
+{"event_id":"EO-0082","olay_zamani":"2026-11-29T12:00:59.287Z","sensor_id":"sensor-003","bolge":"Ege","sicaklik":16.4,"nem":57.6,"titresim":0.15}
+{"event_id":"EO-0083","olay_zamani":"2026-11-29T12:01:00.287Z","sensor_id":"sensor-004","bolge":"Akdeniz","sicaklik":17.1,"nem":58.4,"titresim":0.175}
+{"event_id":"EO-0084","olay_zamani":"2026-11-29T12:01:01.287Z","sensor_id":"sensor-005","bolge":"Karadeniz","sicaklik":17.8,"nem":59.2,"titresim":0.2}
+{"event_id":"EO-0085","olay_zamani":"2026-11-29T12:01:02.287Z","sensor_id":"sensor-006","bolge":"Ic Anadolu","sicaklik":18.5,"nem":60,"titresim":0.225}
+{"event_id":"EO-0086","olay_zamani":"2026-11-29T12:01:03.287Z","sensor_id":"sensor-007","bolge":"Marmara","sicaklik":19.2,"nem":60.8,"titresim":0.25}
+{"event_id":"EO-0087","olay_zamani":"2026-11-29T12:01:04.287Z","sensor_id":"sensor-008","bolge":"Ege","sicaklik":19.9,"nem":61.6,"titresim":0.275}
+{"event_id":"EO-0088","olay_zamani":"2026-11-29T12:01:05.287Z","sensor_id":"sensor-009","bolge":"Akdeniz","sicaklik":20.6,"nem":62.4,"titresim":0.3}
+{"event_id":"EO-0089","olay_zamani":"2026-11-29T12:01:06.287Z","sensor_id":"sensor-010","bolge":"Karadeniz","sicaklik":21.3,"nem":63.2,"titresim":0.325}
+{"event_id":"EO-0090","olay_zamani":"2026-11-29T12:01:07.287Z","sensor_id":"sensor-001","bolge":"Ic Anadolu","sicaklik":22,"nem":40,"titresim":0.1}
+{"event_id":"EO-0091","olay_zamani":"2026-11-29T12:01:08.287Z","sensor_id":"sensor-002","bolge":"Marmara","sicaklik":22.7,"nem":40.8,"titresim":0.125}
+{"event_id":"EO-0092","olay_zamani":"2026-11-29T12:01:09.287Z","sensor_id":"sensor-003","bolge":"Ege","sicaklik":23.4,"nem":41.6,"titresim":0.15}
+{"event_id":"EO-0093","olay_zamani":"2026-11-29T12:01:10.287Z","sensor_id":"sensor-004","bolge":"Akdeniz","sicaklik":24.1,"nem":42.4,"titresim":0.175}
+{"event_id":"EO-0094","olay_zamani":"2026-11-29T12:01:11.287Z","sensor_id":"sensor-005","bolge":"Karadeniz","sicaklik":24.8,"nem":43.2,"titresim":0.2}
+{"event_id":"EO-0095","olay_zamani":"2026-11-29T12:01:12.287Z","sensor_id":"sensor-006","bolge":"Ic Anadolu","sicaklik":25.5,"nem":44,"titresim":0.225}
+{"event_id":"EO-0096","olay_zamani":"2026-11-29T12:01:13.287Z","sensor_id":"sensor-007","bolge":"Marmara","sicaklik":26.2,"nem":44.8,"titresim":0.25}
+{"event_id":"EO-0097","olay_zamani":"2026-11-29T12:01:14.287Z","sensor_id":"sensor-008","bolge":"Ege","sicaklik":26.9,"nem":45.6,"titresim":0.275}
+{"event_id":"EO-0098","olay_zamani":"2026-11-29T12:01:15.287Z","sensor_id":"sensor-009","bolge":"Akdeniz","sicaklik":27.6,"nem":46.4,"titresim":0.3}
+{"event_id":"EO-0099","olay_zamani":"2026-11-29T12:01:16.287Z","sensor_id":"sensor-010","bolge":"Karadeniz","sicaklik":28.3,"nem":47.2,"titresim":0.325}
+{"event_id":"EO-0100","olay_zamani":"2026-11-29T12:01:17.287Z","sensor_id":"sensor-001","bolge":"Ic Anadolu","sicaklik":15,"nem":48,"titresim":0.1}

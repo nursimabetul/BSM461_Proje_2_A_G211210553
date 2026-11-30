@@ -9,10 +9,6 @@ spark-warehouse/
 exactly_once_checkpoint_*/
 exactly_once_output_*/
 
-# Deney betikleri
-is/exactly_once_test.py
-is/verify_exactly_once.py
-
 # Isletim sistemi
 .DS_Store
 Thumbs.db
