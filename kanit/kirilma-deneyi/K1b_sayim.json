@@ -1,0 +1,34 @@
+{
+ "etiket": "K1b",
+ "konu": "kirilma_k1b",
+ "olcum_zamani_utc": "2026-11-30T21:50:31+00:00",
+ "bolum_sayisi": 3,
+ "ofset_araliklari": {
+  "0": [
+   0,
+   15663
+  ],
+  "1": [
+   0,
+   13228
+  ],
+  "2": [
+   0,
+   16611
+  ]
+ },
+ "kafkadaki_mesaj": 45502,
+ "benzersiz_mesaj": 45502,
+ "cift_mesaj": 0,
+ "bolum_basina": {
+  "0": 15663,
+  "1": 13228,
+  "2": 16611
+ },
+ "ilk_olay_zamani": "2026-11-30T21:40:28.156000+00:00",
+ "son_olay_zamani": "2026-11-30T21:50:31.384000+00:00",
+ "uretici_toplam": 58599,
+ "kayip": 13097,
+ "kayip_yuzde": 22.350210754449733,
+ "not": "kayip = uretici_toplam - benzersiz_mesaj. Deney --tekrar-orani 0 --kirli-orani 0 --gec-orani 0 ile calistirilmalidir; aksi halde uretici sayaci teslim sayisiyla karsilastirilamaz."
+}

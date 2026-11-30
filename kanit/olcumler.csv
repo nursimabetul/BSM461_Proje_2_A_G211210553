@@ -845,3 +845,32 @@ akis_mongo,kontrol,bolgesel_sensor_olcumleri_kimlikler,1,1,0_hayir_1_evet,olcuml
 akis_mongo,kontrol,bolgesel_sensor_olcumleri_tekrar_yazim_kaniti,1,1,0_hayir_1_evet,olcumler/iot_akis_mongo_kontrol_20261129T204708Z_f703a0ab.json,"Kaynak duplicate olaylar tekillestirilmedi; arkadasin sorgusuyla ayni semantik. Belgeler bir dakikalik pencere-bolge ozetleridir. Iki salt-okunur gorunum ayni bulundu. Bu, ureticinin tum Kafka mesajlarinin kayipsiz islendiginin veya uc uca exactly-once garantisinin kaniti degildir. Sonuclar watermark oncesi guncellenebilir."
 akis_mongo,kontrol,iki_sorgunun_pencere_anahtarlari_ayni,1,1,0_hayir_1_evet,olcumler/iot_akis_mongo_kontrol_20261129T204708Z_f703a0ab.json,"Kaynak duplicate olaylar tekillestirilmedi; arkadasin sorgusuyla ayni semantik. Belgeler bir dakikalik pencere-bolge ozetleridir. Iki salt-okunur gorunum ayni bulundu. Bu, ureticinin tum Kafka mesajlarinin kayipsiz islendiginin veya uc uca exactly-once garantisinin kaniti degildir. Sonuclar watermark oncesi guncellenebilir."
 akis_mongo,kontrol,iki_sorgunun_pencere_sayimlari_ayni,1,1,0_hayir_1_evet,olcumler/iot_akis_mongo_kontrol_20261129T204708Z_f703a0ab.json,"Kaynak duplicate olaylar tekillestirilmedi; arkadasin sorgusuyla ayni semantik. Belgeler bir dakikalik pencere-bolge ozetleridir. Iki salt-okunur gorunum ayni bulundu. Bu, ureticinin tum Kafka mesajlarinin kayipsiz islendiginin veya uc uca exactly-once garantisinin kaniti degildir. Sonuclar watermark oncesi guncellenebilir."
+kirilma,K1a,uretici_sayaci,1,23415,olay,kirilma-deneyi/K1a_sayim.json,Kafka 60 s durduruldu; uretici 100 olay/s x 240 s; acks=all idempotent
+kirilma,K1a,kafkadaki_benzersiz_mesaj,1,23415,mesaj,kirilma-deneyi/K1a_sayim.json,Kafka 60 s durduruldu; uretici 100 olay/s x 240 s; acks=all idempotent
+kirilma,K1a,cift_mesaj,1,0,mesaj,kirilma-deneyi/K1a_sayim.json,Kafka 60 s durduruldu; uretici 100 olay/s x 240 s; acks=all idempotent
+kirilma,K1a,kayip,1,0,olay,kirilma-deneyi/K1a_sayim.json,uretici_sayaci - kafkadaki_benzersiz_mesaj
+kirilma,K1a,kayip_yuzde,1,0.0,yuzde,kirilma-deneyi/K1a_sayim.json,kayip / uretici_sayaci
+kirilma,K1b,uretici_sayaci,1,58599,olay,kirilma-deneyi/K1b_sayim.json,Kafka 420 s durduruldu; uretici 100 olay/s x 600 s; acks=all idempotent
+kirilma,K1b,kafkadaki_benzersiz_mesaj,1,45502,mesaj,kirilma-deneyi/K1b_sayim.json,Kafka 420 s durduruldu; uretici 100 olay/s x 600 s; acks=all idempotent
+kirilma,K1b,cift_mesaj,1,0,mesaj,kirilma-deneyi/K1b_sayim.json,Kafka 420 s durduruldu; uretici 100 olay/s x 600 s; acks=all idempotent
+kirilma,K1b,kayip,1,13097,olay,kirilma-deneyi/K1b_sayim.json,uretici_sayaci - kafkadaki_benzersiz_mesaj
+kirilma,K1b,kayip_yuzde,1,22.350210754449733,yuzde,kirilma-deneyi/K1b_sayim.json,kayip / uretici_sayaci
+kirilma,K1c,uretici_sayaci,1,23415,olay,kirilma-deneyi/K1c_sayim.json,"K1a konusu Kafka yeniden baslatildiktan sonra tekrar sayildi (tek broker, tek kopya)"
+kirilma,K1c,kafkadaki_benzersiz_mesaj,1,23415,mesaj,kirilma-deneyi/K1c_sayim.json,"K1a konusu Kafka yeniden baslatildiktan sonra tekrar sayildi (tek broker, tek kopya)"
+kirilma,K1c,cift_mesaj,1,0,mesaj,kirilma-deneyi/K1c_sayim.json,"K1a konusu Kafka yeniden baslatildiktan sonra tekrar sayildi (tek broker, tek kopya)"
+kirilma,K1c,kayip,1,0,olay,kirilma-deneyi/K1c_sayim.json,uretici_sayaci - kafkadaki_benzersiz_mesaj
+kirilma,K1c,kayip_yuzde,1,0.0,yuzde,kirilma-deneyi/K1c_sayim.json,kayip / uretici_sayaci
+kirilma,K1a,kafka_kesinti_suresi,1,60.0,saniye,kirilma-deneyi/olaylar.log,KAFKA STOP -> KAFKA START
+kirilma,K1b,kafka_kesinti_suresi,1,420.0,saniye,kirilma-deneyi/olaylar.log,KAFKA STOP -> KAFKA START
+kirilma,K1b,olay_zamani_boslugu,1,130.0,saniye,kirilma-deneyi/K1b_zaman_kutulari.csv,10 s kutu cozunurlugu
+kirilma,K1b,kaybin_uretim_suresi_karsiligi,1,134.7717708493319,saniye,kirilma-deneyi/K1_ozet.json,kayip / ortalama uretim hizi
+kirilma,K1d,uretici_sayaci,1,29421,olay,kirilma-deneyi/K1d_uretici.log,Kafka 60 s durduruldu; akis isi acik
+kirilma,K1d,akis_isinin_saydigi_olay,1,29421,olay,kirilma-deneyi/K1d_akis.log,"Bolgesel_Olay_Gecikme sorgusu, pencere-bolge son satirlari toplami (update kipi)"
+kirilma,K1d,kayip,1,0,olay,kirilma-deneyi/K1d_akis.log,uretici_sayaci - akis_isinin_saydigi_olay
+kirilma,K1d,en_uzun_mikrotoplu_suresi,1,67561,ms,kirilma-deneyi/K1d_akis.log,ProcessingTimeExecutor 'falling behind' uyarisi; tetikleyici 10000 ms
+kirilma,K1d,pencere_22:00_ort_gecikme,1,4.65,saniye,kirilma-deneyi/K1d_akis.log,5809 olay; olay zamani ile isleme zamani farki
+kirilma,K1d,pencere_22:01_ort_gecikme,1,35.73,saniye,kirilma-deneyi/K1d_akis.log,5775 olay; olay zamani ile isleme zamani farki
+kirilma,K1d,pencere_22:02_ort_gecikme,1,21.65,saniye,kirilma-deneyi/K1d_akis.log,5890 olay; olay zamani ile isleme zamani farki
+kirilma,K1d,pencere_22:03_ort_gecikme,1,4.71,saniye,kirilma-deneyi/K1d_akis.log,5773 olay; olay zamani ile isleme zamani farki
+kirilma,K1d,pencere_22:04_ort_gecikme,1,5.32,saniye,kirilma-deneyi/K1d_akis.log,5878 olay; olay zamani ile isleme zamani farki
+kirilma,K1d,pencere_22:05_ort_gecikme,1,8.67,saniye,kirilma-deneyi/K1d_akis.log,296 olay; olay zamani ile isleme zamani farki

@@ -1,0 +1,31 @@
+2026-11-30T21:33:28Z | BASLA makine=Mac14,2 docker=Docker version 29.10.1
+2026-11-30T21:33:28Z | K1a akis isi baslatiliyor (konsol ciktisi: K1a_akis.log)
+2026-11-30T21:34:59Z | K1a uretici basladi: --hiz 100 --sure 240 konu=sensorler
+2026-11-30T21:35:59Z | K1a KAFKA STOP
+ Container bsm461-kafka Stopping 
+ Container bsm461-kafka Stopped 
+2026-11-30T21:36:59Z | K1a KAFKA START
+ Container bsm461-kafka Starting 
+ Container bsm461-kafka Started 
+2026-11-30T21:37:23Z | K1a kafka healthy
+2026-11-30T21:38:59Z | K1a uretici bitti: toplam 23.415 olay
+2026-11-30T21:39:59Z | K1a akis isi durumu: kendiliginden durmus
+ Container bsm461-spark Restarting 
+ Container bsm461-spark Started 
+{"etiket": "K1a", "kafkadaki_mesaj": 23415, "benzersiz_mesaj": 23415, "cift_mesaj": 0, "uretici_toplam": 23415, "kayip": 0, "kayip_yuzde": 0.0}
+2026-11-30T21:40:03Z | K1c KAFKA RESTART
+ Container bsm461-kafka Restarting 
+ Container bsm461-kafka Started 
+2026-11-30T21:40:27Z | K1c kafka healthy
+{"etiket": "K1c", "kafkadaki_mesaj": 23415, "benzersiz_mesaj": 23415, "cift_mesaj": 0, "uretici_toplam": 23415, "kayip": 0, "kayip_yuzde": 0.0}
+2026-11-30T21:40:28Z | K1b uretici basladi: --hiz 100 --sure 600 konu=kirilma_k1b
+2026-11-30T21:41:28Z | K1b KAFKA STOP
+ Container bsm461-kafka Stopping 
+ Container bsm461-kafka Stopped 
+2026-11-30T21:48:28Z | K1b KAFKA START
+ Container bsm461-kafka Starting 
+ Container bsm461-kafka Started 
+2026-11-30T21:48:52Z | K1b kafka healthy
+2026-11-30T21:50:31Z | K1b uretici bitti: toplam 58.599 olay
+{"etiket": "K1b", "kafkadaki_mesaj": 45502, "benzersiz_mesaj": 45502, "cift_mesaj": 0, "uretici_toplam": 58599, "kayip": 13097, "kayip_yuzde": 22.350210754449733}
+2026-11-30T21:50:31Z | BITTI

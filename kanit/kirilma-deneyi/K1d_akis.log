@@ -1,0 +1,1276 @@
+Picked up JAVA_TOOL_OPTIONS: -XX:+IgnoreUnrecognizedVMOptions -XX:UseSVE=0
+Picked up JAVA_TOOL_OPTIONS: -XX:+IgnoreUnrecognizedVMOptions -XX:UseSVE=0
+:: loading settings :: url = jar:file:/opt/spark/jars/ivy-2.5.1.jar!/org/apache/ivy/core/settings/ivysettings.xml
+Ivy Default Cache set to: /opt/ivy/cache
+The jars for the packages stored in: /opt/ivy/jars
+org.apache.spark#spark-sql-kafka-0-10_2.12 added as a dependency
+org.apache.hadoop#hadoop-aws added as a dependency
+io.delta#delta-spark_2.12 added as a dependency
+:: resolving dependencies :: org.apache.spark#spark-submit-parent-5a8fade8-17a3-466a-93f2-258f48ead2e7;1.0
+	confs: [default]
+	found org.apache.spark#spark-sql-kafka-0-10_2.12;3.5.3 in central
+	found org.apache.spark#spark-token-provider-kafka-0-10_2.12;3.5.3 in central
+	found org.apache.kafka#kafka-clients;3.4.1 in central
+	found org.lz4#lz4-java;1.8.0 in central
+	found org.xerial.snappy#snappy-java;1.1.10.5 in central
+	found org.slf4j#slf4j-api;2.0.7 in central
+	found org.apache.hadoop#hadoop-client-runtime;3.3.4 in central
+	found org.apache.hadoop#hadoop-client-api;3.3.4 in central
+	found commons-logging#commons-logging;1.1.3 in central
+	found com.google.code.findbugs#jsr305;3.0.0 in central
+	found org.apache.commons#commons-pool2;2.11.1 in central
+	found org.apache.hadoop#hadoop-aws;3.3.4 in central
+	found com.amazonaws#aws-java-sdk-bundle;1.12.262 in central
+	found org.wildfly.openssl#wildfly-openssl;1.0.7.Final in central
+	found io.delta#delta-spark_2.12;3.2.1 in central
+	found io.delta#delta-storage;3.2.1 in central
+	found org.antlr#antlr4-runtime;4.9.3 in central
+:: resolution report :: resolve 234ms :: artifacts dl 6ms
+	:: modules in use:
+	com.amazonaws#aws-java-sdk-bundle;1.12.262 from central in [default]
+	com.google.code.findbugs#jsr305;3.0.0 from central in [default]
+	commons-logging#commons-logging;1.1.3 from central in [default]
+	io.delta#delta-spark_2.12;3.2.1 from central in [default]
+	io.delta#delta-storage;3.2.1 from central in [default]
+	org.antlr#antlr4-runtime;4.9.3 from central in [default]
+	org.apache.commons#commons-pool2;2.11.1 from central in [default]
+	org.apache.hadoop#hadoop-aws;3.3.4 from central in [default]
+	org.apache.hadoop#hadoop-client-api;3.3.4 from central in [default]
+	org.apache.hadoop#hadoop-client-runtime;3.3.4 from central in [default]
+	org.apache.kafka#kafka-clients;3.4.1 from central in [default]
+	org.apache.spark#spark-sql-kafka-0-10_2.12;3.5.3 from central in [default]
+	org.apache.spark#spark-token-provider-kafka-0-10_2.12;3.5.3 from central in [default]
+	org.lz4#lz4-java;1.8.0 from central in [default]
+	org.slf4j#slf4j-api;2.0.7 from central in [default]
+	org.wildfly.openssl#wildfly-openssl;1.0.7.Final from central in [default]
+	org.xerial.snappy#snappy-java;1.1.10.5 from central in [default]
+	---------------------------------------------------------------------
+	|                  |            modules            ||   artifacts   |
+	|       conf       | number| search|dwnlded|evicted|| number|dwnlded|
+	---------------------------------------------------------------------
+	|      default     |   17  |   0   |   0   |   0   ||   17  |   0   |
+	---------------------------------------------------------------------
+:: retrieving :: org.apache.spark#spark-submit-parent-5a8fade8-17a3-466a-93f2-258f48ead2e7
+	confs: [default]
+	0 artifacts copied, 17 already retrieved (0kB/6ms)
+21:58:35 WARN ResolveWriteToStream: Temporary checkpoint location created which is deleted normally when the query didn't fail: /tmp/temporary-a16e95e6-3dc7-4691-92df-c1149dfc0806. If it's required to delete it under any circumstances, please set spark.sql.streaming.forceDeleteTempCheckpointLocation to true. Important to know deleting temp checkpoint folder is best effort.
+21:58:35 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+21:58:35 WARN ResolveWriteToStream: Temporary checkpoint location created which is deleted normally when the query didn't fail: /tmp/temporary-03ceec4f-14ad-4bb6-9587-2710f9457a38. If it's required to delete it under any circumstances, please set spark.sql.streaming.forceDeleteTempCheckpointLocation to true. Important to know deleting temp checkpoint folder is best effort.
+21:58:35 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+21:58:35 WARN ResolveWriteToStream: Temporary checkpoint location created which is deleted normally when the query didn't fail: /tmp/temporary-00b3d555-057b-44e1-b3a6-a4a97e22d73f. If it's required to delete it under any circumstances, please set spark.sql.streaming.forceDeleteTempCheckpointLocation to true. Important to know deleting temp checkpoint folder is best effort.
+21:58:35 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+-------------------------------------------
+Batch: 0
+-------------------------------------------
++-----------------+-------------+-----+-------------------+-----------------------+
+|pencere_baslangic|pencere_bitis|bolge|gecerli_olay_sayisi|ortalama_gecikme_saniye|
++-----------------+-------------+-----+-------------------+-----------------------+
++-----------------+-------------+-----+-------------------+-----------------------+
+
+-------------------------------------------
+Batch: 0
+-------------------------------------------
++-----------------+-------------+-----+-----------+-----------------+------------+-----------------+
+|pencere_baslangic|pencere_bitis|bolge|olay_sayisi|ortalama_sicaklik|ortalama_nem|ortalama_titresim|
++-----------------+-------------+-----+-----------+-----------------+------------+-----------------+
++-----------------+-------------+-----+-----------+-----------------+------------+-----------------+
+
+-------------------------------------------
+Batch: 0
+-------------------------------------------
++-----------------+-------------+-------------------+
+|pencere_baslangic|pencere_bitis|gecerli_olay_sayisi|
++-----------------+-------------+-------------------+
++-----------------+-------------+-------------------+
+
+-------------------------------------------
+Batch: 1
+-------------------------------------------
+-------------------------------------------
+Batch: 1
+-------------------------------------------
+-------------------------------------------
+Batch: 1
+-------------------------------------------
++-------------------+-------------+-------------------+
+|pencere_baslangic  |pencere_bitis|gecerli_olay_sayisi|
++-------------------+-------------+-------------------+
+|2026-11-30 22:00:00|22:01:00     |887                |
++-------------------+-------------+-------------------+
+
++-------------------+-------------+------------+-------------------+-----------------------+
+|pencere_baslangic  |pencere_bitis|bolge       |gecerli_olay_sayisi|ortalama_gecikme_saniye|
++-------------------+-------------+------------+-------------------+-----------------------+
+|2026-11-30 22:00:00|22:01:00     |Marmara     |131                |4.19                   |
+|2026-11-30 22:00:00|22:01:00     |Ege         |113                |4.82                   |
+|2026-11-30 22:00:00|22:01:00     |Karadeniz   |129                |4.87                   |
+|2026-11-30 22:00:00|22:01:00     |Akdeniz     |124                |4.23                   |
+|2026-11-30 22:00:00|22:01:00     |Doğu Anadolu|132                |4.11                   |
+|2026-11-30 22:00:00|22:01:00     |İç Anadolu  |131                |4.22                   |
+|2026-11-30 22:00:00|22:01:00     |Güneydoğu   |127                |4.24                   |
++-------------------+-------------+------------+-------------------+-----------------------+
+
++-------------------+-------------+------------+-----------+-----------------+------------+-----------------+
+|pencere_baslangic  |pencere_bitis|bolge       |olay_sayisi|ortalama_sicaklik|ortalama_nem|ortalama_titresim|
++-------------------+-------------+------------+-----------+-----------------+------------+-----------------+
+|2026-11-30 22:00:00|22:01:00     |Marmara     |131        |17.21            |50.24       |0.201            |
+|2026-11-30 22:00:00|22:01:00     |Ege         |113        |20.82            |47.91       |0.216            |
+|2026-11-30 22:00:00|22:01:00     |Karadeniz   |129        |11.3             |59.9        |0.201            |
+|2026-11-30 22:00:00|22:01:00     |Akdeniz     |124        |24.06            |44.88       |0.201            |
+|2026-11-30 22:00:00|22:01:00     |Doğu Anadolu|132        |10.37            |62.57       |0.203            |
+|2026-11-30 22:00:00|22:01:00     |İç Anadolu  |131        |13.82            |57.3        |0.226            |
+|2026-11-30 22:00:00|22:01:00     |Güneydoğu   |127        |27.34            |46.23       |0.219            |
++-------------------+-------------+------------+-----------+-----------------+------------+-----------------+
+
+-------------------------------------------
+Batch: 2
+-------------------------------------------
++-------------------+-------------+-------------------+
+|pencere_baslangic  |pencere_bitis|gecerli_olay_sayisi|
++-------------------+-------------+-------------------+
+|2026-11-30 22:00:00|22:01:00     |1871               |
++-------------------+-------------+-------------------+
+
+-------------------------------------------
+Batch: 2
+-------------------------------------------
++-------------------+-------------+------------+-----------+-----------------+------------+-----------------+
+|pencere_baslangic  |pencere_bitis|bolge       |olay_sayisi|ortalama_sicaklik|ortalama_nem|ortalama_titresim|
++-------------------+-------------+------------+-----------+-----------------+------------+-----------------+
+|2026-11-30 22:00:00|22:01:00     |Ege         |249        |20.75            |47.62       |0.206            |
+|2026-11-30 22:00:00|22:01:00     |Marmara     |267        |17.27            |50.24       |0.201            |
+|2026-11-30 22:00:00|22:01:00     |Karadeniz   |296        |11.36            |60.0        |0.205            |
+|2026-11-30 22:00:00|22:01:00     |Akdeniz     |263        |24.25            |45.08       |0.21             |
+|2026-11-30 22:00:00|22:01:00     |Doğu Anadolu|264        |10.4             |62.39       |0.202            |
+|2026-11-30 22:00:00|22:01:00     |İç Anadolu  |267        |13.82            |57.09       |0.224            |
+|2026-11-30 22:00:00|22:01:00     |Güneydoğu   |265        |27.24            |46.1        |0.208            |
++-------------------+-------------+------------+-----------+-----------------+------------+-----------------+
+
+-------------------------------------------
+Batch: 2
+-------------------------------------------
++-------------------+-------------+------------+-------------------+-----------------------+
+|pencere_baslangic  |pencere_bitis|bolge       |gecerli_olay_sayisi|ortalama_gecikme_saniye|
++-------------------+-------------+------------+-------------------+-----------------------+
+|2026-11-30 22:00:00|22:01:00     |Ege         |249                |4.68                   |
+|2026-11-30 22:00:00|22:01:00     |Marmara     |267                |4.56                   |
+|2026-11-30 22:00:00|22:01:00     |Karadeniz   |296                |4.89                   |
+|2026-11-30 22:00:00|22:01:00     |Akdeniz     |263                |4.71                   |
+|2026-11-30 22:00:00|22:01:00     |Doğu Anadolu|264                |4.27                   |
+|2026-11-30 22:00:00|22:01:00     |İç Anadolu  |267                |4.62                   |
+|2026-11-30 22:00:00|22:01:00     |Güneydoğu   |265                |4.43                   |
++-------------------+-------------+------------+-------------------+-----------------------+
+
+-------------------------------------------
+Batch: 3
+-------------------------------------------
++-------------------+-------------+-------------------+
+|pencere_baslangic  |pencere_bitis|gecerli_olay_sayisi|
++-------------------+-------------+-------------------+
+|2026-11-30 22:00:00|22:01:00     |2857               |
++-------------------+-------------+-------------------+
+
+-------------------------------------------
+Batch: 3
+-------------------------------------------
++-------------------+-------------+------------+-----------+-----------------+------------+-----------------+
+|pencere_baslangic  |pencere_bitis|bolge       |olay_sayisi|ortalama_sicaklik|ortalama_nem|ortalama_titresim|
++-------------------+-------------+------------+-----------+-----------------+------------+-----------------+
+|2026-11-30 22:00:00|22:01:00     |Marmara     |405        |17.25            |50.13       |0.2              |
+|2026-11-30 22:00:00|22:01:00     |Ege         |383        |20.66            |47.65       |0.202            |
+|2026-11-30 22:00:00|22:01:00     |Karadeniz   |435        |11.33            |60.05       |0.205            |
+|2026-11-30 22:00:00|22:01:00     |Akdeniz     |407        |24.28            |45.13       |0.212            |
+|2026-11-30 22:00:00|22:01:00     |Doğu Anadolu|398        |10.37            |62.26       |0.203            |
+|2026-11-30 22:00:00|22:01:00     |İç Anadolu  |427        |13.72            |57.04       |0.217            |
+|2026-11-30 22:00:00|22:01:00     |Güneydoğu   |402        |27.36            |46.12       |0.211            |
++-------------------+-------------+------------+-----------+-----------------+------------+-----------------+
+
+-------------------------------------------
+Batch: 3
+-------------------------------------------
++-------------------+-------------+------------+-------------------+-----------------------+
+|pencere_baslangic  |pencere_bitis|bolge       |gecerli_olay_sayisi|ortalama_gecikme_saniye|
++-------------------+-------------+------------+-------------------+-----------------------+
+|2026-11-30 22:00:00|22:01:00     |Marmara     |405                |4.75                   |
+|2026-11-30 22:00:00|22:01:00     |Ege         |383                |4.64                   |
+|2026-11-30 22:00:00|22:01:00     |Karadeniz   |435                |4.84                   |
+|2026-11-30 22:00:00|22:01:00     |Akdeniz     |407                |4.66                   |
+|2026-11-30 22:00:00|22:01:00     |Doğu Anadolu|398                |4.35                   |
+|2026-11-30 22:00:00|22:01:00     |İç Anadolu  |427                |4.73                   |
+|2026-11-30 22:00:00|22:01:00     |Güneydoğu   |402                |4.59                   |
++-------------------+-------------+------------+-------------------+-----------------------+
+
+-------------------------------------------
+Batch: 4
+-------------------------------------------
++-------------------+-------------+-------------------+
+|pencere_baslangic  |pencere_bitis|gecerli_olay_sayisi|
++-------------------+-------------+-------------------+
+|2026-11-30 22:00:00|22:01:00     |3840               |
++-------------------+-------------+-------------------+
+
+-------------------------------------------
+Batch: 4
+-------------------------------------------
++-------------------+-------------+------------+-------------------+-----------------------+
+|pencere_baslangic  |pencere_bitis|bolge       |gecerli_olay_sayisi|ortalama_gecikme_saniye|
++-------------------+-------------+------------+-------------------+-----------------------+
+|2026-11-30 22:00:00|22:01:00     |Marmara     |535                |4.67                   |
+|2026-11-30 22:00:00|22:01:00     |Ege         |552                |4.63                   |
+|2026-11-30 22:00:00|22:01:00     |Karadeniz   |577                |4.87                   |
+|2026-11-30 22:00:00|22:01:00     |Akdeniz     |535                |4.6                    |
+|2026-11-30 22:00:00|22:01:00     |İç Anadolu  |553                |4.75                   |
+|2026-11-30 22:00:00|22:01:00     |Doğu Anadolu|540                |4.36                   |
+|2026-11-30 22:00:00|22:01:00     |Güneydoğu   |548                |4.75                   |
++-------------------+-------------+------------+-------------------+-----------------------+
+
+-------------------------------------------
+Batch: 4
+-------------------------------------------
++-------------------+-------------+------------+-----------+-----------------+------------+-----------------+
+|pencere_baslangic  |pencere_bitis|bolge       |olay_sayisi|ortalama_sicaklik|ortalama_nem|ortalama_titresim|
++-------------------+-------------+------------+-----------+-----------------+------------+-----------------+
+|2026-11-30 22:00:00|22:01:00     |Marmara     |535        |17.32            |50.04       |0.207            |
+|2026-11-30 22:00:00|22:01:00     |Ege         |552        |20.62            |47.75       |0.201            |
+|2026-11-30 22:00:00|22:01:00     |Karadeniz   |577        |11.33            |60.13       |0.203            |
+|2026-11-30 22:00:00|22:01:00     |Akdeniz     |535        |24.32            |45.15       |0.208            |
+|2026-11-30 22:00:00|22:01:00     |İç Anadolu  |553        |13.67            |56.99       |0.213            |
+|2026-11-30 22:00:00|22:01:00     |Doğu Anadolu|540        |10.35            |62.25       |0.203            |
+|2026-11-30 22:00:00|22:01:00     |Güneydoğu   |548        |27.32            |46.17       |0.208            |
++-------------------+-------------+------------+-----------+-----------------+------------+-----------------+
+
+-------------------------------------------
+Batch: 5
+-------------------------------------------
++-------------------+-------------+-------------------+
+|pencere_baslangic  |pencere_bitis|gecerli_olay_sayisi|
++-------------------+-------------+-------------------+
+|2026-11-30 22:00:00|22:01:00     |4827               |
++-------------------+-------------+-------------------+
+
+-------------------------------------------
+Batch: 5
+-------------------------------------------
++-------------------+-------------+------------+-------------------+-----------------------+
+|pencere_baslangic  |pencere_bitis|bolge       |gecerli_olay_sayisi|ortalama_gecikme_saniye|
++-------------------+-------------+------------+-------------------+-----------------------+
+|2026-11-30 22:00:00|22:01:00     |Ege         |689                |4.59                   |
+|2026-11-30 22:00:00|22:01:00     |Marmara     |656                |4.64                   |
+|2026-11-30 22:00:00|22:01:00     |Karadeniz   |737                |4.79                   |
+|2026-11-30 22:00:00|22:01:00     |Akdeniz     |665                |4.6                    |
+|2026-11-30 22:00:00|22:01:00     |Doğu Anadolu|673                |4.36                   |
+|2026-11-30 22:00:00|22:01:00     |İç Anadolu  |696                |4.82                   |
+|2026-11-30 22:00:00|22:01:00     |Güneydoğu   |711                |4.78                   |
++-------------------+-------------+------------+-------------------+-----------------------+
+
+-------------------------------------------
+Batch: 5
+-------------------------------------------
++-------------------+-------------+------------+-----------+-----------------+------------+-----------------+
+|pencere_baslangic  |pencere_bitis|bolge       |olay_sayisi|ortalama_sicaklik|ortalama_nem|ortalama_titresim|
++-------------------+-------------+------------+-----------+-----------------+------------+-----------------+
+|2026-11-30 22:00:00|22:01:00     |Ege         |689        |20.62            |47.71       |0.201            |
+|2026-11-30 22:00:00|22:01:00     |Marmara     |656        |17.31            |50.1        |0.206            |
+|2026-11-30 22:00:00|22:01:00     |Karadeniz   |737        |11.31            |60.15       |0.202            |
+|2026-11-30 22:00:00|22:01:00     |Akdeniz     |665        |24.27            |45.11       |0.207            |
+|2026-11-30 22:00:00|22:01:00     |Doğu Anadolu|673        |10.33            |62.22       |0.203            |
+|2026-11-30 22:00:00|22:01:00     |İç Anadolu  |696        |13.7             |56.92       |0.215            |
+|2026-11-30 22:00:00|22:01:00     |Güneydoğu   |711        |27.36            |46.24       |0.209            |
++-------------------+-------------+------------+-----------+-----------------+------------+-----------------+
+
+-------------------------------------------
+Batch: 6
+-------------------------------------------
++-------------------+-------------+------------+-----------+-----------------+------------+-----------------+
+|pencere_baslangic  |pencere_bitis|bolge       |olay_sayisi|ortalama_sicaklik|ortalama_nem|ortalama_titresim|
++-------------------+-------------+------------+-----------+-----------------+------------+-----------------+
+|2026-11-30 22:00:00|22:01:00     |Marmara     |793        |17.32            |50.1        |0.205            |
+|2026-11-30 22:00:00|22:01:00     |Ege         |839        |20.67            |47.74       |0.209            |
+|2026-11-30 22:00:00|22:01:00     |Karadeniz   |872        |11.31            |60.19       |0.203            |
+|2026-11-30 22:00:00|22:01:00     |Akdeniz     |800        |24.29            |45.14       |0.21             |
+|2026-11-30 22:00:00|22:01:00     |Doğu Anadolu|797        |10.38            |62.18       |0.206            |
+|2026-11-30 22:00:00|22:01:00     |İç Anadolu  |841        |13.71            |56.93       |0.218            |
+|2026-11-30 22:00:00|22:01:00     |Güneydoğu   |867        |27.36            |46.14       |0.209            |
++-------------------+-------------+------------+-----------+-----------------+------------+-----------------+
+
+-------------------------------------------
+Batch: 6
+-------------------------------------------
++-------------------+-------------+-------------------+
+|pencere_baslangic  |pencere_bitis|gecerli_olay_sayisi|
++-------------------+-------------+-------------------+
+|2026-11-30 22:00:00|22:01:00     |5809               |
++-------------------+-------------+-------------------+
+
+-------------------------------------------
+Batch: 6
+-------------------------------------------
++-------------------+-------------+------------+-------------------+-----------------------+
+|pencere_baslangic  |pencere_bitis|bolge       |gecerli_olay_sayisi|ortalama_gecikme_saniye|
++-------------------+-------------+------------+-------------------+-----------------------+
+|2026-11-30 22:00:00|22:01:00     |Marmara     |793                |4.64                   |
+|2026-11-30 22:00:00|22:01:00     |Ege         |839                |4.59                   |
+|2026-11-30 22:00:00|22:01:00     |Karadeniz   |872                |4.72                   |
+|2026-11-30 22:00:00|22:01:00     |Akdeniz     |800                |4.71                   |
+|2026-11-30 22:00:00|22:01:00     |Doğu Anadolu|797                |4.35                   |
+|2026-11-30 22:00:00|22:01:00     |İç Anadolu  |841                |4.79                   |
+|2026-11-30 22:00:00|22:01:00     |Güneydoğu   |867                |4.72                   |
++-------------------+-------------+------------+-------------------+-----------------------+
+
+-------------------------------------------
+Batch: 7
+-------------------------------------------
++-------------------+-------------+-------------------+
+|pencere_baslangic  |pencere_bitis|gecerli_olay_sayisi|
++-------------------+-------------+-------------------+
+|2026-11-30 22:01:00|22:02:00     |876                |
++-------------------+-------------+-------------------+
+
+-------------------------------------------
+Batch: 7
+-------------------------------------------
++-------------------+-------------+------------+-----------+-----------------+------------+-----------------+
+|pencere_baslangic  |pencere_bitis|bolge       |olay_sayisi|ortalama_sicaklik|ortalama_nem|ortalama_titresim|
++-------------------+-------------+------------+-----------+-----------------+------------+-----------------+
+|2026-11-30 22:01:00|22:02:00     |İç Anadolu  |121        |13.49            |57.1        |0.202            |
+|2026-11-30 22:01:00|22:02:00     |Marmara     |120        |17.51            |49.72       |0.205            |
+|2026-11-30 22:01:00|22:02:00     |Doğu Anadolu|134        |10.36            |62.13       |0.198            |
+|2026-11-30 22:01:00|22:02:00     |Karadeniz   |125        |11.39            |60.2        |0.202            |
+|2026-11-30 22:01:00|22:02:00     |Akdeniz     |124        |24.1             |45.25       |0.195            |
+|2026-11-30 22:01:00|22:02:00     |Ege         |137        |20.55            |47.69       |0.197            |
+|2026-11-30 22:01:00|22:02:00     |Güneydoğu   |115        |27.26            |46.2        |0.2              |
++-------------------+-------------+------------+-----------+-----------------+------------+-----------------+
+
+-------------------------------------------
+Batch: 7
+-------------------------------------------
++-------------------+-------------+------------+-------------------+-----------------------+
+|pencere_baslangic  |pencere_bitis|bolge       |gecerli_olay_sayisi|ortalama_gecikme_saniye|
++-------------------+-------------+------------+-------------------+-----------------------+
+|2026-11-30 22:01:00|22:02:00     |İç Anadolu  |121                |5.18                   |
+|2026-11-30 22:01:00|22:02:00     |Marmara     |120                |4.91                   |
+|2026-11-30 22:01:00|22:02:00     |Doğu Anadolu|134                |4.9                    |
+|2026-11-30 22:01:00|22:02:00     |Karadeniz   |125                |5.36                   |
+|2026-11-30 22:01:00|22:02:00     |Akdeniz     |124                |5.18                   |
+|2026-11-30 22:01:00|22:02:00     |Ege         |137                |4.79                   |
+|2026-11-30 22:01:00|22:02:00     |Güneydoğu   |115                |4.94                   |
++-------------------+-------------+------------+-------------------+-----------------------+
+
+-------------------------------------------
+Batch: 8
+-------------------------------------------
++-------------------+-------------+-------------------+
+|pencere_baslangic  |pencere_bitis|gecerli_olay_sayisi|
++-------------------+-------------+-------------------+
+|2026-11-30 22:01:00|22:02:00     |1857               |
++-------------------+-------------+-------------------+
+
+-------------------------------------------
+Batch: 8
+-------------------------------------------
++-------------------+-------------+------------+-----------+-----------------+------------+-----------------+
+|pencere_baslangic  |pencere_bitis|bolge       |olay_sayisi|ortalama_sicaklik|ortalama_nem|ortalama_titresim|
++-------------------+-------------+------------+-----------+-----------------+------------+-----------------+
+|2026-11-30 22:01:00|22:02:00     |Marmara     |246        |17.57            |49.68       |0.212            |
+|2026-11-30 22:01:00|22:02:00     |İç Anadolu  |251        |13.55            |56.9        |0.199            |
+|2026-11-30 22:01:00|22:02:00     |Doğu Anadolu|285        |10.3             |62.23       |0.197            |
+|2026-11-30 22:01:00|22:02:00     |Karadeniz   |277        |11.39            |60.3        |0.197            |
+|2026-11-30 22:01:00|22:02:00     |Akdeniz     |276        |24.11            |45.28       |0.198            |
+|2026-11-30 22:01:00|22:02:00     |Ege         |274        |20.54            |47.65       |0.203            |
+|2026-11-30 22:01:00|22:02:00     |Güneydoğu   |248        |27.31            |46.15       |0.212            |
++-------------------+-------------+------------+-----------+-----------------+------------+-----------------+
+
+-------------------------------------------
+Batch: 8
+-------------------------------------------
++-------------------+-------------+------------+-------------------+-----------------------+
+|pencere_baslangic  |pencere_bitis|bolge       |gecerli_olay_sayisi|ortalama_gecikme_saniye|
++-------------------+-------------+------------+-------------------+-----------------------+
+|2026-11-30 22:01:00|22:02:00     |Marmara     |246                |5.51                   |
+|2026-11-30 22:01:00|22:02:00     |İç Anadolu  |251                |5.4                    |
+|2026-11-30 22:01:00|22:02:00     |Doğu Anadolu|285                |5.35                   |
+|2026-11-30 22:01:00|22:02:00     |Karadeniz   |277                |5.26                   |
+|2026-11-30 22:01:00|22:02:00     |Akdeniz     |276                |5.06                   |
+|2026-11-30 22:01:00|22:02:00     |Ege         |274                |5.12                   |
+|2026-11-30 22:01:00|22:02:00     |Güneydoğu   |248                |5.23                   |
++-------------------+-------------+------------+-------------------+-----------------------+
+
+-------------------------------------------
+Batch: 9
+-------------------------------------------
++-------------------+-------------+-------------------+
+|pencere_baslangic  |pencere_bitis|gecerli_olay_sayisi|
++-------------------+-------------+-------------------+
+|2026-11-30 22:01:00|22:02:00     |2832               |
++-------------------+-------------+-------------------+
+
+-------------------------------------------
+Batch: 9
+-------------------------------------------
++-------------------+-------------+------------+-----------+-----------------+------------+-----------------+
+|pencere_baslangic  |pencere_bitis|bolge       |olay_sayisi|ortalama_sicaklik|ortalama_nem|ortalama_titresim|
++-------------------+-------------+------------+-----------+-----------------+------------+-----------------+
+|2026-11-30 22:01:00|22:02:00     |Marmara     |383        |17.5             |49.91       |0.209            |
+|2026-11-30 22:01:00|22:02:00     |İç Anadolu  |377        |13.58            |56.82       |0.198            |
+|2026-11-30 22:01:00|22:02:00     |Doğu Anadolu|420        |10.33            |62.22       |0.197            |
+|2026-11-30 22:01:00|22:02:00     |Karadeniz   |426        |11.39            |60.19       |0.202            |
+|2026-11-30 22:01:00|22:02:00     |Akdeniz     |424        |24.11            |45.35       |0.2              |
+|2026-11-30 22:01:00|22:02:00     |Güneydoğu   |381        |27.36            |46.07       |0.215            |
+|2026-11-30 22:01:00|22:02:00     |Ege         |421        |20.5             |47.8        |0.203            |
++-------------------+-------------+------------+-----------+-----------------+------------+-----------------+
+
+-------------------------------------------
+Batch: 9
+-------------------------------------------
++-------------------+-------------+------------+-------------------+-----------------------+
+|pencere_baslangic  |pencere_bitis|bolge       |gecerli_olay_sayisi|ortalama_gecikme_saniye|
++-------------------+-------------+------------+-------------------+-----------------------+
+|2026-11-30 22:01:00|22:02:00     |Marmara     |383                |5.5                    |
+|2026-11-30 22:01:00|22:02:00     |İç Anadolu  |377                |5.27                   |
+|2026-11-30 22:01:00|22:02:00     |Doğu Anadolu|420                |5.41                   |
+|2026-11-30 22:01:00|22:02:00     |Karadeniz   |426                |5.27                   |
+|2026-11-30 22:01:00|22:02:00     |Akdeniz     |424                |5.13                   |
+|2026-11-30 22:01:00|22:02:00     |Güneydoğu   |381                |5.28                   |
+|2026-11-30 22:01:00|22:02:00     |Ege         |421                |5.37                   |
++-------------------+-------------+------------+-------------------+-----------------------+
+
+22:02:40 WARN KafkaOffsetReaderAdmin: Error in attempt 1 getting Kafka offsets: 
+java.util.concurrent.ExecutionException: org.apache.kafka.common.errors.TimeoutException: Timed out waiting for a node assignment. Call: describeTopics
+	at java.util.concurrent.CompletableFuture.reportGet(CompletableFuture.java:396) ~[?:?]
+	at java.util.concurrent.CompletableFuture.get(CompletableFuture.java:2073) ~[?:?]
+	at org.apache.kafka.common.internals.KafkaFutureImpl.get(KafkaFutureImpl.java:165) ~[org.apache.kafka_kafka-clients-3.4.1.jar:?]
+	at org.apache.spark.sql.kafka010.ConsumerStrategy.retrieveAllPartitions(ConsumerStrategy.scala:66) ~[org.apache.spark_spark-sql-kafka-0-10_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.kafka010.ConsumerStrategy.retrieveAllPartitions$(ConsumerStrategy.scala:65) ~[org.apache.spark_spark-sql-kafka-0-10_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.kafka010.SubscribeStrategy.retrieveAllPartitions(ConsumerStrategy.scala:102) ~[org.apache.spark_spark-sql-kafka-0-10_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.kafka010.SubscribeStrategy.assignedTopicPartitions(ConsumerStrategy.scala:113) ~[org.apache.spark_spark-sql-kafka-0-10_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.kafka010.KafkaOffsetReaderAdmin.$anonfun$partitionsAssignedToAdmin$1(KafkaOffsetReaderAdmin.scala:499) ~[org.apache.spark_spark-sql-kafka-0-10_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.kafka010.KafkaOffsetReaderAdmin.withRetries(KafkaOffsetReaderAdmin.scala:518) ~[org.apache.spark_spark-sql-kafka-0-10_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.kafka010.KafkaOffsetReaderAdmin.partitionsAssignedToAdmin(KafkaOffsetReaderAdmin.scala:498) ~[org.apache.spark_spark-sql-kafka-0-10_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.kafka010.KafkaOffsetReaderAdmin.fetchLatestOffsets(KafkaOffsetReaderAdmin.scala:297) ~[org.apache.spark_spark-sql-kafka-0-10_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.kafka010.KafkaMicroBatchStream.latestOffset(KafkaMicroBatchStream.scala:130) ~[org.apache.spark_spark-sql-kafka-0-10_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.streaming.MicroBatchExecution.$anonfun$constructNextBatch$4(MicroBatchExecution.scala:491) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.streaming.ProgressReporter.reportTimeTaken(ProgressReporter.scala:427) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.streaming.ProgressReporter.reportTimeTaken$(ProgressReporter.scala:425) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.streaming.StreamExecution.reportTimeTaken(StreamExecution.scala:67) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.streaming.MicroBatchExecution.$anonfun$constructNextBatch$2(MicroBatchExecution.scala:490) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at scala.collection.TraversableLike.$anonfun$map$1(TraversableLike.scala:286) ~[scala-library-2.12.18.jar:?]
+	at scala.collection.Iterator.foreach(Iterator.scala:943) ~[scala-library-2.12.18.jar:?]
+	at scala.collection.Iterator.foreach$(Iterator.scala:943) ~[scala-library-2.12.18.jar:?]
+	at scala.collection.AbstractIterator.foreach(Iterator.scala:1431) ~[scala-library-2.12.18.jar:?]
+	at scala.collection.IterableLike.foreach(IterableLike.scala:74) ~[scala-library-2.12.18.jar:?]
+	at scala.collection.IterableLike.foreach$(IterableLike.scala:73) ~[scala-library-2.12.18.jar:?]
+	at scala.collection.AbstractIterable.foreach(Iterable.scala:56) ~[scala-library-2.12.18.jar:?]
+	at scala.collection.TraversableLike.map(TraversableLike.scala:286) ~[scala-library-2.12.18.jar:?]
+	at scala.collection.TraversableLike.map$(TraversableLike.scala:279) ~[scala-library-2.12.18.jar:?]
+	at scala.collection.AbstractTraversable.map(Traversable.scala:108) ~[scala-library-2.12.18.jar:?]
+	at org.apache.spark.sql.execution.streaming.MicroBatchExecution.$anonfun$constructNextBatch$1(MicroBatchExecution.scala:479) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at scala.runtime.java8.JFunction0$mcZ$sp.apply(JFunction0$mcZ$sp.java:23) ~[scala-library-2.12.18.jar:?]
+	at org.apache.spark.sql.execution.streaming.MicroBatchExecution.withProgressLocked(MicroBatchExecution.scala:810) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.streaming.MicroBatchExecution.constructNextBatch(MicroBatchExecution.scala:475) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.streaming.MicroBatchExecution.$anonfun$runActivatedStream$2(MicroBatchExecution.scala:268) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.java:23) ~[scala-library-2.12.18.jar:?]
+	at org.apache.spark.sql.execution.streaming.ProgressReporter.reportTimeTaken(ProgressReporter.scala:427) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.streaming.ProgressReporter.reportTimeTaken$(ProgressReporter.scala:425) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.streaming.StreamExecution.reportTimeTaken(StreamExecution.scala:67) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.streaming.MicroBatchExecution.$anonfun$runActivatedStream$1(MicroBatchExecution.scala:249) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.streaming.ProcessingTimeExecutor.execute(TriggerExecutor.scala:67) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.streaming.MicroBatchExecution.runActivatedStream(MicroBatchExecution.scala:239) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.streaming.StreamExecution.$anonfun$runStream$1(StreamExecution.scala:311) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.java:23) ~[scala-library-2.12.18.jar:?]
+	at org.apache.spark.sql.SparkSession.withActive(SparkSession.scala:900) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.streaming.StreamExecution.org$apache$spark$sql$execution$streaming$StreamExecution$$runStream(StreamExecution.scala:289) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.streaming.StreamExecution$$anon$1.$anonfun$run$1(StreamExecution.scala:211) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.java:23) [scala-library-2.12.18.jar:?]
+	at org.apache.spark.JobArtifactSet$.withActiveJobArtifactState(JobArtifactSet.scala:94) [spark-core_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.streaming.StreamExecution$$anon$1.run(StreamExecution.scala:211) [spark-sql_2.12-3.5.3.jar:3.5.3]
+Caused by: org.apache.kafka.common.errors.TimeoutException: Timed out waiting for a node assignment. Call: describeTopics
+22:02:40 WARN KafkaOffsetReaderAdmin: Error in attempt 1 getting Kafka offsets: 
+java.util.concurrent.ExecutionException: org.apache.kafka.common.errors.TimeoutException: Timed out waiting for a node assignment. Call: describeTopics
+	at java.util.concurrent.CompletableFuture.reportGet(CompletableFuture.java:396) ~[?:?]
+	at java.util.concurrent.CompletableFuture.get(CompletableFuture.java:2073) ~[?:?]
+	at org.apache.kafka.common.internals.KafkaFutureImpl.get(KafkaFutureImpl.java:165) ~[org.apache.kafka_kafka-clients-3.4.1.jar:?]
+	at org.apache.spark.sql.kafka010.ConsumerStrategy.retrieveAllPartitions(ConsumerStrategy.scala:66) ~[org.apache.spark_spark-sql-kafka-0-10_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.kafka010.ConsumerStrategy.retrieveAllPartitions$(ConsumerStrategy.scala:65) ~[org.apache.spark_spark-sql-kafka-0-10_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.kafka010.SubscribeStrategy.retrieveAllPartitions(ConsumerStrategy.scala:102) ~[org.apache.spark_spark-sql-kafka-0-10_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.kafka010.SubscribeStrategy.assignedTopicPartitions(ConsumerStrategy.scala:113) ~[org.apache.spark_spark-sql-kafka-0-10_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.kafka010.KafkaOffsetReaderAdmin.$anonfun$partitionsAssignedToAdmin$1(KafkaOffsetReaderAdmin.scala:499) ~[org.apache.spark_spark-sql-kafka-0-10_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.kafka010.KafkaOffsetReaderAdmin.withRetries(KafkaOffsetReaderAdmin.scala:518) ~[org.apache.spark_spark-sql-kafka-0-10_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.kafka010.KafkaOffsetReaderAdmin.partitionsAssignedToAdmin(KafkaOffsetReaderAdmin.scala:498) ~[org.apache.spark_spark-sql-kafka-0-10_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.kafka010.KafkaOffsetReaderAdmin.fetchLatestOffsets(KafkaOffsetReaderAdmin.scala:297) ~[org.apache.spark_spark-sql-kafka-0-10_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.kafka010.KafkaMicroBatchStream.latestOffset(KafkaMicroBatchStream.scala:130) ~[org.apache.spark_spark-sql-kafka-0-10_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.streaming.MicroBatchExecution.$anonfun$constructNextBatch$4(MicroBatchExecution.scala:491) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.streaming.ProgressReporter.reportTimeTaken(ProgressReporter.scala:427) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.streaming.ProgressReporter.reportTimeTaken$(ProgressReporter.scala:425) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.streaming.StreamExecution.reportTimeTaken(StreamExecution.scala:67) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.streaming.MicroBatchExecution.$anonfun$constructNextBatch$2(MicroBatchExecution.scala:490) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at scala.collection.TraversableLike.$anonfun$map$1(TraversableLike.scala:286) ~[scala-library-2.12.18.jar:?]
+	at scala.collection.Iterator.foreach(Iterator.scala:943) ~[scala-library-2.12.18.jar:?]
+	at scala.collection.Iterator.foreach$(Iterator.scala:943) ~[scala-library-2.12.18.jar:?]
+	at scala.collection.AbstractIterator.foreach(Iterator.scala:1431) ~[scala-library-2.12.18.jar:?]
+	at scala.collection.IterableLike.foreach(IterableLike.scala:74) ~[scala-library-2.12.18.jar:?]
+	at scala.collection.IterableLike.foreach$(IterableLike.scala:73) ~[scala-library-2.12.18.jar:?]
+	at scala.collection.AbstractIterable.foreach(Iterable.scala:56) ~[scala-library-2.12.18.jar:?]
+	at scala.collection.TraversableLike.map(TraversableLike.scala:286) ~[scala-library-2.12.18.jar:?]
+	at scala.collection.TraversableLike.map$(TraversableLike.scala:279) ~[scala-library-2.12.18.jar:?]
+	at scala.collection.AbstractTraversable.map(Traversable.scala:108) ~[scala-library-2.12.18.jar:?]
+	at org.apache.spark.sql.execution.streaming.MicroBatchExecution.$anonfun$constructNextBatch$1(MicroBatchExecution.scala:479) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at scala.runtime.java8.JFunction0$mcZ$sp.apply(JFunction0$mcZ$sp.java:23) ~[scala-library-2.12.18.jar:?]
+	at org.apache.spark.sql.execution.streaming.MicroBatchExecution.withProgressLocked(MicroBatchExecution.scala:810) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.streaming.MicroBatchExecution.constructNextBatch(MicroBatchExecution.scala:475) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.streaming.MicroBatchExecution.$anonfun$runActivatedStream$2(MicroBatchExecution.scala:268) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.java:23) ~[scala-library-2.12.18.jar:?]
+	at org.apache.spark.sql.execution.streaming.ProgressReporter.reportTimeTaken(ProgressReporter.scala:427) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.streaming.ProgressReporter.reportTimeTaken$(ProgressReporter.scala:425) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.streaming.StreamExecution.reportTimeTaken(StreamExecution.scala:67) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.streaming.MicroBatchExecution.$anonfun$runActivatedStream$1(MicroBatchExecution.scala:249) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.streaming.ProcessingTimeExecutor.execute(TriggerExecutor.scala:67) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.streaming.MicroBatchExecution.runActivatedStream(MicroBatchExecution.scala:239) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.streaming.StreamExecution.$anonfun$runStream$1(StreamExecution.scala:311) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.java:23) ~[scala-library-2.12.18.jar:?]
+	at org.apache.spark.sql.SparkSession.withActive(SparkSession.scala:900) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.streaming.StreamExecution.org$apache$spark$sql$execution$streaming$StreamExecution$$runStream(StreamExecution.scala:289) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.streaming.StreamExecution$$anon$1.$anonfun$run$1(StreamExecution.scala:211) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.java:23) [scala-library-2.12.18.jar:?]
+	at org.apache.spark.JobArtifactSet$.withActiveJobArtifactState(JobArtifactSet.scala:94) [spark-core_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.streaming.StreamExecution$$anon$1.run(StreamExecution.scala:211) [spark-sql_2.12-3.5.3.jar:3.5.3]
+Caused by: org.apache.kafka.common.errors.TimeoutException: Timed out waiting for a node assignment. Call: describeTopics
+22:02:40 WARN KafkaOffsetReaderAdmin: Error in attempt 1 getting Kafka offsets: 
+java.util.concurrent.ExecutionException: org.apache.kafka.common.errors.TimeoutException: Timed out waiting for a node assignment. Call: describeTopics
+	at java.util.concurrent.CompletableFuture.reportGet(CompletableFuture.java:396) ~[?:?]
+	at java.util.concurrent.CompletableFuture.get(CompletableFuture.java:2073) ~[?:?]
+	at org.apache.kafka.common.internals.KafkaFutureImpl.get(KafkaFutureImpl.java:165) ~[org.apache.kafka_kafka-clients-3.4.1.jar:?]
+	at org.apache.spark.sql.kafka010.ConsumerStrategy.retrieveAllPartitions(ConsumerStrategy.scala:66) ~[org.apache.spark_spark-sql-kafka-0-10_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.kafka010.ConsumerStrategy.retrieveAllPartitions$(ConsumerStrategy.scala:65) ~[org.apache.spark_spark-sql-kafka-0-10_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.kafka010.SubscribeStrategy.retrieveAllPartitions(ConsumerStrategy.scala:102) ~[org.apache.spark_spark-sql-kafka-0-10_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.kafka010.SubscribeStrategy.assignedTopicPartitions(ConsumerStrategy.scala:113) ~[org.apache.spark_spark-sql-kafka-0-10_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.kafka010.KafkaOffsetReaderAdmin.$anonfun$partitionsAssignedToAdmin$1(KafkaOffsetReaderAdmin.scala:499) ~[org.apache.spark_spark-sql-kafka-0-10_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.kafka010.KafkaOffsetReaderAdmin.withRetries(KafkaOffsetReaderAdmin.scala:518) ~[org.apache.spark_spark-sql-kafka-0-10_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.kafka010.KafkaOffsetReaderAdmin.partitionsAssignedToAdmin(KafkaOffsetReaderAdmin.scala:498) ~[org.apache.spark_spark-sql-kafka-0-10_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.kafka010.KafkaOffsetReaderAdmin.fetchLatestOffsets(KafkaOffsetReaderAdmin.scala:297) ~[org.apache.spark_spark-sql-kafka-0-10_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.kafka010.KafkaMicroBatchStream.latestOffset(KafkaMicroBatchStream.scala:130) ~[org.apache.spark_spark-sql-kafka-0-10_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.streaming.MicroBatchExecution.$anonfun$constructNextBatch$4(MicroBatchExecution.scala:491) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.streaming.ProgressReporter.reportTimeTaken(ProgressReporter.scala:427) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.streaming.ProgressReporter.reportTimeTaken$(ProgressReporter.scala:425) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.streaming.StreamExecution.reportTimeTaken(StreamExecution.scala:67) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.streaming.MicroBatchExecution.$anonfun$constructNextBatch$2(MicroBatchExecution.scala:490) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at scala.collection.TraversableLike.$anonfun$map$1(TraversableLike.scala:286) ~[scala-library-2.12.18.jar:?]
+	at scala.collection.Iterator.foreach(Iterator.scala:943) ~[scala-library-2.12.18.jar:?]
+	at scala.collection.Iterator.foreach$(Iterator.scala:943) ~[scala-library-2.12.18.jar:?]
+	at scala.collection.AbstractIterator.foreach(Iterator.scala:1431) ~[scala-library-2.12.18.jar:?]
+	at scala.collection.IterableLike.foreach(IterableLike.scala:74) ~[scala-library-2.12.18.jar:?]
+	at scala.collection.IterableLike.foreach$(IterableLike.scala:73) ~[scala-library-2.12.18.jar:?]
+	at scala.collection.AbstractIterable.foreach(Iterable.scala:56) ~[scala-library-2.12.18.jar:?]
+	at scala.collection.TraversableLike.map(TraversableLike.scala:286) ~[scala-library-2.12.18.jar:?]
+	at scala.collection.TraversableLike.map$(TraversableLike.scala:279) ~[scala-library-2.12.18.jar:?]
+	at scala.collection.AbstractTraversable.map(Traversable.scala:108) ~[scala-library-2.12.18.jar:?]
+	at org.apache.spark.sql.execution.streaming.MicroBatchExecution.$anonfun$constructNextBatch$1(MicroBatchExecution.scala:479) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at scala.runtime.java8.JFunction0$mcZ$sp.apply(JFunction0$mcZ$sp.java:23) ~[scala-library-2.12.18.jar:?]
+	at org.apache.spark.sql.execution.streaming.MicroBatchExecution.withProgressLocked(MicroBatchExecution.scala:810) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.streaming.MicroBatchExecution.constructNextBatch(MicroBatchExecution.scala:475) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.streaming.MicroBatchExecution.$anonfun$runActivatedStream$2(MicroBatchExecution.scala:268) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.java:23) ~[scala-library-2.12.18.jar:?]
+	at org.apache.spark.sql.execution.streaming.ProgressReporter.reportTimeTaken(ProgressReporter.scala:427) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.streaming.ProgressReporter.reportTimeTaken$(ProgressReporter.scala:425) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.streaming.StreamExecution.reportTimeTaken(StreamExecution.scala:67) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.streaming.MicroBatchExecution.$anonfun$runActivatedStream$1(MicroBatchExecution.scala:249) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.streaming.ProcessingTimeExecutor.execute(TriggerExecutor.scala:67) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.streaming.MicroBatchExecution.runActivatedStream(MicroBatchExecution.scala:239) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.streaming.StreamExecution.$anonfun$runStream$1(StreamExecution.scala:311) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.java:23) ~[scala-library-2.12.18.jar:?]
+	at org.apache.spark.sql.SparkSession.withActive(SparkSession.scala:900) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.streaming.StreamExecution.org$apache$spark$sql$execution$streaming$StreamExecution$$runStream(StreamExecution.scala:289) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.streaming.StreamExecution$$anon$1.$anonfun$run$1(StreamExecution.scala:211) ~[spark-sql_2.12-3.5.3.jar:3.5.3]
+	at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.java:23) [scala-library-2.12.18.jar:?]
+	at org.apache.spark.JobArtifactSet$.withActiveJobArtifactState(JobArtifactSet.scala:94) [spark-core_2.12-3.5.3.jar:3.5.3]
+	at org.apache.spark.sql.execution.streaming.StreamExecution$$anon$1.run(StreamExecution.scala:211) [spark-sql_2.12-3.5.3.jar:3.5.3]
+Caused by: org.apache.kafka.common.errors.TimeoutException: Timed out waiting for a node assignment. Call: describeTopics
+-------------------------------------------
+Batch: 10
+-------------------------------------------
++-------------------+-------------+------------+-------------------+-----------------------+
+|pencere_baslangic  |pencere_bitis|bolge       |gecerli_olay_sayisi|ortalama_gecikme_saniye|
++-------------------+-------------+------------+-------------------+-----------------------+
+|2026-11-30 22:01:00|22:02:00     |Marmara     |406                |9.46                   |
+|2026-11-30 22:01:00|22:02:00     |İç Anadolu  |403                |9.79                   |
+|2026-11-30 22:01:00|22:02:00     |Doğu Anadolu|449                |9.92                   |
+|2026-11-30 22:01:00|22:02:00     |Karadeniz   |456                |9.87                   |
+|2026-11-30 22:01:00|22:02:00     |Akdeniz     |448                |8.87                   |
+|2026-11-30 22:01:00|22:02:00     |Güneydoğu   |409                |10.08                  |
+|2026-11-30 22:01:00|22:02:00     |Ege         |454                |10.46                  |
++-------------------+-------------+------------+-------------------+-----------------------+
+
+22:02:46 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 10000 milliseconds, but spent 66960 milliseconds
+-------------------------------------------
+Batch: 10
+-------------------------------------------
++-------------------+-------------+------------+-----------+-----------------+------------+-----------------+
+|pencere_baslangic  |pencere_bitis|bolge       |olay_sayisi|ortalama_sicaklik|ortalama_nem|ortalama_titresim|
++-------------------+-------------+------------+-----------+-----------------+------------+-----------------+
+|2026-11-30 22:01:00|22:02:00     |Marmara     |406        |17.57            |49.9        |0.218            |
+|2026-11-30 22:01:00|22:02:00     |İç Anadolu  |403        |13.6             |56.8        |0.199            |
+|2026-11-30 22:01:00|22:02:00     |Doğu Anadolu|449        |10.33            |62.18       |0.198            |
+|2026-11-30 22:01:00|22:02:00     |Karadeniz   |456        |11.39            |60.14       |0.202            |
+|2026-11-30 22:01:00|22:02:00     |Akdeniz     |448        |24.11            |45.33       |0.2              |
+|2026-11-30 22:01:00|22:02:00     |Güneydoğu   |409        |27.36            |46.02       |0.214            |
+|2026-11-30 22:01:00|22:02:00     |Ege         |454        |20.55            |47.81       |0.203            |
++-------------------+-------------+------------+-----------+-----------------+------------+-----------------+
+
+22:02:47 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 10000 milliseconds, but spent 67185 milliseconds
+-------------------------------------------
+Batch: 11
+-------------------------------------------
++-----------------+-------------+-----+-------------------+-----------------------+
+|pencere_baslangic|pencere_bitis|bolge|gecerli_olay_sayisi|ortalama_gecikme_saniye|
++-----------------+-------------+-----+-------------------+-----------------------+
++-----------------+-------------+-----+-------------------+-----------------------+
+
+-------------------------------------------
+Batch: 11
+-------------------------------------------
++-----------------+-------------+-----+-----------+-----------------+------------+-----------------+
+|pencere_baslangic|pencere_bitis|bolge|olay_sayisi|ortalama_sicaklik|ortalama_nem|ortalama_titresim|
++-----------------+-------------+-----+-----------+-----------------+------------+-----------------+
++-----------------+-------------+-----+-----------+-----------------+------------+-----------------+
+
+-------------------------------------------
+Batch: 10
+-------------------------------------------
++-------------------+-------------+-------------------+
+|pencere_baslangic  |pencere_bitis|gecerli_olay_sayisi|
++-------------------+-------------+-------------------+
+|2026-11-30 22:01:00|22:02:00     |3025               |
++-------------------+-------------+-------------------+
+
+22:02:47 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 10000 milliseconds, but spent 67561 milliseconds
+-------------------------------------------
+Batch: 11
+-------------------------------------------
++-----------------+-------------+-------------------+
+|pencere_baslangic|pencere_bitis|gecerli_olay_sayisi|
++-----------------+-------------+-------------------+
++-----------------+-------------+-------------------+
+
+-------------------------------------------
+Batch: 12
+-------------------------------------------
++-------------------+-------------+-------------------+
+|pencere_baslangic  |pencere_bitis|gecerli_olay_sayisi|
++-------------------+-------------+-------------------+
+|2026-11-30 22:02:00|22:03:00     |4907               |
+|2026-11-30 22:01:00|22:02:00     |5775               |
++-------------------+-------------+-------------------+
+
+-------------------------------------------
+Batch: 12
+-------------------------------------------
++-------------------+-------------+------------+-----------+-----------------+------------+-----------------+
+|pencere_baslangic  |pencere_bitis|bolge       |olay_sayisi|ortalama_sicaklik|ortalama_nem|ortalama_titresim|
++-------------------+-------------+------------+-----------+-----------------+------------+-----------------+
+|2026-11-30 22:02:00|22:03:00     |Karadeniz   |745        |11.49            |60.0        |0.22             |
+|2026-11-30 22:02:00|22:03:00     |Doğu Anadolu|702        |10.44            |62.16       |0.213            |
+|2026-11-30 22:01:00|22:02:00     |Marmara     |793        |17.53            |50.02       |0.217            |
+|2026-11-30 22:01:00|22:02:00     |İç Anadolu  |816        |13.59            |56.78       |0.203            |
+|2026-11-30 22:02:00|22:03:00     |Ege         |749        |20.62            |47.76       |0.217            |
+|2026-11-30 22:02:00|22:03:00     |Güneydoğu   |668        |27.33            |45.97       |0.208            |
+|2026-11-30 22:01:00|22:02:00     |Doğu Anadolu|815        |10.33            |62.16       |0.202            |
+|2026-11-30 22:02:00|22:03:00     |Akdeniz     |670        |24.23            |45.27       |0.195            |
+|2026-11-30 22:01:00|22:02:00     |Karadeniz   |856        |11.41            |60.01       |0.207            |
+|2026-11-30 22:02:00|22:03:00     |İç Anadolu  |691        |13.66            |56.73       |0.211            |
+|2026-11-30 22:01:00|22:02:00     |Akdeniz     |855        |24.19            |45.28       |0.201            |
+|2026-11-30 22:02:00|22:03:00     |Marmara     |682        |17.44            |50.0        |0.212            |
+|2026-11-30 22:01:00|22:02:00     |Güneydoğu   |785        |27.29            |46.11       |0.209            |
+|2026-11-30 22:01:00|22:02:00     |Ege         |855        |20.52            |47.92       |0.2              |
++-------------------+-------------+------------+-----------+-----------------+------------+-----------------+
+
+-------------------------------------------
+Batch: 12
+-------------------------------------------
++-------------------+-------------+------------+-------------------+-----------------------+
+|pencere_baslangic  |pencere_bitis|bolge       |gecerli_olay_sayisi|ortalama_gecikme_saniye|
++-------------------+-------------+------------+-------------------+-----------------------+
+|2026-11-30 22:02:00|22:03:00     |Karadeniz   |745                |25.03                  |
+|2026-11-30 22:02:00|22:03:00     |Doğu Anadolu|702                |25.0                   |
+|2026-11-30 22:01:00|22:02:00     |Marmara     |793                |36.0                   |
+|2026-11-30 22:01:00|22:02:00     |İç Anadolu  |816                |37.44                  |
+|2026-11-30 22:02:00|22:03:00     |Ege         |749                |25.41                  |
+|2026-11-30 22:02:00|22:03:00     |Güneydoğu   |668                |25.56                  |
+|2026-11-30 22:01:00|22:02:00     |Doğu Anadolu|815                |34.67                  |
+|2026-11-30 22:02:00|22:03:00     |Akdeniz     |670                |25.21                  |
+|2026-11-30 22:01:00|22:02:00     |Karadeniz   |856                |35.19                  |
+|2026-11-30 22:02:00|22:03:00     |İç Anadolu  |691                |24.63                  |
+|2026-11-30 22:01:00|22:02:00     |Akdeniz     |855                |35.06                  |
+|2026-11-30 22:02:00|22:03:00     |Marmara     |682                |24.32                  |
+|2026-11-30 22:01:00|22:02:00     |Güneydoğu   |785                |36.16                  |
+|2026-11-30 22:01:00|22:02:00     |Ege         |855                |35.7                   |
++-------------------+-------------+------------+-------------------+-----------------------+
+
+-------------------------------------------
+Batch: 13
+-------------------------------------------
++-------------------+-------------+-------------------+
+|pencere_baslangic  |pencere_bitis|gecerli_olay_sayisi|
++-------------------+-------------+-------------------+
+|2026-11-30 22:02:00|22:03:00     |5890               |
++-------------------+-------------+-------------------+
+
+-------------------------------------------
+Batch: 13
+-------------------------------------------
++-------------------+-------------+------------+-------------------+-----------------------+
+|pencere_baslangic  |pencere_bitis|bolge       |gecerli_olay_sayisi|ortalama_gecikme_saniye|
++-------------------+-------------+------------+-------------------+-----------------------+
+|2026-11-30 22:02:00|22:03:00     |Karadeniz   |898                |21.57                  |
+|2026-11-30 22:02:00|22:03:00     |Doğu Anadolu|820                |22.11                  |
+|2026-11-30 22:02:00|22:03:00     |Güneydoğu   |813                |21.91                  |
+|2026-11-30 22:02:00|22:03:00     |Ege         |868                |22.53                  |
+|2026-11-30 22:02:00|22:03:00     |Akdeniz     |824                |21.43                  |
+|2026-11-30 22:02:00|22:03:00     |İç Anadolu  |844                |20.98                  |
+|2026-11-30 22:02:00|22:03:00     |Marmara     |823                |21.0                   |
++-------------------+-------------+------------+-------------------+-----------------------+
+
+-------------------------------------------
+Batch: 13
+-------------------------------------------
++-------------------+-------------+------------+-----------+-----------------+------------+-----------------+
+|pencere_baslangic  |pencere_bitis|bolge       |olay_sayisi|ortalama_sicaklik|ortalama_nem|ortalama_titresim|
++-------------------+-------------+------------+-----------+-----------------+------------+-----------------+
+|2026-11-30 22:02:00|22:03:00     |Karadeniz   |898        |11.45            |59.94       |0.216            |
+|2026-11-30 22:02:00|22:03:00     |Doğu Anadolu|820        |10.45            |62.1        |0.215            |
+|2026-11-30 22:02:00|22:03:00     |Güneydoğu   |813        |27.31            |46.02       |0.206            |
+|2026-11-30 22:02:00|22:03:00     |Ege         |868        |20.59            |47.74       |0.214            |
+|2026-11-30 22:02:00|22:03:00     |Akdeniz     |824        |24.22            |45.17       |0.197            |
+|2026-11-30 22:02:00|22:03:00     |İç Anadolu  |844        |13.69            |56.75       |0.215            |
+|2026-11-30 22:02:00|22:03:00     |Marmara     |823        |17.43            |49.97       |0.211            |
++-------------------+-------------+------------+-----------+-----------------+------------+-----------------+
+
+-------------------------------------------
+Batch: 14
+-------------------------------------------
++-------------------+-------------+-------------------+
+|pencere_baslangic  |pencere_bitis|gecerli_olay_sayisi|
++-------------------+-------------+-------------------+
+|2026-11-30 22:03:00|22:04:00     |981                |
++-------------------+-------------+-------------------+
+
+-------------------------------------------
+Batch: 14
+-------------------------------------------
++-------------------+-------------+------------+-----------+-----------------+------------+-----------------+
+|pencere_baslangic  |pencere_bitis|bolge       |olay_sayisi|ortalama_sicaklik|ortalama_nem|ortalama_titresim|
++-------------------+-------------+------------+-----------+-----------------+------------+-----------------+
+|2026-11-30 22:03:00|22:04:00     |Marmara     |136        |17.35            |49.92       |0.2              |
+|2026-11-30 22:03:00|22:04:00     |Karadeniz   |122        |11.71            |60.37       |0.225            |
+|2026-11-30 22:03:00|22:04:00     |İç Anadolu  |162        |13.56            |56.99       |0.205            |
+|2026-11-30 22:03:00|22:04:00     |Ege         |141        |20.54            |47.79       |0.199            |
+|2026-11-30 22:03:00|22:04:00     |Güneydoğu   |131        |27.33            |45.9        |0.2              |
+|2026-11-30 22:03:00|22:04:00     |Doğu Anadolu|145        |10.26            |61.73       |0.198            |
+|2026-11-30 22:03:00|22:04:00     |Akdeniz     |144        |24.23            |45.51       |0.202            |
++-------------------+-------------+------------+-----------+-----------------+------------+-----------------+
+
+-------------------------------------------
+Batch: 14
+-------------------------------------------
++-------------------+-------------+------------+-------------------+-----------------------+
+|pencere_baslangic  |pencere_bitis|bolge       |gecerli_olay_sayisi|ortalama_gecikme_saniye|
++-------------------+-------------+------------+-------------------+-----------------------+
+|2026-11-30 22:03:00|22:04:00     |Marmara     |136                |4.84                   |
+|2026-11-30 22:03:00|22:04:00     |Karadeniz   |122                |4.88                   |
+|2026-11-30 22:03:00|22:04:00     |İç Anadolu  |162                |4.96                   |
+|2026-11-30 22:03:00|22:04:00     |Ege         |141                |4.77                   |
+|2026-11-30 22:03:00|22:04:00     |Güneydoğu   |131                |4.51                   |
+|2026-11-30 22:03:00|22:04:00     |Doğu Anadolu|145                |4.51                   |
+|2026-11-30 22:03:00|22:04:00     |Akdeniz     |144                |4.79                   |
++-------------------+-------------+------------+-------------------+-----------------------+
+
+-------------------------------------------
+Batch: 15
+-------------------------------------------
++-------------------+-------------+-------------------+
+|pencere_baslangic  |pencere_bitis|gecerli_olay_sayisi|
++-------------------+-------------+-------------------+
+|2026-11-30 22:03:00|22:04:00     |1960               |
++-------------------+-------------+-------------------+
+
+-------------------------------------------
+Batch: 15
+-------------------------------------------
++-------------------+-------------+------------+-----------+-----------------+------------+-----------------+
+|pencere_baslangic  |pencere_bitis|bolge       |olay_sayisi|ortalama_sicaklik|ortalama_nem|ortalama_titresim|
++-------------------+-------------+------------+-----------+-----------------+------------+-----------------+
+|2026-11-30 22:03:00|22:04:00     |Marmara     |259        |17.35            |50.06       |0.202            |
+|2026-11-30 22:03:00|22:04:00     |İç Anadolu  |284        |13.62            |56.85       |0.214            |
+|2026-11-30 22:03:00|22:04:00     |Karadeniz   |260        |11.51            |60.07       |0.21             |
+|2026-11-30 22:03:00|22:04:00     |Güneydoğu   |295        |27.29            |45.99       |0.197            |
+|2026-11-30 22:03:00|22:04:00     |Ege         |293        |20.52            |47.97       |0.199            |
+|2026-11-30 22:03:00|22:04:00     |Doğu Anadolu|295        |10.48            |61.78       |0.217            |
+|2026-11-30 22:03:00|22:04:00     |Akdeniz     |274        |24.35            |45.43       |0.207            |
++-------------------+-------------+------------+-----------+-----------------+------------+-----------------+
+
+-------------------------------------------
+Batch: 15
+-------------------------------------------
++-------------------+-------------+------------+-------------------+-----------------------+
+|pencere_baslangic  |pencere_bitis|bolge       |gecerli_olay_sayisi|ortalama_gecikme_saniye|
++-------------------+-------------+------------+-------------------+-----------------------+
+|2026-11-30 22:03:00|22:04:00     |Marmara     |259                |4.74                   |
+|2026-11-30 22:03:00|22:04:00     |İç Anadolu  |284                |4.84                   |
+|2026-11-30 22:03:00|22:04:00     |Karadeniz   |260                |4.57                   |
+|2026-11-30 22:03:00|22:04:00     |Güneydoğu   |295                |4.49                   |
+|2026-11-30 22:03:00|22:04:00     |Ege         |293                |4.83                   |
+|2026-11-30 22:03:00|22:04:00     |Doğu Anadolu|295                |4.76                   |
+|2026-11-30 22:03:00|22:04:00     |Akdeniz     |274                |4.83                   |
++-------------------+-------------+------------+-------------------+-----------------------+
+
+-------------------------------------------
+Batch: 16
+-------------------------------------------
++-------------------+-------------+-------------------+
+|pencere_baslangic  |pencere_bitis|gecerli_olay_sayisi|
++-------------------+-------------+-------------------+
+|2026-11-30 22:03:00|22:04:00     |2940               |
++-------------------+-------------+-------------------+
+
+-------------------------------------------
+Batch: 16
+-------------------------------------------
++-------------------+-------------+------------+-----------+-----------------+------------+-----------------+
+|pencere_baslangic  |pencere_bitis|bolge       |olay_sayisi|ortalama_sicaklik|ortalama_nem|ortalama_titresim|
++-------------------+-------------+------------+-----------+-----------------+------------+-----------------+
+|2026-11-30 22:03:00|22:04:00     |Marmara     |385        |17.31            |49.94       |0.2              |
+|2026-11-30 22:03:00|22:04:00     |İç Anadolu  |429        |13.6             |56.73       |0.214            |
+|2026-11-30 22:03:00|22:04:00     |Karadeniz   |390        |11.47            |59.99       |0.208            |
+|2026-11-30 22:03:00|22:04:00     |Güneydoğu   |447        |27.25            |45.93       |0.198            |
+|2026-11-30 22:03:00|22:04:00     |Ege         |425        |20.48            |48.06       |0.199            |
+|2026-11-30 22:03:00|22:04:00     |Doğu Anadolu|443        |10.55            |61.87       |0.222            |
+|2026-11-30 22:03:00|22:04:00     |Akdeniz     |421        |24.32            |45.34       |0.204            |
++-------------------+-------------+------------+-----------+-----------------+------------+-----------------+
+
+-------------------------------------------
+Batch: 16
+-------------------------------------------
++-------------------+-------------+------------+-------------------+-----------------------+
+|pencere_baslangic  |pencere_bitis|bolge       |gecerli_olay_sayisi|ortalama_gecikme_saniye|
++-------------------+-------------+------------+-------------------+-----------------------+
+|2026-11-30 22:03:00|22:04:00     |Marmara     |385                |4.71                   |
+|2026-11-30 22:03:00|22:04:00     |İç Anadolu  |429                |4.72                   |
+|2026-11-30 22:03:00|22:04:00     |Karadeniz   |390                |4.56                   |
+|2026-11-30 22:03:00|22:04:00     |Güneydoğu   |447                |4.63                   |
+|2026-11-30 22:03:00|22:04:00     |Ege         |425                |4.74                   |
+|2026-11-30 22:03:00|22:04:00     |Doğu Anadolu|443                |4.82                   |
+|2026-11-30 22:03:00|22:04:00     |Akdeniz     |421                |4.76                   |
++-------------------+-------------+------------+-------------------+-----------------------+
+
+-------------------------------------------
+Batch: 17
+-------------------------------------------
++-------------------+-------------+-------------------+
+|pencere_baslangic  |pencere_bitis|gecerli_olay_sayisi|
++-------------------+-------------+-------------------+
+|2026-11-30 22:03:00|22:04:00     |3920               |
++-------------------+-------------+-------------------+
+
+-------------------------------------------
+Batch: 17
+-------------------------------------------
++-------------------+-------------+------------+-----------+-----------------+------------+-----------------+
+|pencere_baslangic  |pencere_bitis|bolge       |olay_sayisi|ortalama_sicaklik|ortalama_nem|ortalama_titresim|
++-------------------+-------------+------------+-----------+-----------------+------------+-----------------+
+|2026-11-30 22:03:00|22:04:00     |Marmara     |517        |17.32            |49.96       |0.199            |
+|2026-11-30 22:03:00|22:04:00     |Karadeniz   |539        |11.53            |59.95       |0.209            |
+|2026-11-30 22:03:00|22:04:00     |İç Anadolu  |555        |13.59            |56.77       |0.21             |
+|2026-11-30 22:03:00|22:04:00     |Güneydoğu   |593        |27.3             |45.98       |0.203            |
+|2026-11-30 22:03:00|22:04:00     |Ege         |568        |20.51            |48.03       |0.2              |
+|2026-11-30 22:03:00|22:04:00     |Doğu Anadolu|591        |10.49            |61.88       |0.217            |
+|2026-11-30 22:03:00|22:04:00     |Akdeniz     |557        |24.36            |45.27       |0.21             |
++-------------------+-------------+------------+-----------+-----------------+------------+-----------------+
+
+-------------------------------------------
+Batch: 17
+-------------------------------------------
++-------------------+-------------+------------+-------------------+-----------------------+
+|pencere_baslangic  |pencere_bitis|bolge       |gecerli_olay_sayisi|ortalama_gecikme_saniye|
++-------------------+-------------+------------+-------------------+-----------------------+
+|2026-11-30 22:03:00|22:04:00     |Marmara     |517                |4.59                   |
+|2026-11-30 22:03:00|22:04:00     |Karadeniz   |539                |4.51                   |
+|2026-11-30 22:03:00|22:04:00     |İç Anadolu  |555                |4.77                   |
+|2026-11-30 22:03:00|22:04:00     |Güneydoğu   |593                |4.75                   |
+|2026-11-30 22:03:00|22:04:00     |Ege         |568                |4.8                    |
+|2026-11-30 22:03:00|22:04:00     |Doğu Anadolu|591                |4.74                   |
+|2026-11-30 22:03:00|22:04:00     |Akdeniz     |557                |4.6                    |
++-------------------+-------------+------------+-------------------+-----------------------+
+
+-------------------------------------------
+Batch: 18
+-------------------------------------------
+-------------------------------------------
+Batch: 18
+-------------------------------------------
++-------------------+-------------+-------------------+
+|pencere_baslangic  |pencere_bitis|gecerli_olay_sayisi|
++-------------------+-------------+-------------------+
+|2026-11-30 22:03:00|22:04:00     |4895               |
++-------------------+-------------+-------------------+
+
++-------------------+-------------+------------+-------------------+-----------------------+
+|pencere_baslangic  |pencere_bitis|bolge       |gecerli_olay_sayisi|ortalama_gecikme_saniye|
++-------------------+-------------+------------+-------------------+-----------------------+
+|2026-11-30 22:03:00|22:04:00     |Marmara     |656                |4.56                   |
+|2026-11-30 22:03:00|22:04:00     |İç Anadolu  |692                |4.7                    |
+|2026-11-30 22:03:00|22:04:00     |Karadeniz   |683                |4.55                   |
+|2026-11-30 22:03:00|22:04:00     |Güneydoğu   |715                |4.8                    |
+|2026-11-30 22:03:00|22:04:00     |Ege         |723                |4.74                   |
+|2026-11-30 22:03:00|22:04:00     |Doğu Anadolu|716                |4.75                   |
+|2026-11-30 22:03:00|22:04:00     |Akdeniz     |710                |4.51                   |
++-------------------+-------------+------------+-------------------+-----------------------+
+
+-------------------------------------------
+Batch: 18
+-------------------------------------------
++-------------------+-------------+------------+-----------+-----------------+------------+-----------------+
+|pencere_baslangic  |pencere_bitis|bolge       |olay_sayisi|ortalama_sicaklik|ortalama_nem|ortalama_titresim|
++-------------------+-------------+------------+-----------+-----------------+------------+-----------------+
+|2026-11-30 22:03:00|22:04:00     |Marmara     |656        |17.37            |50.05       |0.206            |
+|2026-11-30 22:03:00|22:04:00     |İç Anadolu  |692        |13.63            |56.8        |0.211            |
+|2026-11-30 22:03:00|22:04:00     |Karadeniz   |683        |11.51            |60.03       |0.212            |
+|2026-11-30 22:03:00|22:04:00     |Güneydoğu   |715        |27.28            |45.98       |0.203            |
+|2026-11-30 22:03:00|22:04:00     |Ege         |723        |20.59            |47.98       |0.208            |
+|2026-11-30 22:03:00|22:04:00     |Doğu Anadolu|716        |10.44            |61.91       |0.213            |
+|2026-11-30 22:03:00|22:04:00     |Akdeniz     |710        |24.41            |45.18       |0.219            |
++-------------------+-------------+------------+-----------+-----------------+------------+-----------------+
+
+-------------------------------------------
+Batch: 19
+-------------------------------------------
++-------------------+-------------+-------------------+
+|pencere_baslangic  |pencere_bitis|gecerli_olay_sayisi|
++-------------------+-------------+-------------------+
+|2026-11-30 22:03:00|22:04:00     |5773               |
++-------------------+-------------+-------------------+
+
+-------------------------------------------
+Batch: 19
+-------------------------------------------
++-------------------+-------------+------------+-----------+-----------------+------------+-----------------+
+|pencere_baslangic  |pencere_bitis|bolge       |olay_sayisi|ortalama_sicaklik|ortalama_nem|ortalama_titresim|
++-------------------+-------------+------------+-----------+-----------------+------------+-----------------+
+|2026-11-30 22:03:00|22:04:00     |Marmara     |767        |17.34            |50.0        |0.206            |
+|2026-11-30 22:03:00|22:04:00     |Karadeniz   |818        |11.52            |59.98       |0.213            |
+|2026-11-30 22:03:00|22:04:00     |İç Anadolu  |825        |13.63            |56.74       |0.211            |
+|2026-11-30 22:03:00|22:04:00     |Güneydoğu   |835        |27.27            |46.06       |0.202            |
+|2026-11-30 22:03:00|22:04:00     |Ege         |845        |20.59            |47.88       |0.206            |
+|2026-11-30 22:03:00|22:04:00     |Doğu Anadolu|843        |10.41            |61.95       |0.211            |
+|2026-11-30 22:03:00|22:04:00     |Akdeniz     |840        |24.38            |45.2        |0.216            |
++-------------------+-------------+------------+-----------+-----------------+------------+-----------------+
+
+-------------------------------------------
+Batch: 19
+-------------------------------------------
++-------------------+-------------+------------+-------------------+-----------------------+
+|pencere_baslangic  |pencere_bitis|bolge       |gecerli_olay_sayisi|ortalama_gecikme_saniye|
++-------------------+-------------+------------+-------------------+-----------------------+
+|2026-11-30 22:03:00|22:04:00     |Marmara     |767                |4.68                   |
+|2026-11-30 22:03:00|22:04:00     |Karadeniz   |818                |4.57                   |
+|2026-11-30 22:03:00|22:04:00     |İç Anadolu  |825                |4.8                    |
+|2026-11-30 22:03:00|22:04:00     |Güneydoğu   |835                |4.84                   |
+|2026-11-30 22:03:00|22:04:00     |Ege         |845                |4.81                   |
+|2026-11-30 22:03:00|22:04:00     |Doğu Anadolu|843                |4.72                   |
+|2026-11-30 22:03:00|22:04:00     |Akdeniz     |840                |4.57                   |
++-------------------+-------------+------------+-------------------+-----------------------+
+
+-------------------------------------------
+Batch: 20
+-------------------------------------------
++-------------------+-------------+-------------------+
+|pencere_baslangic  |pencere_bitis|gecerli_olay_sayisi|
++-------------------+-------------+-------------------+
+|2026-11-30 22:04:00|22:05:00     |985                |
++-------------------+-------------+-------------------+
+
+-------------------------------------------
+Batch: 20
+-------------------------------------------
++-------------------+-------------+------------+-------------------+-----------------------+
+|pencere_baslangic  |pencere_bitis|bolge       |gecerli_olay_sayisi|ortalama_gecikme_saniye|
++-------------------+-------------+------------+-------------------+-----------------------+
+|2026-11-30 22:04:00|22:05:00     |Doğu Anadolu|121                |5.42                   |
+|2026-11-30 22:04:00|22:05:00     |Karadeniz   |122                |5.33                   |
+|2026-11-30 22:04:00|22:05:00     |Güneydoğu   |161                |5.7                    |
+|2026-11-30 22:04:00|22:05:00     |Akdeniz     |169                |5.48                   |
+|2026-11-30 22:04:00|22:05:00     |İç Anadolu  |120                |5.61                   |
+|2026-11-30 22:04:00|22:05:00     |Marmara     |152                |5.56                   |
+|2026-11-30 22:04:00|22:05:00     |Ege         |140                |5.11                   |
++-------------------+-------------+------------+-------------------+-----------------------+
+
+-------------------------------------------
+Batch: 20
+-------------------------------------------
++-------------------+-------------+------------+-----------+-----------------+------------+-----------------+
+|pencere_baslangic  |pencere_bitis|bolge       |olay_sayisi|ortalama_sicaklik|ortalama_nem|ortalama_titresim|
++-------------------+-------------+------------+-----------+-----------------+------------+-----------------+
+|2026-11-30 22:04:00|22:05:00     |Doğu Anadolu|121        |10.56            |62.37       |0.225            |
+|2026-11-30 22:04:00|22:05:00     |Karadeniz   |122        |11.3             |59.85       |0.204            |
+|2026-11-30 22:04:00|22:05:00     |Güneydoğu   |161        |27.19            |45.79       |0.206            |
+|2026-11-30 22:04:00|22:05:00     |Akdeniz     |169        |24.46            |45.58       |0.228            |
+|2026-11-30 22:04:00|22:05:00     |İç Anadolu  |120        |13.84            |56.85       |0.223            |
+|2026-11-30 22:04:00|22:05:00     |Marmara     |152        |17.35            |49.95       |0.205            |
+|2026-11-30 22:04:00|22:05:00     |Ege         |140        |20.56            |47.64       |0.232            |
++-------------------+-------------+------------+-----------+-----------------+------------+-----------------+
+
+-------------------------------------------
+Batch: 21
+-------------------------------------------
++-------------------+-------------+-------------------+
+|pencere_baslangic  |pencere_bitis|gecerli_olay_sayisi|
++-------------------+-------------+-------------------+
+|2026-11-30 22:04:00|22:05:00     |1956               |
++-------------------+-------------+-------------------+
+
+-------------------------------------------
+Batch: 21
+-------------------------------------------
++-------------------+-------------+------------+-----------+-----------------+------------+-----------------+
+|pencere_baslangic  |pencere_bitis|bolge       |olay_sayisi|ortalama_sicaklik|ortalama_nem|ortalama_titresim|
++-------------------+-------------+------------+-----------+-----------------+------------+-----------------+
+|2026-11-30 22:04:00|22:05:00     |Doğu Anadolu|256        |10.48            |61.81       |0.213            |
+|2026-11-30 22:04:00|22:05:00     |Karadeniz   |257        |11.35            |59.8        |0.205            |
+|2026-11-30 22:04:00|22:05:00     |Akdeniz     |325        |24.32            |45.41       |0.217            |
+|2026-11-30 22:04:00|22:05:00     |Güneydoğu   |290        |27.24            |45.98       |0.201            |
+|2026-11-30 22:04:00|22:05:00     |İç Anadolu  |261        |13.64            |56.8        |0.21             |
+|2026-11-30 22:04:00|22:05:00     |Ege         |285        |20.75            |47.68       |0.226            |
+|2026-11-30 22:04:00|22:05:00     |Marmara     |282        |17.48            |49.82       |0.212            |
++-------------------+-------------+------------+-----------+-----------------+------------+-----------------+
+
+-------------------------------------------
+Batch: 21
+-------------------------------------------
++-------------------+-------------+------------+-------------------+-----------------------+
+|pencere_baslangic  |pencere_bitis|bolge       |gecerli_olay_sayisi|ortalama_gecikme_saniye|
++-------------------+-------------+------------+-------------------+-----------------------+
+|2026-11-30 22:04:00|22:05:00     |Doğu Anadolu|256                |5.48                   |
+|2026-11-30 22:04:00|22:05:00     |Karadeniz   |257                |5.36                   |
+|2026-11-30 22:04:00|22:05:00     |Akdeniz     |325                |5.31                   |
+|2026-11-30 22:04:00|22:05:00     |Güneydoğu   |290                |5.69                   |
+|2026-11-30 22:04:00|22:05:00     |İç Anadolu  |261                |5.6                    |
+|2026-11-30 22:04:00|22:05:00     |Ege         |285                |5.28                   |
+|2026-11-30 22:04:00|22:05:00     |Marmara     |282                |5.35                   |
++-------------------+-------------+------------+-------------------+-----------------------+
+
+-------------------------------------------
+Batch: 22
+-------------------------------------------
+-------------------------------------------
+Batch: 22
+-------------------------------------------
++-------------------+-------------+-------------------+
+|pencere_baslangic  |pencere_bitis|gecerli_olay_sayisi|
++-------------------+-------------+-------------------+
+|2026-11-30 22:04:00|22:05:00     |2937               |
++-------------------+-------------+-------------------+
+
++-------------------+-------------+------------+-----------+-----------------+------------+-----------------+
+|pencere_baslangic  |pencere_bitis|bolge       |olay_sayisi|ortalama_sicaklik|ortalama_nem|ortalama_titresim|
++-------------------+-------------+------------+-----------+-----------------+------------+-----------------+
+|2026-11-30 22:04:00|22:05:00     |Doğu Anadolu|403        |10.42            |61.79       |0.208            |
+|2026-11-30 22:04:00|22:05:00     |Karadeniz   |394        |11.3             |59.79       |0.2              |
+|2026-11-30 22:04:00|22:05:00     |Güneydoğu   |423        |27.19            |45.97       |0.2              |
+|2026-11-30 22:04:00|22:05:00     |İç Anadolu  |398        |13.61            |56.79       |0.206            |
+|2026-11-30 22:04:00|22:05:00     |Akdeniz     |463        |24.3             |45.35       |0.212            |
+|2026-11-30 22:04:00|22:05:00     |Marmara     |440        |17.44            |49.92       |0.208            |
+|2026-11-30 22:04:00|22:05:00     |Ege         |416        |20.75            |47.54       |0.233            |
++-------------------+-------------+------------+-----------+-----------------+------------+-----------------+
+
+-------------------------------------------
+Batch: 22
+-------------------------------------------
++-------------------+-------------+------------+-------------------+-----------------------+
+|pencere_baslangic  |pencere_bitis|bolge       |gecerli_olay_sayisi|ortalama_gecikme_saniye|
++-------------------+-------------+------------+-------------------+-----------------------+
+|2026-11-30 22:04:00|22:05:00     |Doğu Anadolu|403                |5.43                   |
+|2026-11-30 22:04:00|22:05:00     |Karadeniz   |394                |5.51                   |
+|2026-11-30 22:04:00|22:05:00     |Güneydoğu   |423                |5.54                   |
+|2026-11-30 22:04:00|22:05:00     |İç Anadolu  |398                |5.47                   |
+|2026-11-30 22:04:00|22:05:00     |Akdeniz     |463                |5.24                   |
+|2026-11-30 22:04:00|22:05:00     |Marmara     |440                |5.4                    |
+|2026-11-30 22:04:00|22:05:00     |Ege         |416                |5.29                   |
++-------------------+-------------+------------+-------------------+-----------------------+
+
+-------------------------------------------
+Batch: 23
+-------------------------------------------
+-------------------------------------------
+Batch: 23
+-------------------------------------------
++-------------------+-------------+-------------------+
+|pencere_baslangic  |pencere_bitis|gecerli_olay_sayisi|
++-------------------+-------------+-------------------+
+|2026-11-30 22:04:00|22:05:00     |3917               |
++-------------------+-------------+-------------------+
+
++-------------------+-------------+------------+-------------------+-----------------------+
+|pencere_baslangic  |pencere_bitis|bolge       |gecerli_olay_sayisi|ortalama_gecikme_saniye|
++-------------------+-------------+------------+-------------------+-----------------------+
+|2026-11-30 22:04:00|22:05:00     |Doğu Anadolu|527                |5.33                   |
+|2026-11-30 22:04:00|22:05:00     |Karadeniz   |543                |5.41                   |
+|2026-11-30 22:04:00|22:05:00     |Güneydoğu   |559                |5.53                   |
+|2026-11-30 22:04:00|22:05:00     |Akdeniz     |595                |5.27                   |
+|2026-11-30 22:04:00|22:05:00     |İç Anadolu  |533                |5.46                   |
+|2026-11-30 22:04:00|22:05:00     |Marmara     |595                |5.38                   |
+|2026-11-30 22:04:00|22:05:00     |Ege         |565                |5.27                   |
++-------------------+-------------+------------+-------------------+-----------------------+
+
+-------------------------------------------
+Batch: 23
+-------------------------------------------
++-------------------+-------------+------------+-----------+-----------------+------------+-----------------+
+|pencere_baslangic  |pencere_bitis|bolge       |olay_sayisi|ortalama_sicaklik|ortalama_nem|ortalama_titresim|
++-------------------+-------------+------------+-----------+-----------------+------------+-----------------+
+|2026-11-30 22:04:00|22:05:00     |Doğu Anadolu|527        |10.36            |61.77       |0.206            |
+|2026-11-30 22:04:00|22:05:00     |Karadeniz   |543        |11.3             |59.86       |0.2              |
+|2026-11-30 22:04:00|22:05:00     |Güneydoğu   |559        |27.19            |45.99       |0.201            |
+|2026-11-30 22:04:00|22:05:00     |Akdeniz     |595        |24.28            |45.38       |0.21             |
+|2026-11-30 22:04:00|22:05:00     |İç Anadolu  |533        |13.61            |56.8        |0.204            |
+|2026-11-30 22:04:00|22:05:00     |Marmara     |595        |17.44            |49.89       |0.207            |
+|2026-11-30 22:04:00|22:05:00     |Ege         |565        |20.75            |47.68       |0.23             |
++-------------------+-------------+------------+-----------+-----------------+------------+-----------------+
+
+-------------------------------------------
+Batch: 24
+-------------------------------------------
+-------------------------------------------
+Batch: 24
+-------------------------------------------
++-------------------+-------------+-------------------+
+|pencere_baslangic  |pencere_bitis|gecerli_olay_sayisi|
++-------------------+-------------+-------------------+
+|2026-11-30 22:04:00|22:05:00     |4897               |
++-------------------+-------------+-------------------+
+
++-------------------+-------------+------------+-----------+-----------------+------------+-----------------+
+|pencere_baslangic  |pencere_bitis|bolge       |olay_sayisi|ortalama_sicaklik|ortalama_nem|ortalama_titresim|
++-------------------+-------------+------------+-----------+-----------------+------------+-----------------+
+|2026-11-30 22:04:00|22:05:00     |Doğu Anadolu|664        |10.36            |61.78       |0.206            |
+|2026-11-30 22:04:00|22:05:00     |Karadeniz   |678        |11.34            |59.79       |0.2              |
+|2026-11-30 22:04:00|22:05:00     |İç Anadolu  |675        |13.59            |56.82       |0.203            |
+|2026-11-30 22:04:00|22:05:00     |Akdeniz     |708        |24.27            |45.31       |0.209            |
+|2026-11-30 22:04:00|22:05:00     |Güneydoğu   |700        |27.17            |46.05       |0.201            |
+|2026-11-30 22:04:00|22:05:00     |Marmara     |766        |17.41            |49.93       |0.205            |
+|2026-11-30 22:04:00|22:05:00     |Ege         |706        |20.81            |47.62       |0.231            |
++-------------------+-------------+------------+-----------+-----------------+------------+-----------------+
+
+-------------------------------------------
+Batch: 24
+-------------------------------------------
++-------------------+-------------+------------+-------------------+-----------------------+
+|pencere_baslangic  |pencere_bitis|bolge       |gecerli_olay_sayisi|ortalama_gecikme_saniye|
++-------------------+-------------+------------+-------------------+-----------------------+
+|2026-11-30 22:04:00|22:05:00     |Doğu Anadolu|664                |5.32                   |
+|2026-11-30 22:04:00|22:05:00     |Karadeniz   |678                |5.35                   |
+|2026-11-30 22:04:00|22:05:00     |İç Anadolu  |675                |5.38                   |
+|2026-11-30 22:04:00|22:05:00     |Akdeniz     |708                |5.18                   |
+|2026-11-30 22:04:00|22:05:00     |Güneydoğu   |700                |5.49                   |
+|2026-11-30 22:04:00|22:05:00     |Marmara     |766                |5.38                   |
+|2026-11-30 22:04:00|22:05:00     |Ege         |706                |5.36                   |
++-------------------+-------------+------------+-------------------+-----------------------+
+
+-------------------------------------------
+Batch: 25
+-------------------------------------------
++-------------------+-------------+-------------------+
+|pencere_baslangic  |pencere_bitis|gecerli_olay_sayisi|
++-------------------+-------------+-------------------+
+|2026-11-30 22:04:00|22:05:00     |5878               |
++-------------------+-------------+-------------------+
+
+-------------------------------------------
+Batch: 25
+-------------------------------------------
++-------------------+-------------+------------+-----------+-----------------+------------+-----------------+
+|pencere_baslangic  |pencere_bitis|bolge       |olay_sayisi|ortalama_sicaklik|ortalama_nem|ortalama_titresim|
++-------------------+-------------+------------+-----------+-----------------+------------+-----------------+
+|2026-11-30 22:04:00|22:05:00     |Doğu Anadolu|815        |10.37            |61.81       |0.205            |
+|2026-11-30 22:04:00|22:05:00     |Karadeniz   |814        |11.34            |59.87       |0.2              |
+|2026-11-30 22:04:00|22:05:00     |Akdeniz     |838        |24.23            |45.29       |0.207            |
+|2026-11-30 22:04:00|22:05:00     |İç Anadolu  |829        |13.65            |56.88       |0.213            |
+|2026-11-30 22:04:00|22:05:00     |Güneydoğu   |826        |27.18            |46.12       |0.202            |
+|2026-11-30 22:04:00|22:05:00     |Marmara     |904        |17.38            |49.98       |0.205            |
+|2026-11-30 22:04:00|22:05:00     |Ege         |852        |20.81            |47.63       |0.228            |
++-------------------+-------------+------------+-----------+-----------------+------------+-----------------+
+
+-------------------------------------------
+Batch: 25
+-------------------------------------------
++-------------------+-------------+------------+-------------------+-----------------------+
+|pencere_baslangic  |pencere_bitis|bolge       |gecerli_olay_sayisi|ortalama_gecikme_saniye|
++-------------------+-------------+------------+-------------------+-----------------------+
+|2026-11-30 22:04:00|22:05:00     |Doğu Anadolu|815                |5.21                   |
+|2026-11-30 22:04:00|22:05:00     |Karadeniz   |814                |5.45                   |
+|2026-11-30 22:04:00|22:05:00     |Akdeniz     |838                |5.23                   |
+|2026-11-30 22:04:00|22:05:00     |İç Anadolu  |829                |5.39                   |
+|2026-11-30 22:04:00|22:05:00     |Güneydoğu   |826                |5.41                   |
+|2026-11-30 22:04:00|22:05:00     |Marmara     |904                |5.26                   |
+|2026-11-30 22:04:00|22:05:00     |Ege         |852                |5.32                   |
++-------------------+-------------+------------+-------------------+-----------------------+
+
+-------------------------------------------
+Batch: 26
+-------------------------------------------
++-------------------+-------------+-------------------+
+|pencere_baslangic  |pencere_bitis|gecerli_olay_sayisi|
++-------------------+-------------+-------------------+
+|2026-11-30 22:05:00|22:06:00     |296                |
++-------------------+-------------+-------------------+
+
+-------------------------------------------
+Batch: 26
+-------------------------------------------
++-------------------+-------------+------------+-----------+-----------------+------------+-----------------+
+|pencere_baslangic  |pencere_bitis|bolge       |olay_sayisi|ortalama_sicaklik|ortalama_nem|ortalama_titresim|
++-------------------+-------------+------------+-----------+-----------------+------------+-----------------+
+|2026-11-30 22:05:00|22:06:00     |Marmara     |46         |17.33            |49.42       |0.207            |
+|2026-11-30 22:05:00|22:06:00     |Doğu Anadolu|38         |10.4             |62.33       |0.216            |
+|2026-11-30 22:05:00|22:06:00     |Güneydoğu   |30         |26.91            |46.2        |0.189            |
+|2026-11-30 22:05:00|22:06:00     |Ege         |33         |20.71            |47.87       |0.195            |
+|2026-11-30 22:05:00|22:06:00     |İç Anadolu  |45         |14.5             |57.09       |0.25             |
+|2026-11-30 22:05:00|22:06:00     |Karadeniz   |59         |11.42            |59.79       |0.194            |
+|2026-11-30 22:05:00|22:06:00     |Akdeniz     |45         |24.31            |45.14       |0.201            |
++-------------------+-------------+------------+-----------+-----------------+------------+-----------------+
+
+-------------------------------------------
+Batch: 26
+-------------------------------------------
++-------------------+-------------+------------+-------------------+-----------------------+
+|pencere_baslangic  |pencere_bitis|bolge       |gecerli_olay_sayisi|ortalama_gecikme_saniye|
++-------------------+-------------+------------+-------------------+-----------------------+
+|2026-11-30 22:05:00|22:06:00     |Marmara     |46                 |8.67                   |
+|2026-11-30 22:05:00|22:06:00     |Doğu Anadolu|38                 |8.62                   |
+|2026-11-30 22:05:00|22:06:00     |Güneydoğu   |30                 |8.7                    |
+|2026-11-30 22:05:00|22:06:00     |Ege         |33                 |8.58                   |
+|2026-11-30 22:05:00|22:06:00     |İç Anadolu  |45                 |8.65                   |
+|2026-11-30 22:05:00|22:06:00     |Karadeniz   |59                 |8.69                   |
+|2026-11-30 22:05:00|22:06:00     |Akdeniz     |45                 |8.76                   |
++-------------------+-------------+------------+-------------------+-----------------------+
+
+-------------------------------------------
+Batch: 27
+-------------------------------------------
++-----------------+-------------+-------------------+
+|pencere_baslangic|pencere_bitis|gecerli_olay_sayisi|
++-----------------+-------------+-------------------+
++-----------------+-------------+-------------------+
+
+-------------------------------------------
+Batch: 27
+-------------------------------------------
++-----------------+-------------+-----+-----------+-----------------+------------+-----------------+
+|pencere_baslangic|pencere_bitis|bolge|olay_sayisi|ortalama_sicaklik|ortalama_nem|ortalama_titresim|
++-----------------+-------------+-----+-----------+-----------------+------------+-----------------+
++-----------------+-------------+-----+-----------+-----------------+------------+-----------------+
+
+-------------------------------------------
+Batch: 27
+-------------------------------------------
++-----------------+-------------+-----+-------------------+-----------------------+
+|pencere_baslangic|pencere_bitis|bolge|gecerli_olay_sayisi|ortalama_gecikme_saniye|
++-----------------+-------------+-----+-------------------+-----------------------+
++-----------------+-------------+-----+-------------------+-----------------------+
+

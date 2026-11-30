@@ -1,0 +1,34 @@
+{
+ "etiket": "K1c",
+ "konu": "sensorler",
+ "olcum_zamani_utc": "2026-11-30T21:40:28+00:00",
+ "bolum_sayisi": 3,
+ "ofset_araliklari": {
+  "0": [
+   0,
+   7989
+  ],
+  "1": [
+   0,
+   6900
+  ],
+  "2": [
+   0,
+   8526
+  ]
+ },
+ "kafkadaki_mesaj": 23415,
+ "benzersiz_mesaj": 23415,
+ "cift_mesaj": 0,
+ "bolum_basina": {
+  "0": 7989,
+  "1": 6900,
+  "2": 8526
+ },
+ "ilk_olay_zamani": "2026-11-30T21:34:59.253000+00:00",
+ "son_olay_zamani": "2026-11-30T21:38:59.710000+00:00",
+ "uretici_toplam": 23415,
+ "kayip": 0,
+ "kayip_yuzde": 0.0,
+ "not": "kayip = uretici_toplam - benzersiz_mesaj. Deney --tekrar-orani 0 --kirli-orani 0 --gec-orani 0 ile calistirilmalidir; aksi halde uretici sayaci teslim sayisiyla karsilastirilamaz."
+}

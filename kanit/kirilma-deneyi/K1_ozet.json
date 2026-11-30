@@ -1,0 +1,72 @@
+{
+ "K1a": {
+  "kesinti_s": 60.0,
+  "uretilen": 23415,
+  "kafkada": 23415,
+  "kayip": 0,
+  "cift": 0
+ },
+ "K1c": {
+  "yeniden_baslatma_sonrasi": 23415,
+  "once": 23415
+ },
+ "K1b": {
+  "kesinti_s": 420.0,
+  "kafka_yeniden_hazir": "2026-11-30T21:48:52+00:00",
+  "uretilen": 58599,
+  "kafkada": 45502,
+  "kayip": 13097,
+  "kayip_yuzde": 22.350210754449733,
+  "cift": 0,
+  "olay_zamani_boslugu_utc": [
+   "2026-11-30T21:41:30+00:00",
+   "2026-11-30T21:43:40+00:00"
+  ],
+  "bosluk_s_10s_cozunurluk": 130.0,
+  "ortalama_uretim_hizi_olay_s": 97.17910447761194,
+  "kayip_karsiligi_s": 134.7717708493319,
+  "beklenen_kayip_suresi_s": "(Kafka yeniden hazır − 300 s) − Kafka durdurma",
+  "beklenen_kayip_suresi_deger_s": 144.0
+ },
+ "not": "Boşluk 10 s'lik kutularla bulunur; sınırlar ±10 s. 300 s = librdkafka message.timeout.ms varsayılanı (üretici yapılandırmasında değiştirilmedi: araclar/uretici.py). Kafka'nın yeniden hazır olduğu an olarak 'healthy' kaydı alındı; üreticinin gerçek yeniden bağlanma anı START ile healthy arasındadır.",
+ "K1d": {
+  "uretici_toplam": 29421,
+  "akis_sayilan": 29421,
+  "kayip": 0,
+  "pencereler": [
+   {
+    "pencere": "2026-11-30 22:00:00",
+    "olay": 5809,
+    "ort_gecikme_s": 4.648295747977276
+   },
+   {
+    "pencere": "2026-11-30 22:01:00",
+    "olay": 5775,
+    "ort_gecikme_s": 35.733875324675324
+   },
+   {
+    "pencere": "2026-11-30 22:02:00",
+    "olay": 5890,
+    "ort_gecikme_s": 21.64980814940577
+   },
+   {
+    "pencere": "2026-11-30 22:03:00",
+    "olay": 5773,
+    "ort_gecikme_s": 4.7135683353542355
+   },
+   {
+    "pencere": "2026-11-30 22:04:00",
+    "olay": 5878,
+    "ort_gecikme_s": 5.323211976862878
+   },
+   {
+    "pencere": "2026-11-30 22:05:00",
+    "olay": 296,
+    "ort_gecikme_s": 8.671216216216216
+   }
+  ],
+  "en_uzun_mikrotoplu_ms": 67561,
+  "tetikleyici_ms": 10000,
+  "akis_isi_son_durum": "hala calisiyor"
+ }
+}

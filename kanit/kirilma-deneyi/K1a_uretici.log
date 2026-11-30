@@ -1,0 +1,35 @@
+%4|1796074499.264|GETPID|rdkafka#producer-1| [thrd:main]: Failed to acquire idempotence PID from broker kafka:29092/1: Broker: Coordinator load in progress: retrying
+%6|1796074559.284|FAIL|rdkafka#producer-1| [thrd:kafka:29092/bootstrap]: kafka:29092/1: Disconnected (after 60026ms in state UP)
+%3|1796074559.379|FAIL|rdkafka#producer-1| [thrd:kafka:29092/bootstrap]: kafka:29092/1: Connect to ipv4#172.18.0.2:29092 failed: Connection refused (after 0ms in state CONNECT)
+%3|1796074559.625|FAIL|rdkafka#producer-1| [thrd:kafka:29092/bootstrap]: kafka:29092/1: Connect to ipv4#172.18.0.2:29092 failed: Connection refused (after 0ms in state CONNECT, 1 identical error(s) suppressed)
+%3|1796074560.558|FAIL|rdkafka#producer-1| [thrd:kafka:29092/bootstrap]: kafka:29092/1: Failed to resolve 'kafka:29092': Name or service not known (after 20ms in state CONNECT)
+%3|1796074592.101|FAIL|rdkafka#producer-1| [thrd:kafka:29092/bootstrap]: kafka:29092/1: Failed to resolve 'kafka:29092': Name or service not known (after 7ms in state CONNECT, 5 identical error(s) suppressed)
+%3|1796074622.097|FAIL|rdkafka#producer-1| [thrd:kafka:29092/bootstrap]: kafka:29092/1: Connect to ipv4#172.18.0.2:29092 failed: Connection refused (after 0ms in state CONNECT)
+%3|1796074632.099|FAIL|rdkafka#producer-1| [thrd:kafka:29092/bootstrap]: kafka:29092/1: Connect to ipv4#172.18.0.2:29092 failed: Connection refused (after 2ms in state CONNECT, 1 identical error(s) suppressed)
+→ Kafka 'sensorler' · acks=all · idempotent=açık
+→ Kafka 'sensorler' konusuna saniyede ~100 olay · geç oranı 0.0 (en fazla 30 dk) · Ctrl+C ile dur
+  99 olay gönderildi
+  1.070 olay gönderildi
+  2.050 olay gönderildi
+  3.030 olay gönderildi
+  4.006 olay gönderildi
+  5.086 olay gönderildi
+  6.058 olay gönderildi
+  7.029 olay gönderildi
+  8.003 olay gönderildi
+  9.068 olay gönderildi
+  10.047 olay gönderildi
+  11.020 olay gönderildi
+  12.095 olay gönderildi
+  13.068 olay gönderildi
+  14.040 olay gönderildi
+  15.018 olay gönderildi
+  16.091 olay gönderildi
+  17.066 olay gönderildi
+  18.047 olay gönderildi
+  19.023 olay gönderildi
+  20.003 olay gönderildi
+  21.073 olay gönderildi
+  22.050 olay gönderildi
+  23.021 olay gönderildi
+✓ toplam 23.415 olay
