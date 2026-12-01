@@ -1,0 +1,17 @@
+# 13. Katkı beyanı
+
+Table: Tablo 13.1 — Üyelerin katkısı (git geçmişi: `git log --format='%an %s'`).
+
+| Üye | Adımlar | Bileşenler | Başlıca çıktılar |
+|------------------|----------------|------------------|------------------------------------------------|
+| Nursima Betül Ballı | 2, 6, 7, 9, 10, 12 | Z2, Z3, Z4, Z6, Z7, Z9 | Biçim ve kodek ölçümleri, bölümleme ve tekrar deneyleri, Delta zaman yolculuğu ve kesinti deneyi, MongoDB veri modeli ve sorgu ölçümü, pano, MongoDB kesintisi |
+| Abdurrahman Doğan | 3, 4, 5, 11.4–11.5, 13, 14, 15, 16 | Z0, Z1, Z10, Z11, Z8 (deneyler) | Veri sözlüğü ve kusurlar, ölçek hesabı, mimari ve garanti tablosu, Kafka kırılma deneyi, watermark ve yeniden başlatma deneyleri, rapor derlemesi |
+| Zeynep Sude Öncü | 2, 3, 8, 11 | Z5, Z8, Z10 (grafikler) | Akış ve toplu soruları, toplu iş, explain ve Spark UI, performans karşılaştırması, akış işi, bölüm sayısı deneyi, grafikler |
+
+Bu raporu ve depodaki çalışmayı birlikte hazırladığımızı, yukarıdaki katkı dağılımının doğru olduğunu onaylarız.
+
+| Ad Soyad | Öğrenci no | İmza |
+|---|---|---|
+| Nursima Betül Ballı | G211210553 | |
+| Abdurrahman Doğan | B181210394 | |
+| Zeynep Sude Öncü | `[öğrenci no]` | |
