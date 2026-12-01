@@ -14,4 +14,4 @@ Bu raporu ve depodaki çalışmayı birlikte hazırladığımızı, yukarıdaki 
 |---|---|---|
 | Nursima Betül Ballı | G211210553 | |
 | Abdurrahman Doğan | B181210394 | |
-| Zeynep Sude Öncü | `[öğrenci no]` | |
+| Zeynep Sude Öncü | G231210389 | |

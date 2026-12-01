@@ -13,7 +13,7 @@ Dönem projesi raporu · Şablon 3: IoT sensör telemetrisi ve anomali
 | Grup kodu | G211210553 |
 |-------------------------|--------------------------------------------------------------------------------|
 | Şube | 2 |
-| Üyeler | Nursima Betül Ballı (G211210553) · Abdurrahman Doğan (B181210394) · Zeynep Sude Öncü (`[öğrenci no]`) |
+| Üyeler | Nursima Betül Ballı (G211210553) · Abdurrahman Doğan (B181210394) · Zeynep Sude Öncü (G231210389) |
 | Depo | <https://github.com/nursimabetul/BSM461_Proje_2_A_G211210553> |
 | Teslim commit kimliği | `[teslim etiketinin commit kimliği — Adım 17'de yazılacak]` |
 | Teslim tarihi | 11 Aralık 2026 |
