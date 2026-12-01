@@ -41,6 +41,20 @@ beklenen = sum(y - d for d, y in son_ofset.values())
 c.assign([TopicPartition(a.konu, b, son_ofset[b][0]) for b in bolumler])
 
 sayi, ozler, kutular, bolum_sayi = 0, Counter(), Counter(), Counter()
+gecerli, gecerli_ozler = 0, set()
+
+
+def gecerli_mi(o):
+    """is/akis_iskelet.py'deki geçerli olay filtresiyle aynı kural."""
+    try:
+        datetime.fromisoformat(str(o.get("olay_zamani")).replace("Z", "+00:00"))
+    except Exception:
+        return False
+    for alan in ("sensor_id", "bolge"):
+        if not isinstance(o.get(alan), str) or o.get(alan) == "":
+            return False
+    return all(isinstance(o.get(alan), (int, float)) and not isinstance(o.get(alan), bool)
+               for alan in ("sicaklik", "nem", "titresim"))
 ilk, son = None, None
 son_mesaj = time.time()
 while sayi < beklenen and time.time() - son_mesaj < a.bekle:
@@ -53,6 +67,8 @@ while sayi < beklenen and time.time() - son_mesaj < a.bekle:
     ozler[m.value()] += 1
     try:
         o = json.loads(m.value())
+        if gecerli_mi(o):
+            gecerli += 1; gecerli_ozler.add(m.value())
         t = datetime.fromisoformat(o["olay_zamani"].replace("Z", "+00:00"))
         ilk = t if ilk is None or t < ilk else ilk
         son = t if son is None or t > son else son
@@ -66,6 +82,7 @@ sonuc = {
     "etiket": a.etiket, "konu": a.konu, "olcum_zamani_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
     "bolum_sayisi": len(bolumler), "ofset_araliklari": {str(b): list(v) for b, v in son_ofset.items()},
     "kafkadaki_mesaj": sayi, "benzersiz_mesaj": len(ozler), "cift_mesaj": cift,
+    "gecerli_mesaj": gecerli, "gecerli_benzersiz": len(gecerli_ozler),
     "bolum_basina": {str(k): v for k, v in sorted(bolum_sayi.items())},
     "ilk_olay_zamani": ilk.isoformat() if ilk else None, "son_olay_zamani": son.isoformat() if son else None,
     "uretici_toplam": a.uretici_toplam,
@@ -80,5 +97,5 @@ with open(cik / f"{a.etiket}_zaman_kutulari.csv", "w", newline="", encoding="utf
     w = csv.writer(f); w.writerow(["kutu_baslangic_utc", "mesaj"])
     for k in sorted(x for x in kutular if x != "okunamadi"):
         w.writerow([datetime.fromtimestamp(k, timezone.utc).isoformat(timespec="seconds"), kutular[k]])
-print(json.dumps({k: sonuc[k] for k in ("etiket", "kafkadaki_mesaj", "benzersiz_mesaj", "cift_mesaj",
+print(json.dumps({k: sonuc[k] for k in ("etiket", "kafkadaki_mesaj", "benzersiz_mesaj", "cift_mesaj", "gecerli_mesaj",
                                          "uretici_toplam", "kayip", "kayip_yuzde")}, ensure_ascii=False))

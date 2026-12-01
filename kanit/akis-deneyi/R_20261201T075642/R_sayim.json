@@ -1,0 +1,36 @@
+{
+ "etiket": "R",
+ "konu": "k2_restart_20261201T075642",
+ "olcum_zamani_utc": "2026-12-01T08:18:11+00:00",
+ "bolum_sayisi": 3,
+ "ofset_araliklari": {
+  "0": [
+   0,
+   8025
+  ],
+  "1": [
+   0,
+   6898
+  ],
+  "2": [
+   0,
+   8681
+  ]
+ },
+ "kafkadaki_mesaj": 23604,
+ "benzersiz_mesaj": 23545,
+ "cift_mesaj": 59,
+ "gecerli_mesaj": 23564,
+ "gecerli_benzersiz": 23505,
+ "bolum_basina": {
+  "0": 8025,
+  "1": 6898,
+  "2": 8681
+ },
+ "ilk_olay_zamani": "2026-12-01T07:43:00.496000+00:00",
+ "son_olay_zamani": "2026-12-01T08:16:51.207000+00:00",
+ "uretici_toplam": 23545,
+ "kayip": 0,
+ "kayip_yuzde": 0.0,
+ "not": "kayip = uretici_toplam - benzersiz_mesaj. Deney --tekrar-orani 0 --kirli-orani 0 --gec-orani 0 ile calistirilmalidir; aksi halde uretici sayaci teslim sayisiyla karsilastirilamaz."
+}

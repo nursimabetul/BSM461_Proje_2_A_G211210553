@@ -1,0 +1,85 @@
+{
+ "watermark": {
+  "gec_orani_0.15": {
+   "uretici_sayaci": 29345,
+   "kafkadaki_mesaj": 29425,
+   "cift_mesaj": 80,
+   "gecerli_mesaj": 29364,
+   "gecerli_benzersiz": 29284,
+   "kirli_mesaj": 61,
+   "watermark": {
+    "5": {
+     "sayilan": 25927,
+     "disarida": 3437,
+     "disarida_yuzde": 11.70480860918131,
+     "pencere": 35
+    },
+    "10": {
+     "sayilan": 26647,
+     "disarida": 2717,
+     "disarida_yuzde": 9.252826590382782,
+     "pencere": 35
+    },
+    "20": {
+     "sayilan": 28048,
+     "disarida": 1316,
+     "disarida_yuzde": 4.481678245470644,
+     "pencere": 35
+    },
+    "30": {
+     "sayilan": 29364,
+     "disarida": 0,
+     "disarida_yuzde": 0.0,
+     "pencere": 35
+    }
+   }
+  },
+  "gec_orani_0.30": {
+   "uretici_sayaci": 29366,
+   "kafkadaki_mesaj": 29427,
+   "cift_mesaj": 61,
+   "gecerli_mesaj": 29373,
+   "gecerli_benzersiz": 29312,
+   "kirli_mesaj": 54,
+   "watermark": {
+    "5": {
+     "sayilan": 22687,
+     "disarida": 6686,
+     "disarida_yuzde": 22.762400844312804,
+     "pencere": 36
+    },
+    "10": {
+     "sayilan": 24042,
+     "disarida": 5331,
+     "disarida_yuzde": 18.149320804820753,
+     "pencere": 36
+    },
+    "20": {
+     "sayilan": 26867,
+     "disarida": 2506,
+     "disarida_yuzde": 8.531644707724782,
+     "pencere": 36
+    },
+    "30": {
+     "sayilan": 29373,
+     "disarida": 0,
+     "disarida_yuzde": 0.0,
+     "pencere": 36
+    }
+   }
+  }
+ },
+ "restart": {
+  "konu": "k2_restart_20261201T075642",
+  "kafka_mesaj": 23604,
+  "s3_satir_metadata_ile": 23604,
+  "s3_benzersiz_bolum_ofset": 23604,
+  "eksik_kafkada_var_s3te_yok": 0,
+  "fazla_s3te_var_kafkada_yok": 0,
+  "cift_ayni_ofset": 0,
+  "klasordeki_parquet_dosyasi": 145,
+  "klasordeki_tum_dosyalarin_satiri": 23604,
+  "metadata_toplu_sayisi": 49,
+  "uretici_sayaci": 23545
+ }
+}

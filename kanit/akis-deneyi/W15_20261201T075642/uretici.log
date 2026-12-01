@@ -1,0 +1,34 @@
+%4|1796111878.991|GETPID|rdkafka#producer-1| [thrd:main]: Failed to acquire idempotence PID from broker kafka:29092/1: Broker: Coordinator load in progress: retrying
+→ Kafka 'k2_wm15_20261201T075642' · acks=all · idempotent=açık
+→ Kafka 'k2_wm15_20261201T075642' konusuna saniyede ~100 olay · geç oranı 0.15 (en fazla 30 dk) · Ctrl+C ile dur
+  96 olay gönderildi
+  1.077 olay gönderildi
+  2.042 olay gönderildi
+  3.018 olay gönderildi
+  4.095 olay gönderildi
+  5.072 olay gönderildi
+  6.049 olay gönderildi
+  7.025 olay gönderildi
+  8.090 olay gönderildi
+  9.069 olay gönderildi
+  10.045 olay gönderildi
+  11.020 olay gönderildi
+  12.098 olay gönderildi
+  13.088 olay gönderildi
+  14.067 olay gönderildi
+  15.045 olay gönderildi
+  16.023 olay gönderildi
+  17.003 olay gönderildi
+  18.087 olay gönderildi
+  19.067 olay gönderildi
+  20.049 olay gönderildi
+  21.028 olay gönderildi
+  22.006 olay gönderildi
+  23.084 olay gönderildi
+  24.067 olay gönderildi
+  25.043 olay gönderildi
+  26.021 olay gönderildi
+  27.094 olay gönderildi
+  28.070 olay gönderildi
+  29.051 olay gönderildi
+✓ toplam 29.345 olay

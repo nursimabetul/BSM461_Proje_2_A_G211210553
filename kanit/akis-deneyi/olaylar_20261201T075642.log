@@ -1,0 +1,37 @@
+2026-12-01T07:56:42Z | BASLA kosu=20261201T075642 makine=Mac14,2
+Picked up JAVA_TOOL_OPTIONS: -XX:+IgnoreUnrecognizedVMOptions -XX:UseSVE=0
+WARNING: Due to limitations in metric names, topics with a period ('.') or underscore ('_') could collide. To avoid issues it is best to use either, but not both.
+Created topic k2_wm15_20261201T075642.
+2026-12-01T07:56:43Z | W15 watermark isi basliyor konu=k2_wm15_20261201T075642
+2026-12-01T07:57:58Z | W15 uretici basladi: --hiz 100 --sure 300 --gec-orani 0.15
+2026-12-01T08:02:59Z | W15 uretici bitti: toplam 29.345 olay
+2026-12-01T08:03:59Z | W15 watermark isi durumu: calisiyor
+ Container bsm461-spark Restarting 
+ Container bsm461-spark Started 
+{"etiket": "W15", "kafkadaki_mesaj": 29425, "benzersiz_mesaj": 29345, "cift_mesaj": 80, "gecerli_mesaj": 29364, "uretici_toplam": 29345, "kayip": 0, "kayip_yuzde": 0.0}
+Picked up JAVA_TOOL_OPTIONS: -XX:+IgnoreUnrecognizedVMOptions -XX:UseSVE=0
+WARNING: Due to limitations in metric names, topics with a period ('.') or underscore ('_') could collide. To avoid issues it is best to use either, but not both.
+Created topic k2_wm30_20261201T075642.
+2026-12-01T08:04:09Z | W30 watermark isi basliyor konu=k2_wm30_20261201T075642
+2026-12-01T08:05:24Z | W30 uretici basladi: --hiz 100 --sure 300 --gec-orani 0.30
+2026-12-01T08:10:25Z | W30 uretici bitti: toplam 29.366 olay
+2026-12-01T08:11:25Z | W30 watermark isi durumu: calisiyor
+ Container bsm461-spark Restarting 
+ Container bsm461-spark Started 
+{"etiket": "W30", "kafkadaki_mesaj": 29427, "benzersiz_mesaj": 29366, "cift_mesaj": 61, "gecerli_mesaj": 29373, "uretici_toplam": 29366, "kayip": 0, "kayip_yuzde": 0.0}
+Picked up JAVA_TOOL_OPTIONS: -XX:+IgnoreUnrecognizedVMOptions -XX:UseSVE=0
+WARNING: Due to limitations in metric names, topics with a period ('.') or underscore ('_') could collide. To avoid issues it is best to use either, but not both.
+Created topic k2_restart_20261201T075642.
+2026-12-01T08:11:35Z | R akis isi basliyor (1. calisma) konu=k2_restart_20261201T075642 yol=s3a://islenmis/kisi2_restart_20261201T075642
+2026-12-01T08:12:50Z | R uretici basladi: --hiz 100 --sure 240
+2026-12-01T08:14:50Z | R SPARK ZORLA YENIDEN BASLATILIYOR (is calisirken)
+ Container bsm461-spark Restarting 
+ Container bsm461-spark Started 
+2026-12-01T08:14:59Z | R akis isi yeniden basliyor (2. calisma, ayni checkpoint)
+2026-12-01T08:16:51Z | R uretici bitti: toplam 23.545 olay
+ Container bsm461-spark Restarting 
+ Container bsm461-spark Started 
+2026-12-01T08:17:59Z | R dogrulama
+SONUC {"konu": "k2_restart_20261201T075642", "kafka_mesaj": 23604, "s3_satir_metadata_ile": 23604, "s3_benzersiz_bolum_ofset": 23604, "eksik_kafkada_var_s3te_yok": 0, "fazla_s3te_var_kafkada_yok": 0, "cift_ayni_ofset": 0, "klasordeki_parquet_dosyasi": 145, "klasordeki_tum_dosyalarin_satiri": 23604, "metadata_toplu_sayisi": 49}
+{"etiket": "R", "kafkadaki_mesaj": 23604, "benzersiz_mesaj": 23545, "cift_mesaj": 59, "gecerli_mesaj": 23564, "uretici_toplam": 23545, "kayip": 0, "kayip_yuzde": 0.0}
+2026-12-01T08:18:11Z | BITTI kosu=20261201T075642

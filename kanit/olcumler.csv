@@ -874,3 +874,42 @@ kirilma,K1d,pencere_22:02_ort_gecikme,1,21.65,saniye,kirilma-deneyi/K1d_akis.log
 kirilma,K1d,pencere_22:03_ort_gecikme,1,4.71,saniye,kirilma-deneyi/K1d_akis.log,5773 olay; olay zamani ile isleme zamani farki
 kirilma,K1d,pencere_22:04_ort_gecikme,1,5.32,saniye,kirilma-deneyi/K1d_akis.log,5878 olay; olay zamani ile isleme zamani farki
 kirilma,K1d,pencere_22:05_ort_gecikme,1,8.67,saniye,kirilma-deneyi/K1d_akis.log,296 olay; olay zamani ile isleme zamani farki
+akis,watermark_gec15,wm05_sayilan,1,25927,olay,akis-deneyi/W15_20261201T075642/wm05_toplular.jsonl,pencerelerin son (nihai) degerlerinin toplami
+akis,watermark_gec15,wm05_disarida_kalan,1,3437,olay,akis-deneyi/W15_20261201T075642/wm05_toplular.jsonl,gecerli_mesaj - sayilan
+akis,watermark_gec15,wm05_disarida_yuzde,1,11.705,yuzde,akis-deneyi/W15_20261201T075642/wm05_toplular.jsonl,
+akis,watermark_gec15,wm10_sayilan,1,26647,olay,akis-deneyi/W15_20261201T075642/wm10_toplular.jsonl,pencerelerin son (nihai) degerlerinin toplami
+akis,watermark_gec15,wm10_disarida_kalan,1,2717,olay,akis-deneyi/W15_20261201T075642/wm10_toplular.jsonl,gecerli_mesaj - sayilan
+akis,watermark_gec15,wm10_disarida_yuzde,1,9.253,yuzde,akis-deneyi/W15_20261201T075642/wm10_toplular.jsonl,
+akis,watermark_gec15,wm20_sayilan,1,28048,olay,akis-deneyi/W15_20261201T075642/wm20_toplular.jsonl,pencerelerin son (nihai) degerlerinin toplami
+akis,watermark_gec15,wm20_disarida_kalan,1,1316,olay,akis-deneyi/W15_20261201T075642/wm20_toplular.jsonl,gecerli_mesaj - sayilan
+akis,watermark_gec15,wm20_disarida_yuzde,1,4.482,yuzde,akis-deneyi/W15_20261201T075642/wm20_toplular.jsonl,
+akis,watermark_gec15,wm30_sayilan,1,29364,olay,akis-deneyi/W15_20261201T075642/wm30_toplular.jsonl,pencerelerin son (nihai) degerlerinin toplami
+akis,watermark_gec15,wm30_disarida_kalan,1,0,olay,akis-deneyi/W15_20261201T075642/wm30_toplular.jsonl,gecerli_mesaj - sayilan
+akis,watermark_gec15,wm30_disarida_yuzde,1,0.0,yuzde,akis-deneyi/W15_20261201T075642/wm30_toplular.jsonl,
+akis,watermark_gec15,uretici_sayaci,1,29345,olay,akis-deneyi/W15_20261201T075642/uretici.log,"100 olay/s x 300 s, --gec-orani 0.15"
+akis,watermark_gec15,kafkadaki_mesaj,1,29425,mesaj,akis-deneyi/W15_20261201T075642/W15_sayim.json,tekrarlar dahil
+akis,watermark_gec15,gecerli_mesaj,1,29364,mesaj,akis-deneyi/W15_20261201T075642/W15_sayim.json,akis isinin gecerlilik kurali; tekrarlar dahil
+akis,watermark_gec15,gecerli_benzersiz,1,29284,olay,akis-deneyi/W15_20261201T075642/W15_sayim.json,tekrarlar haric
+akis,watermark_gec15,tekrarin_sayima_etkisi,1,80,olay,akis-deneyi/W15_20261201T075642/W15_sayim.json,akis isi tekillestirmedigi icin fazladan sayilan
+akis,watermark_gec30,wm05_sayilan,1,22687,olay,akis-deneyi/W30_20261201T075642/wm05_toplular.jsonl,pencerelerin son (nihai) degerlerinin toplami
+akis,watermark_gec30,wm05_disarida_kalan,1,6686,olay,akis-deneyi/W30_20261201T075642/wm05_toplular.jsonl,gecerli_mesaj - sayilan
+akis,watermark_gec30,wm05_disarida_yuzde,1,22.762,yuzde,akis-deneyi/W30_20261201T075642/wm05_toplular.jsonl,
+akis,watermark_gec30,wm10_sayilan,1,24042,olay,akis-deneyi/W30_20261201T075642/wm10_toplular.jsonl,pencerelerin son (nihai) degerlerinin toplami
+akis,watermark_gec30,wm10_disarida_kalan,1,5331,olay,akis-deneyi/W30_20261201T075642/wm10_toplular.jsonl,gecerli_mesaj - sayilan
+akis,watermark_gec30,wm10_disarida_yuzde,1,18.149,yuzde,akis-deneyi/W30_20261201T075642/wm10_toplular.jsonl,
+akis,watermark_gec30,wm20_sayilan,1,26867,olay,akis-deneyi/W30_20261201T075642/wm20_toplular.jsonl,pencerelerin son (nihai) degerlerinin toplami
+akis,watermark_gec30,wm20_disarida_kalan,1,2506,olay,akis-deneyi/W30_20261201T075642/wm20_toplular.jsonl,gecerli_mesaj - sayilan
+akis,watermark_gec30,wm20_disarida_yuzde,1,8.532,yuzde,akis-deneyi/W30_20261201T075642/wm20_toplular.jsonl,
+akis,watermark_gec30,wm30_sayilan,1,29373,olay,akis-deneyi/W30_20261201T075642/wm30_toplular.jsonl,pencerelerin son (nihai) degerlerinin toplami
+akis,watermark_gec30,wm30_disarida_kalan,1,0,olay,akis-deneyi/W30_20261201T075642/wm30_toplular.jsonl,gecerli_mesaj - sayilan
+akis,watermark_gec30,wm30_disarida_yuzde,1,0.0,yuzde,akis-deneyi/W30_20261201T075642/wm30_toplular.jsonl,
+akis,watermark_gec30,uretici_sayaci,1,29366,olay,akis-deneyi/W30_20261201T075642/uretici.log,"100 olay/s x 300 s, --gec-orani 0.30"
+akis,watermark_gec30,kafkadaki_mesaj,1,29427,mesaj,akis-deneyi/W30_20261201T075642/W30_sayim.json,tekrarlar dahil
+akis,watermark_gec30,gecerli_mesaj,1,29373,mesaj,akis-deneyi/W30_20261201T075642/W30_sayim.json,akis isinin gecerlilik kurali; tekrarlar dahil
+akis,watermark_gec30,gecerli_benzersiz,1,29312,olay,akis-deneyi/W30_20261201T075642/W30_sayim.json,tekrarlar haric
+akis,watermark_gec30,tekrarin_sayima_etkisi,1,61,olay,akis-deneyi/W30_20261201T075642/W30_sayim.json,akis isi tekillestirmedigi icin fazladan sayilan
+akis,restart,kafka_mesaj,1,23604,mesaj,akis-deneyi/R_20261201T075642/R_dogrulama.json,Spark kapsayicisi is calisirken zorla yeniden baslatildi
+akis,restart,s3_satir,1,23604,satir,akis-deneyi/R_20261201T075642/R_dogrulama.json,_spark_metadata ile okunan
+akis,restart,eksik,1,0,mesaj,akis-deneyi/R_20261201T075642/R_dogrulama.json,"Kafka'da olup S3'te olmayan (bolum, ofset)"
+akis,restart,cift,1,0,satir,akis-deneyi/R_20261201T075642/R_dogrulama.json,"ayni (bolum, ofset) birden fazla"
+akis,restart,klasordeki_tum_dosyalarin_satiri,1,23604,satir,akis-deneyi/R_20261201T075642/R_dogrulama.json,metadata yok sayilarak tum parquet dosyalari

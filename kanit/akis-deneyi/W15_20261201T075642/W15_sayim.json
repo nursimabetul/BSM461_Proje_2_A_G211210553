@@ -1,0 +1,36 @@
+{
+ "etiket": "W15",
+ "konu": "k2_wm15_20261201T075642",
+ "olcum_zamani_utc": "2026-12-01T08:04:08+00:00",
+ "bolum_sayisi": 3,
+ "ofset_araliklari": {
+  "0": [
+   0,
+   10064
+  ],
+  "1": [
+   0,
+   8575
+  ],
+  "2": [
+   0,
+   10786
+  ]
+ },
+ "kafkadaki_mesaj": 29425,
+ "benzersiz_mesaj": 29345,
+ "cift_mesaj": 80,
+ "gecerli_mesaj": 29364,
+ "gecerli_benzersiz": 29284,
+ "bolum_basina": {
+  "0": 10064,
+  "1": 8575,
+  "2": 10786
+ },
+ "ilk_olay_zamani": "2026-12-01T07:28:08.637000+00:00",
+ "son_olay_zamani": "2026-12-01T08:02:59.808000+00:00",
+ "uretici_toplam": 29345,
+ "kayip": 0,
+ "kayip_yuzde": 0.0,
+ "not": "kayip = uretici_toplam - benzersiz_mesaj. Deney --tekrar-orani 0 --kirli-orani 0 --gec-orani 0 ile calistirilmalidir; aksi halde uretici sayaci teslim sayisiyla karsilastirilamaz."
+}

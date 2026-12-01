@@ -1,0 +1,12 @@
+{
+ "konu": "k2_restart_20261201T075642",
+ "kafka_mesaj": 23604,
+ "s3_satir_metadata_ile": 23604,
+ "s3_benzersiz_bolum_ofset": 23604,
+ "eksik_kafkada_var_s3te_yok": 0,
+ "fazla_s3te_var_kafkada_yok": 0,
+ "cift_ayni_ofset": 0,
+ "klasordeki_parquet_dosyasi": 145,
+ "klasordeki_tum_dosyalarin_satiri": 23604,
+ "metadata_toplu_sayisi": 49
+}
