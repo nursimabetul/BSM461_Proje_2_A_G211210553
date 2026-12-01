@@ -1,4 +1,133 @@
-# BSM 461 Dönem Projesi — Başlangıç Kiti
+# BSM 461 Dönem Projesi · Grup G211210553 · Şube 2 · Şablon 3 (IoT)
+
+**IoT sensör telemetrisi için uçtan uca büyük veri hattı.** Kafka → Spark Structured Streaming → MongoDB / S3 (akış) ve
+S3 → Spark → Delta Lake → MongoDB (toplu), üstünde bir pano. Üyeler: Nursima Betül Ballı, Abdurrahman Doğan, Zeynep Sude Öncü.
+
+- Rapor: [`rapor/BSM461_Proje_2_G211210553.pdf`](rapor/BSM461_Proje_2_G211210553.pdf) (Word: aynı adla `.docx`)
+- Bütün ölçümler tek tabloda: [`kanit/olcumler.csv`](kanit/olcumler.csv). Her satırda kaynak dosya yazılıdır.
+- Senaryo kartı: [`kanit/senaryo.txt`](kanit/senaryo.txt)
+
+Bu bölüm **sistemi sıfırdan çalıştırmak** içindir (yönerge Adım 17). Dersin kit belgesi olduğu gibi aşağıdadır
+("Başlangıç kiti belgesi"); gereksinimler ve sık karşılaşılan sorunlar oradadır.
+
+## A. Sıfırdan çalıştırma
+
+Komutlar Windows PowerShell'de, macOS ve Linux terminalinde aynıdır. Her satırı ayrı çalıştırın. Docker Desktop açık ve
+"Engine running" durumunda olmalı; Docker'a en az 7 GB bellek ayrılmalı (MongoDB ile).
+
+**1. Depoyu indirin ve kiti başlatın** (ilk seferde imajlar indirilir: 5–15 dk)
+
+```bash
+git clone https://github.com/nursimabetul/BSM461_Proje_2_A_G211210553.git
+cd BSM461_Proje_2_A_G211210553
+docker compose --profile servis up -d
+docker compose ps
+```
+
+`kafka` ve `s3` "healthy", `mongo` "running" olmalı.
+
+**2. Ortamı doğrulayın** (Spark ilk seferde kütüphane indirir: 3–7 dk)
+
+```bash
+docker compose exec araclar python araclar/dogrula.py
+docker compose exec spark spark-submit is/dogrula_spark.py
+```
+
+Beklenen: Kafka, S3 ve DuckDB için ✅ ve "🎉 Spark tarafı çalışıyor." (macOS/Linux'ta aynı şey: `./dogrula.sh --tam`)
+
+**3. Senaryo kartı** — çıktı `kanit/senaryo.txt` ile aynı olmalı:
+
+```bash
+docker compose exec araclar python araclar/senaryo.py --grup G211210553 --sablon iot
+```
+
+**4. Toplu hat** (MacBook Air M2'de: veri üretimi ≈ 30 s, toplu iş ≈ 1,5 dk)
+
+```bash
+docker compose exec araclar python araclar/uretici.py --grup G211210553 --sablon iot --toplu 3000000 --gun 14
+docker compose exec spark spark-submit is/toplu_is.py --sablon iot
+```
+
+Beklenen: `KARANTİNA NEDENLERİ` tablosu (`TEKRAR_KAYIT`, `EKSIK_ALAN`), yaklaşık 2,99 milyon geçerli ve 12 bin karantina
+kaydı, iki toplu sorunun sonuç tabloları. Tarihler üretildiği güne göre kaydığı için sayılar raporla birkaç kayıt
+farklı olabilir. Temiz veri `s3a://tablolar/iot`, karantina `s3a://tablolar/iot_kirli` Delta tablolarına yazılır.
+Not: bu iş `kanit/explain-batch1.txt` ve `kanit/explain-1.txt` dosyalarını yeniden yazar; deneme klonunda bu değişikliği
+commit etmeyin.
+
+**5. Servis katmanı ve pano** (MongoDB, `http://localhost:8050`)
+
+```bash
+docker compose exec spark spark-submit is/iot_mongo_sonuclari.py
+docker compose exec araclar python araclar/iot_mongo_aktar.py
+docker compose -f docker-compose.yml -f compose.iot-pano.yml --profile servis --profile iot-pano up -d iot-pano
+```
+
+Tarayıcıda `http://localhost:8050` → "Toplu sonuçlar": temiz olay sayısı, 200 sensör, model bazında anomali oranı.
+
+**6. Akış hattı** (iki ayrı terminal)
+
+```bash
+docker compose exec kafka /opt/kafka/bin/kafka-topics.sh --bootstrap-server localhost:9092 --create --if-not-exists --topic sensorler --partitions 3 --replication-factor 1
+docker compose exec spark python3 -m pip install -r /kit/araclar/iot_akis_mongo_gereksinimler.txt
+```
+
+Terminal 1 — akış işi (iki akış sorusu; sonuçları MongoDB'ye yazar). Konsolda iş başladığını görünce 2. terminale geçin:
+
+```bash
+docker compose exec spark spark-submit is/iot_akis_mongo.py
+```
+
+Terminal 2 — üretici (100 olay/s, 5 dk):
+
+```bash
+docker compose exec araclar python araclar/uretici.py --grup G211210553 --sablon iot --hiz 100 --sure 300
+```
+
+Terminal 1'de `MONGO | ... | icerik=AYNI` satırları görünür; panoda "Akış sonuçları" bir iki dakika içinde dolar.
+Sonuçlar "güncellenebilir"dir: 30 dk watermark boyunca pencereler değişebilir (rapor Bölüm 8). Akış işini Ctrl+C ile durdurun.
+Akış işinin yalnız konsola yazan ilk hâli: `docker compose exec spark spark-submit is/akis_iskelet.py --sablon iot`.
+
+**7. Kapatmak**
+
+```bash
+docker compose -f docker-compose.yml -f compose.iot-pano.yml --profile servis --profile iot-pano down
+```
+
+Bütün veriyi de silmek için sona `-v` ekleyin (geri alınamaz).
+
+## B. Rapordaki deneyleri tekrar etmek (isteğe bağlı)
+
+Adım A.4 tamamlanmış olmalı (servis sorgu ölçümü için A.5 de). `is/` altındaki işler `docker compose exec spark spark-submit is/<ad>.py` ile çalışır. Kabuk betikleri bash ister (macOS/Linux terminali; Windows'ta Git Bash ya da WSL);
+depo kökünden çalıştırılır. Sonuçlar `kanit/` altına yazılır; deneme klonunda bu değişiklikleri commit etmeyin.
+Satırları tablodaki sırayla çalıştırın: dosya birleştirme ve bölüm anahtarı işleri, biçim deneyinin yazdığı Parquet verisini okur.
+
+| Deney | Komut | Süre (ölçüldüyse) | Rapor |
+|---|---|---|---|
+| Biçim ve kodek (JSON ↔ Parquet) | `docker compose exec spark spark-submit is/iot_bicim_olcumu.py` | — | Bölüm 5 |
+| Dosya birleştirme | `docker compose exec spark spark-submit is/iot_dosya_birlestirme.py` | — | Bölüm 5 |
+| Delta zaman yolculuğu | `docker compose exec spark spark-submit is/iot_delta_zaman_yolculugu.py` | — | Bölüm 5 |
+| Yarıda kesilen yazma | `is/iot_atomik_hazirlik.py`, sonra `is/iot_atomik_kesinti.py --bicim delta` (dosya başındaki açıklamaya bakın) | — | Bölüm 5, 11 |
+| Bölüm anahtarı, tarih, tekrar etkisi | `is/iot_dagilim_kontrol.py`, `is/iot_tarih_dagilimi.py`, `is/iot_tekrar_etkisi.py` | — | Bölüm 6 |
+| Karıştırma bölüm sayısı 8 ↔ 16 | `bash kanit/bolum-deneyi/k5_bolum_deneyi.sh` | ≈ 5 dk | Bölüm 7 |
+| Watermark ve yeniden başlatma | `bash kanit/akis-deneyi/k2_akis_deneyleri.sh` | ≈ 25 dk | Bölüm 8 |
+| Servis sorgu gecikmesi (p99) | `docker compose exec araclar python araclar/iot_mongo_sorgu_olcumu.py` | — | Bölüm 9 |
+| Kafka kesintisi K1 | `bash kanit/kirilma-deneyi/k1_kafka_durdur.sh`, sonra `bash kanit/kirilma-deneyi/k1d_akis_kafka_durdur.sh` | ≈ 20 + 8 dk | Bölüm 11 |
+
+Raporu yeniden derlemek için (bilgisayarda pandoc ≥ 3 ve LibreOffice gerekir): `bash rapor/derle.sh`
+
+## C. Depo haritası
+
+| Klasör | İçerik |
+|---|---|
+| `rapor/` | Rapor (PDF, Word), bölüm kaynakları (`bolumler/*.md`), derleme betiği |
+| `kanit/` | Ölçümler (`olcumler.csv`, `olcumler/`), deney kayıtları, ekran görüntüleri, mimari şema, karar notları |
+| `is/` | Spark işleri: toplu hat, akış hattı, MongoDB bağlantısı, ölçüm ve deney işleri |
+| `araclar/` | Kit araçları (üretici, doğrulama) ve grubun Python araçları (MongoDB aktarımı, pano, ölçüm) |
+| `analiz/` | Ölçümlerden özet ve grafik üreten betikler |
+
+---
+
+# Başlangıç kiti belgesi (dersin kiti — değiştirilmedi)
 
 Bu kit, dönem projesinde kullanacağınız bütün altyapıyı **tek komutla** bilgisayarınızda ayağa kaldırır:
 olay günlüğü (Kafka), nesne deposu (S3), toplu ve akış işleme (Spark), arama (Elasticsearch), pano (Kibana)
