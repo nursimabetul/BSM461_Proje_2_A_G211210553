@@ -1,0 +1,1 @@
+docker=29.10.1 cekirdek=8 bellek_bayt=7239716864

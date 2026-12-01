@@ -28,17 +28,26 @@ Toplu iş (`is/toplu_is.py`) dört adımda çalışıyor:
 
 ![Şekil 7.1 — Toplu işin Spark UI aşama listesi: 16 görevlik okuma, 8 görevlik karıştırma. Açıklama ve gönderim zamanı sütunları kırpıldı. Kaynak: `kanit/Spark UI Ekran Görüntüleri/Completed-stages.png` (Kişi 3)](../gorseller/spark_ui_asamalar.png){width=15cm}
 
-**Karıştırma bölüm sayısı: 8 mi, 16 mı?** Kişi 3 iki toplu soruyu 8 ve 16 karıştırma bölümüyle üçer kez koştu (Tablo 7.1).
+**Karıştırma bölüm sayısı: 8 mi, 16 mı?** Kişi 3 iki toplu soruyu 8 ve 16 karıştırma bölümüyle üçer kez koştu. Bu ölçümün
+ham kaydı yalnız bir ekran görüntüsüydü ve ısınma koşusu ayrı değildi. Bu yüzden deneyi kayıtlı olarak yeniden yaptık
+(`kanit/bolum-deneyi/k5_bolum_deneyi.sh`): aynı iki sorgu, her koşu yeni bir Spark oturumunda, önce bir ısınma sonra bir ölçüm;
+üç tur, sıra tur tur değişerek (8,16 · 16,8 · 8,16). Veri aynı üreticiyle ve grup koduyla MacBook Air M2'de yeniden üretildi
+(Docker'a 8 çekirdek, 7,24 GB bellek); temiz tabloda 2.987.991 kayıt var, grubun tablosundan 19 kayıt az. On iki koşunun
+hepsi aynı sonucu verdi (sonuç özeti tek).
 
-Table: Tablo 7.1 — `spark.sql.shuffle.partitions` karşılaştırması: iki toplu sorunun toplam süresi (s), 3 koşu. Kaynak: `kanit/partition_deneyleri_2.png` (Kişi 3; yalnız ekran görüntüsü).
+Table: Tablo 7.1 — `spark.sql.shuffle.partitions` karşılaştırması: iki toplu sorunun toplam süresi (s). Kaynak: `kanit/partition_deneyleri_2.png` (Kişi 3, yalnız ekran görüntüsü); `kanit/bolum-deneyi/K5_20261201T202415/kosular.jsonl`, `olcumler.csv` (deney=bolum).
 
-| Bölüm sayısı | Koşu 1 | Koşu 2 | Koşu 3 | En iyi | Ortanca | Ortalama |
-|---------------|---------|---------|---------|---------|----------|-----------|
-| 8 | 5,96 | 5,64 | 5,55 | 5,55 | 5,64 | 5,72 |
-| 16 | 6,34 | 6,58 | 7,04 | 6,34 | 6,58 | 6,65 |
+| Ölçüm | Bölüm | Koşu 1 | Koşu 2 | Koşu 3 | En iyi | Ortanca | Görev (toplu 1 + 2) |
+|-------------------|--------|--------|--------|--------|--------|----------|------------------|
+| Kişi 3 (Windows) | 8 | 5,96 | 5,64 | 5,55 | 5,55 | 5,64 | — |
+| Kişi 3 (Windows) | 16 | 6,34 | 6,58 | 7,04 | 6,34 | 6,58 | — |
+| Kayıtlı tekrar (Mac) | 8 | 3,67 | 4,04 | 4,06 | 3,67 | 4,04 | 126 + 181 |
+| Kayıtlı tekrar (Mac) | 16 | 3,77 | 3,47 | 3,67 | 3,47 | 3,67 | 126 + 181 |
 
-Bu ölçümün ham konsol kaydı depoda yok, yalnız tablonun ekran görüntüsü var. Ayrıca ısınma koşusu ayrı raporlanmamış. Bu
-nedenle sonucu yön olarak kullanıyoruz, kesin fark olarak değil.
+İki ölçüm ters yönde çıktı: Kişi 3'te 8 bölüm ortancada 0,94 s önde, kayıtlı tekrarda 16 bölüm 0,38 s önde. Aynı ayarın
+koşuları arasındaki fark da 0,4 s'ye varıyor. Görev sayısı ise iki ayarda birebir aynı (126 + 181). Yani bu veri boyutunda
+ayar planı değiştirmiyor: AQE küçük karıştırma bölümlerini zaten birleştiriyor (`AQEShuffleRead`), 8 de 16 da aynı sayıda
+göreve iniyor. Süre farkı, koşular arasındaki doğal oynamadan büyük değil.
 
 ## Neden böyle yaptık?
 
@@ -53,8 +62,9 @@ yayın eşiğinin (10 MB) altında (H6).
 (combiner) karşılığıdır (H5): 2,99 milyon satır yerine 80 satır karıştırılıyor. Sayım ve toplam gönderildiği için
 birleştirici ortalamayı bozmuyor; oran en sonda hesaplanıyor.
 
-**8 bölüm.** Karıştırılan veri birkaç KiB ile 113 MiB arasında; 16 bölümde her bölüme ortalama yaklaşık 7 MiB veri düşüyor ve
-görev sayısı iki katına çıkıyor. Bu boyutta işin süresini veri değil görev başlatma ve toplama yükü belirliyor. Ölçüm de bu
-yönde: 8 bölüm en iyi koşuda 0,79 s, ortancada 0,94 s daha kısa. Gerçek ölçekte (Bölüm 4) karıştırma hacmi büyüdükçe bölüm
-sayısını görev başına bir HDFS bloğu (128 MB) mertebesinde veri düşecek şekilde yeniden seçmek gerekir (H5); AQE bu ayarı
-küçük veri için zaten aşağı çekiyor.
+**8 bölüm.** Ölçüme göre bu veri boyutunda 8 ile 16 arasında anlamlı fark yok, çünkü AQE açıkken ikisi de aynı görev sayısına
+iniyor. 8'i koruduk: kitin varsayılanı ve Docker'a ayrılan çekirdek sayısına eşit. Ayarın önemi AQE kapalıyken ya da
+karıştırılan veri büyüdüğünde ortaya çıkar. Gerçek ölçekte (Bölüm 4) bölüm sayısını görev başına bir HDFS bloğu (128 MB)
+mertebesinde veri düşecek şekilde yeniden seçmek gerekir (H5). Deneyden çıkan ders: tek bir ekran görüntüsündeki
+0,9 s'lik fark, kayıtlı ve dönüşümlü sırayla tekrarlanınca tersine döndü. Bu yüzden karar yalnız süreye değil, planı açıklayan
+bir göstergeye (görev sayısı) de dayanıyor. Ölçüm düzeni (en az üç koşu, en iyi ve ortanca, ısınma ayrı) H1'den.
