@@ -2,8 +2,8 @@
 
 Grup **G211210553** · Şablon 3 (IoT). Çalıştıran: Kişi 2 (Abdurrahman Doğan), 1 Aralık 2026, MacBook Air M2, Docker.
 Tek komut: `kanit/akis-deneyi/k2_akis_deneyleri.sh` (≈ 25 dk, her çalıştırmada yeni konu adları).
-İşler: `is/kisi2_watermark_deneyi.py`, `is/kisi2_restart_deneyi.py`. Sayım: `araclar/kisi2_kirilma_say.py`.
-Özet ve grafik: `analiz/kisi2_akis_deneyleri.py` → `kanit/akis-deneyi/K2_ozet.json`, `kanit/grafikler/kisi2_watermark_deneyi.png`.
+İşler: `is/watermark_deneyi.py`, `is/restart_deneyi.py`. Sayım: `araclar/kirilma_say.py`.
+Özet ve grafik: `analiz/akis_deneyleri.py` → `kanit/akis-deneyi/K2_ozet.json`, `kanit/grafikler/watermark_deneyi.png`.
 Ölçüm tablosu: `kanit/olcumler.csv`, `deney=akis`.
 
 Kişi 3'ün akış işi (`is/akis_iskelet.py`) ve ilk deneyleri bu deneylerin temelidir. Bu deneyler aynı geçerlilik kuralını ve

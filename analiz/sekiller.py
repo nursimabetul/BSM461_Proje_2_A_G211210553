@@ -2,10 +2,10 @@
 # -*- coding: utf-8 -*-
 """Kişi 2 şekilleri.
 
-  1) kanit/grafikler/kisi2_z1_esik.png   — Z1: hacimlerin H1 §7 eşik bantlarındaki yeri (1×, 10×, 100×)
+  1) kanit/grafikler/z1_esik.png   — Z1: hacimlerin H1 §7 eşik bantlarındaki yeri (1×, 10×, 100×)
   2) kanit/mimari/omurga_taslak.svg/.png — Z0: omurga şemasının IoT taslağı (graphviz 'dot' gerekir)
 
-Girdi: kanit/olcumler/kisi2_olcek_hesabi.csv (önce analiz/kisi2_veri_ve_olcek.py çalıştırılmalı).
+Girdi: kanit/olcumler/olcek_hesabi.csv (önce analiz/veri_ve_olcek.py çalıştırılmalı).
 """
 import csv, shutil, subprocess
 from pathlib import Path
@@ -25,7 +25,7 @@ plt.rcParams.update({"font.family": YAZI, "font.size": 10, "axes.spines.top": Fa
 MUREKKEP, IKINCIL, CIZGI = "#1f2328", "#5b6470", "#d0d4da"
 RENK = {"1x": "#0f6e6e", "10x": "#c46a1a", "100x": "#8a2d3b"}
 
-with open(KOK / "kanit/olcumler/kisi2_olcek_hesabi.csv", encoding="utf-8") as f:
+with open(KOK / "kanit/olcumler/olcek_hesabi.csv", encoding="utf-8") as f:
     H = {(r["olcek"], r["metrik"]): r for r in csv.DictReader(f)}
 
 
@@ -74,11 +74,11 @@ ax.legend(loc="upper right", frameon=False, fontsize=8.5, ncol=3, bbox_to_anchor
 fig.text(0.012, 0.965, "Bir gün tek makineye sığıyor, üç yıllık arşiv sığmıyor", fontsize=12.5, fontweight="semibold", color=MUREKKEP)
 fig.text(0.012, 0.915, "Hacimlerin H1 §7 eşik tablosundaki yeri · onluk birim, logaritmik eksen · G211210553 senaryo kartı",
          fontsize=8.5, color=IKINCIL)
-fig.text(0.012, 0.015, "Kaynak: kanit/olcumler/kisi2_olcek_hesabi.csv (143,57 bayt/olay ölçülen; zstd oranı 0,0804 Kişi 1 ölçümü)",
+fig.text(0.012, 0.015, "Kaynak: kanit/olcumler/olcek_hesabi.csv (143,57 bayt/olay ölçülen; zstd oranı 0,0804, Nursima'nın ölçümü)",
          fontsize=7.5, color=IKINCIL)
 fig.subplots_adjust(left=0.012, right=0.99, top=0.80, bottom=0.12)
-fig.savefig(GRAF / "kisi2_z1_esik.png"); plt.close(fig)
-print("yazıldı:", GRAF / "kisi2_z1_esik.png")
+fig.savefig(GRAF / "z1_esik.png"); plt.close(fig)
+print("yazıldı:", GRAF / "z1_esik.png")
 
 # ── 2) Z0 omurga şeması (taslak) ─────────────────────────────────────────────
 DOT = r'''digraph omurga {

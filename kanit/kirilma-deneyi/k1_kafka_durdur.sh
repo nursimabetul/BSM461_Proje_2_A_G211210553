@@ -49,13 +49,13 @@ sleep 60                                                   # akış işinin son 
 not_al "K1a akis isi durumu: $(kill -0 $AKIS 2>/dev/null && echo 'hala calisiyor' || echo 'kendiliginden durmus')"
 kill $AKIS 2>/dev/null; docker compose restart spark >> "$OLAY" 2>&1   # spark-submit kapsayıcı içinde kalmasın
 N=$(grep -o 'toplam [0-9.]* olay' "$OUT/K1a_uretici.log" | tail -1 | tr -dc '0-9')
-docker compose exec -T araclar python araclar/kisi2_kirilma_say.py --konu sensorler --etiket K1a \
+docker compose exec -T araclar python araclar/kirilma_say.py --konu sensorler --etiket K1a \
   --uretici-toplam "${N:-0}" --cikti $OUT | tee -a "$OLAY"
 
 # ── K1c: kalıcılık — yeniden başlatma sonrası aynı sayı mı? ──────────────────
 not_al "K1c KAFKA RESTART"; docker compose restart kafka >> "$OLAY" 2>&1
 kafka_hazir && not_al "K1c kafka healthy" || not_al "K1c kafka healthy OLMADI"
-docker compose exec -T araclar python araclar/kisi2_kirilma_say.py --konu sensorler --etiket K1c \
+docker compose exec -T araclar python araclar/kirilma_say.py --konu sensorler --etiket K1c \
   --uretici-toplam "${N:-0}" --cikti $OUT | tee -a "$OLAY"
 
 # ── K1b: uzun kesinti (akış işi kapalı, ayrı konu) ───────────────────────────
@@ -68,7 +68,7 @@ sleep 420; not_al "K1b KAFKA START"; docker compose start kafka >> "$OLAY" 2>&1
 kafka_hazir && not_al "K1b kafka healthy" || not_al "K1b kafka healthy OLMADI"
 wait $URET; not_al "K1b uretici bitti: $(grep -o 'toplam [0-9.]* olay' "$OUT/K1b_uretici.log" | tail -1)"
 N=$(grep -o 'toplam [0-9.]* olay' "$OUT/K1b_uretici.log" | tail -1 | tr -dc '0-9')
-docker compose exec -T araclar python araclar/kisi2_kirilma_say.py --konu kirilma_k1b --etiket K1b \
+docker compose exec -T araclar python araclar/kirilma_say.py --konu kirilma_k1b --etiket K1b \
   --uretici-toplam "${N:-0}" --cikti $OUT | tee -a "$OLAY"
 
 docker compose logs --no-color --since 40m kafka > "$OUT/kafka.log" 2>&1

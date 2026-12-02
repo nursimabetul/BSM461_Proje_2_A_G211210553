@@ -1,14 +1,14 @@
 # Ölçek ve eşik kararı (Adım 4 · Z1)
 
 Grup **G211210553** · Şablon 3 (IoT). Hazırlayan: Kişi 2 (Abdurrahman Doğan).
-Hesap betiği: `analiz/kisi2_veri_ve_olcek.py` → `kanit/olcumler/kisi2_olcek_hesabi.csv` (her satırda formül ve kaynak).
-Şekil: `kanit/grafikler/kisi2_z1_esik.png` (betik: `analiz/kisi2_sekiller.py`). Raporun 4. bölümü buradan yazılacak.
+Hesap betiği: `analiz/veri_ve_olcek.py` → `kanit/olcumler/olcek_hesabi.csv` (her satırda formül ve kaynak).
+Şekil: `kanit/grafikler/z1_esik.png` (betik: `analiz/sekiller.py`). Raporun 4. bölümü buradan yazılacak.
 
 **Sonuç:** Bir günlük veri Parquet-zstd ile 60 GB'tır ve tek makinede işlenebilir. Kartın istediği 1.095 günlük ham arşiv
 ise JSON olarak 815 TB, Parquet-zstd ile 65,5 TB eder ve sürekli büyür. H1 eşik tablosuna göre depolama **dağıtık olmak
 zorunda**. İşleme ise sorgunun kaç günü taradığına bağlıdır.
 
-> Birimler onluktur: 1 GB = 10⁹ bayt, 1 TB = 10¹² bayt (H1 §4). Sayılar tam hâliyle `kisi2_olcek_hesabi.csv` içinde;
+> Birimler onluktur: 1 GB = 10⁹ bayt, 1 TB = 10¹² bayt (H1 §4). Sayılar tam hâliyle `olcek_hesabi.csv` içinde;
 > burada yuvarlanmış yazıldı.
 
 ## 1. Girdiler

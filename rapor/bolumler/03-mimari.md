@@ -12,7 +12,7 @@ ve özetleri yine MongoDB'ye aktarılıyor.
 Table: Tablo 3.1 — Garanti tablosu: her ok için üç soru (H3 §10) ve kanıtı. "Kit" bugünkü tek makine kurulumu, "üretim" gerçek ölçekte olması gereken.
 
 | Ok | Kaç kopya? | Sıra garantisi? | Bileşen giderse / ağ bölünürse | Kanıt |
-|-----------|-------------------|--------------------|------------------------------------|--------------|
+|--------------|-------------------|--------------------|---------------------------------|--------------|
 | A kaynak → üretici | 1; üretici tamponda tutar | Yok; %15 olay ≤ 30 dk geç | 300 s dolarsa olay düşer | Bölüm 2 (geç örnek) |
 | B üretici → Kafka | Kit 1 · üretim RF=3, `min.insync.replicas=2` | Yalnız bölüm içinde (anahtar `sensor_id`) | 60 s kesinti: kayıp 0. 420 s kesinti: 13.097 olay (%22,4) **sessizce** kayıp | K1a, K1b (Bölüm 11) |
 | C Kafka → akış | Okuma; veri diskte kalıcı | Bölüm içinde ofset sırası; olay zamanı sırası değil | Akış durmaz, bekler; gecikme ~5 s → 35,7 s; kayıp 0 | K1c, K1d |

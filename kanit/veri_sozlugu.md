@@ -1,7 +1,7 @@
 # Veriyi tanıma — veri sözlüğü, dört kusur, KVKK notu (Adım 3 · Z10)
 
 Grup **G211210553** · Şablon 3 (IoT) · Kafka konusu `sensorler`, anahtar `sensor_id`.
-Hazırlayan: Kişi 2 (Abdurrahman Doğan). Sayılar `analiz/kisi2_veri_ve_olcek.py` ile depodaki kanıtlardan üretildi;
+Hazırlayan: Kişi 2 (Abdurrahman Doğan). Sayılar `analiz/veri_ve_olcek.py` ile depodaki kanıtlardan üretildi;
 her sayının kaynağı yanında yazılı. Bu not rapor değildir; raporun Ek'i (veri sözlüğü) ve 10. bölümü (KVKK) buradan yazılacak.
 
 **Kullanılan kanıtlar**
@@ -13,7 +13,7 @@ her sayının kaynağı yanında yazılı. Bu not rapor değildir; raporun Ek'i 
 | `kanit/olcumler/iot_veri_kalitesi.json` | 3.000.000 kayıtlık toplu verinin kalite sayımı | Nursima |
 | `kanit/olcumler/iot_dagilim_ozet.csv` | aday anahtarların 8 bölüme dağılımı | Nursima |
 | `kanit/olcumler/sensorler.csv` | boyut tablosu, 200 satır | üretici |
-| `kanit/olcumler/kisi2_kusur_ornekleri.json` | aşağıdaki kusur sayıları ve örnekleri | bu not |
+| `kanit/olcumler/kusur_ornekleri.json` | aşağıdaki kusur sayıları ve örnekleri | bu not |
 
 ## 1. Veri sözlüğü
 
@@ -51,7 +51,7 @@ Z1 hesabında toplu değer kullanıldı (`kanit/olcek_hesabi.md`).
 
 | Kusur | Verimizde ne gördük | Sayı | Kaynak |
 |---|---|---|---|
-| **Çarpık anahtar** | `sensor_id` düzeyinde **sıcak anahtar yok**. En çok olay gönderen `sensor-091`: 15.724 olay; sensör başına ortalama 14.994. En fazla ÷ ortalama = **1,05** (H3 karar rehberi: > 1,5 ise sıcak nokta). En büyük sensörün payı %0,52 (eşit dağılımda %0,50); en büyük bölgenin payı %14,59 (eşit dağılımda %14,29). Çarpıklık anahtar düzeyinde değil, **bölümleme yönteminde** ortaya çıkıyor: `bolge` (7 değer) 8 bölüme hash'lenince en dolu ÷ ortalama **3,44**, 3 bölüm boş (Kişi 1'in ölçümü). | 1,05 · 3,44 | `kisi2_kusur_ornekleri.json`, `iot_dagilim_ozet.csv` |
+| **Çarpık anahtar** | `sensor_id` düzeyinde **sıcak anahtar yok**. En çok olay gönderen `sensor-091`: 15.724 olay; sensör başına ortalama 14.994. En fazla ÷ ortalama = **1,05** (H3 karar rehberi: > 1,5 ise sıcak nokta). En büyük sensörün payı %0,52 (eşit dağılımda %0,50); en büyük bölgenin payı %14,59 (eşit dağılımda %14,29). Çarpıklık anahtar düzeyinde değil, **bölümleme yönteminde** ortaya çıkıyor: `bolge` (7 değer) 8 bölüme hash'lenince en dolu ÷ ortalama **3,44**, 3 bölüm boş (Kişi 1'in ölçümü). | 1,05 · 3,44 | `kusur_ornekleri.json`, `iot_dagilim_ozet.csv` |
 | **Geç olay** | Örnek mesajların 9.'su `sensor-193`, `olay_zamani` = `18:57:07.966Z`. Kendisinden önce okunan mesajlar 19:04 civarında; o ana kadarki en yeni olaydan **441 s (7,4 dk) geride**. Kart: olayların %15'i en fazla 30 dk geç. | 1 / 20 mesaj | `iot_ornek_20.jsonl` |
 | **Tekrar eden olay** | Toplu veride aynı içerikli kayıttan fazladan kopya: ör. `sensor-166`, `2026-10-31T21:54:10.587Z`, Doğu Anadolu, 10,27 / 63,9 / 0,195. | 6.073 kayıt (%0,20) | `iot_veri_kalitesi.json` |
 | **Kirli kayıt** | Eksik alan: `sensor-190` kaydında `bolge` alanı hiç yok. Boş değer: `sensor-066` kaydında `"bolge": null`. | eksik 2.983 · null 2.947 · en az biri 5.930 (%0,20) | `iot_veri_kalitesi.json` |

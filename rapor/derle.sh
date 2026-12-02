@@ -10,6 +10,7 @@ AD=BSM461_Proje_2_G211210553
 cd bolumler
 pandoc $(ls [0-9][0-9]-*.md | sort) -f markdown -t docx --reference-doc=../sablon.docx --resource-path=.:..:../.. -o "../$AD.docx"
 cd ..
+python3 duzen.py "$AD.docx"   # tabloların ve ara başlıkların sayfa sonunda bölünmesini önler
 echo "yazıldı: rapor/$AD.docx"
 if command -v soffice >/dev/null 2>&1; then
   soffice --headless --convert-to pdf "$AD.docx" >/dev/null 2>&1 && echo "yazıldı: rapor/$AD.pdf"

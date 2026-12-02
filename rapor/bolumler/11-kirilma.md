@@ -8,7 +8,7 @@ gerçekten denedik. Ayrıntılı kayıtlar: `kanit/kirilma_noktalari.md`, `kanit
 Table: Tablo 11.1 — Kırılma noktaları. "denendi" = kitte gerçekten denendi, kanıtı depoda.
 
 | # | Kırılma noktası | Tetikleyen | Belirti — neye bakınca görülür | Ne yaparız | Kaynak |
-|----------|-------------|-----------|-------------------------------|-------------------------|----------|
+|----------|--------------|--------------|---------------------------|-----------------------|----------|
 | K1 denendi | Tek Kafka düğümü | Broker durur | Üretici hata vermeden bekler; 5 dk'yı aşan kesintide olaylar sessizce düşer. Üretici sayacı ↔ konudaki mesaj sayısı, olay zamanı dağılımındaki boşluk | 3 broker, RF=3, `min.insync.replicas=2`; üreticide teslim geri çağrısı ve alarm | H10, yönerge Z11 |
 | K2 denendi | Servis deposu kesintisi | MongoDB durur | Pano hata gösterir; akış `ServerSelectionTimeoutError` ile durur, kendiliğinden dönmez | Replika kümesi, `w: majority`; akışa otomatik yeniden başlatma | H8 |
 | K3 denendi | Yazma yarıda kesilir | Spark işi yazarken öldürülür | Çıplak Parquet klasörü okunamaz (`UNABLE_TO_INFER_SCHEMA`); Delta sürüm 0'ı korur | Tablo biçimi (atomik commit günlüğü) | H4 §6, H9 |
@@ -21,7 +21,7 @@ Table: Tablo 11.1 — Kırılma noktaları. "denendi" = kitte gerçekten denendi
 
 **Düzen.** 30 Kasım 2026, MacBook Air M2. Tek komut: `kanit/kirilma-deneyi/k1_kafka_durdur.sh`. Üretici kit varsayılanıyla
 (`acks=all`, idempotent) 100 olay/s gönderdi. Kayıp ve çiftin temiz sayılması için geç, kirli ve tekrar oranları 0'dı.
-Konudaki mesajları baştan okuyup üretici sayacıyla karşılaştırdık (`araclar/kisi2_kirilma_say.py`).
+Konudaki mesajları baştan okuyup üretici sayacıyla karşılaştırdık (`araclar/kirilma_say.py`).
 
 Table: Tablo 11.2 — K1 deneyinin sonuçları. Kaynak: `kanit/kirilma-deneyi/*_sayim.json`, `K1_ozet.json`.
 
@@ -32,7 +32,7 @@ Table: Tablo 11.2 — K1 deneyinin sonuçları. Kaynak: `kanit/kirilma-deneyi/*_
 | K1b | Kafka 420 s kapalı | 58.599 | 45.502 | **13.097 (%22,4)** | 0 |
 | K1d | Akış işi açıkken Kafka 60 s kapalı | 29.421 | akış saydı: 29.421 | 0 | — |
 
-![Şekil 11.1 — Kafka'ya ulaşan olayların olay zamanına göre dağılımı. Üstte 60 s kesinti, altta 420 s kesinti. Kaynak: `kanit/grafikler/kisi2_k1_kafka_kesinti.png`](../kanit/grafikler/kisi2_k1_kafka_kesinti.png){width=16cm}
+![Şekil 11.1 — Kafka'ya ulaşan olayların olay zamanına göre dağılımı. Üstte 60 s kesinti, altta 420 s kesinti. Kaynak: `kanit/grafikler/k1_kafka_kesinti.png`](../kanit/grafikler/k1_kafka_kesinti.png){width=16cm}
 
 **Ne gördük?** Kafka kapanınca üretici yalnız bağlantı hataları yazdı (`Connection refused`, `Failed to resolve 'kafka:29092'`)
 ve olay üretmeye devam etti. 60 s'lik kesintide hiçbir olay kaybolmadı: olaylar tamponda bekledi, Kafka dönünce gönderildi,

@@ -9,7 +9,7 @@ aynı sırayla görür. Geçerli olay tanımı ve 1 dakikalık olay zamanı penc
 Her mikro-toplunun çıktısı (update kipi: güncellenen pencere sayıları) bir JSON Lines dosyasına eklenir.
 Bir pencerenin son değeri o pencerenin nihai sayımıdır; nihai sayımların toplamı, watermark'ı geçip sayılan olaydır.
 
-  docker compose exec spark spark-submit is/kisi2_watermark_deneyi.py --konu k2_wm15 --cikti kanit/akis-deneyi/W15
+  docker compose exec spark spark-submit is/watermark_deneyi.py --konu k2_wm15 --cikti kanit/akis-deneyi/W15
 """
 import argparse, json, os, time
 from pyspark.sql import SparkSession, functions as F
@@ -24,7 +24,7 @@ KOK = "/kit"
 CIK = os.path.join(KOK, a.cikti); os.makedirs(CIK, exist_ok=True)
 SEMA = "olay_zamani STRING, sensor_id STRING, bolge STRING, sicaklik DOUBLE, nem DOUBLE, titresim DOUBLE"
 
-spark = SparkSession.builder.appName(f"kisi2-watermark-{a.konu}").getOrCreate()
+spark = SparkSession.builder.appName(f"watermark-{a.konu}").getOrCreate()
 spark.sparkContext.setLogLevel("WARN")
 ham = (spark.readStream.format("kafka").option("kafka.bootstrap.servers", "kafka:29092")
        .option("subscribe", a.konu).option("startingOffsets", "earliest").load())

@@ -2,9 +2,9 @@
 # -*- coding: utf-8 -*-
 """Z5 · bölüm sayısı deneyinin özeti (Kişi 2).
 
-Girdi : kanit/bolum-deneyi/K5_<zaman>/kosular.jsonl   (is/kisi2_bolum_deneyi.py çıktısı)
+Girdi : kanit/bolum-deneyi/K5_<zaman>/kosular.jsonl   (is/bolum_deneyi.py çıktısı)
 Çıktı : aynı klasörde K5_ozet.json; kanit/olcumler.csv'ye deney=bolum satırları (önceki deney=bolum satırları silinip yeniden yazılır)
-Kullanım: python3 analiz/kisi2_bolum_deneyi.py kanit/bolum-deneyi/K5_20261201T202415
+Kullanım: python3 analiz/bolum_deneyi.py kanit/bolum-deneyi/K5_20261201T202415
 """
 import csv, json, statistics, sys
 from pathlib import Path

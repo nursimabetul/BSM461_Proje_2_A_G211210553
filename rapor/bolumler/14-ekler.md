@@ -6,8 +6,8 @@
 
 ## Ek A. Ortam kanıtı
 
-Ölçümler birden fazla makinede yapıldı. Kişi 1 ve Kişi 3'ün ölçümleri Windows dizüstü bilgisayarlarda, Docker Desktop'ta;
-kayıtlı ölçüm ortamı Docker 29.9.2, Docker'a ayrılan 8 çekirdek ve 16,65 GB bellek (`kanit/olcum_ortami.txt`). Kişi 2'nin
+Ölçümler birden fazla makinede yapıldı. Nursima ile Zeynep'in ölçümleri Windows dizüstü bilgisayarlarda, Docker Desktop'ta;
+kayıtlı ölçüm ortamı Docker 29.9.2, Docker'a ayrılan 8 çekirdek ve 16,65 GB bellek (`kanit/olcum_ortami.txt`). Abdurrahman'ın
 kırılma ve akış deneyleri MacBook Air M2'de, Docker ile. Her iki makinede kit doğrulaması geçti (Şekil A.1, A.2).
 
 ![Şekil A.1 — Windows makinesinde kit doğrulaması: Kafka, S3, DuckDB, Spark → S3, Delta zaman yolculuğu, Spark → Kafka. Kaynak: `kanit/ortam.png`](../kanit/ortam.png){width=15.5cm}
@@ -47,6 +47,6 @@ Table: Tablo B.2 — Boyut tablosu `s3://ham/boyut/iot/sensorler.csv` (200 satı
 | Biçim, dosya, Delta (Bölüm 5) | `kanit/olcumler/iot_bicim_*`, `iot_dosya_birlestirme.*`, `iot_delta_zaman_yolculugu_*`, `iot_atomik_*` |
 | Bölümleme (Bölüm 6) | `kanit/olcumler/iot_dagilim_*`, `iot_tarih_dagilimi.*`, `iot_tekrar_etkisi.*`, `kanit/veri_kararlari.md` |
 | Toplu hat (Bölüm 7) | `is/toplu_is.py`, `kanit/explain-batch1.txt`, `kanit/Spark UI Ekran Görüntüleri/`, `kanit/partition_deneyleri_2.png`, `kanit/bolum-deneyi/` |
-| Akış hattı (Bölüm 8) | `is/akis_iskelet.py`, `kanit/akis_deneyleri_kisi2.md`, `kanit/akis-deneyi/`, `kanit/ham çıktı kanıtlar/` |
+| Akış hattı (Bölüm 8) | `is/akis_iskelet.py`, `kanit/akis_deneyleri.md`, `kanit/akis-deneyi/`, `kanit/ham çıktı kanıtlar/` |
 | Servis ve pano (Bölüm 9) | `kanit/mongo_veri_modeli.md`, `kanit/olcumler/iot_mongo_sorgu_*`, `kanit/iot_pano_*` |
 | Kırılma (Bölüm 11) | `kanit/kirilma_noktalari.md`, `kanit/kirilma-deneyi/` |

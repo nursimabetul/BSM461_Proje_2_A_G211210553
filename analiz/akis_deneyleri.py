@@ -3,7 +3,7 @@
 """Z8 akış deneyleri (Adım 11.4–11.5) — özet, ölçüm satırları ve grafik (Kişi 2).
 
 Girdi : kanit/akis-deneyi/<W15|W30|R>_<koşu>/ (k2_akis_deneyleri.sh çıktısı)
-Çıktı : kanit/akis-deneyi/K2_ozet.json · kanit/grafikler/kisi2_watermark_deneyi.png · kanit/olcumler.csv ('akis' satırları)
+Çıktı : kanit/akis-deneyi/K2_ozet.json · kanit/grafikler/watermark_deneyi.png · kanit/olcumler.csv ('akis' satırları)
 """
 import csv, glob, json
 from pathlib import Path
@@ -92,5 +92,5 @@ fig.text(0.01, 0.915, "Aynı akış dört watermark süresiyle aynı anda sayıl
          fontsize=8.5, color=IK)
 fig.text(0.01, 0.01, "Kaynak: kanit/akis-deneyi/ (wm*_toplular.jsonl, W*_sayim.json) · doğru sayı: konudaki geçerli mesajlar", fontsize=7.5, color=IK)
 fig.subplots_adjust(left=0.08, right=0.98, top=0.83, bottom=0.15)
-fig.savefig(KOK / "kanit/grafikler/kisi2_watermark_deneyi.png")
+fig.savefig(KOK / "kanit/grafikler/watermark_deneyi.png")
 print(json.dumps(ozet, ensure_ascii=False, indent=1)[:1500])

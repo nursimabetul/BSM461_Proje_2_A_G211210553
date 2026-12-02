@@ -55,6 +55,6 @@ Kaynak: `kanit/grafikler/batch2_gece_gunduz.csv`, `batch2_saatlik.csv`.
 ## 4. Ek bulgular (Kişi 2)
 
 - **Veri kaybı yaşayan sensörler:** Numarası 17'nin katı olan 11 sensör ortalamanın %80'inden az olay gönderiyor
-  (9.852–10.111 olay, ortalama 14.994). Kaynak: `kanit/veri_sozlugu.md` §2, `kisi2_kusur_ornekleri.json`.
-- **Akış tarafı (isteğe bağlı ek grafik):** `kanit/grafikler/kisi2_k1_kafka_kesinti.png`. Kafka kesintisinde akış sorusu 2'nin
+  (9.852–10.111 olay, ortalama 14.994). Kaynak: `kanit/veri_sozlugu.md` §2, `kusur_ornekleri.json`.
+- **Akış tarafı (isteğe bağlı ek grafik):** `kanit/grafikler/k1_kafka_kesinti.png`. Kafka kesintisinde akış sorusu 2'nin
   ölçtüğü ortalama gecikme ~5 s'den 35,7 s'ye çıkıyor (K1d). Z11 ile ortak.

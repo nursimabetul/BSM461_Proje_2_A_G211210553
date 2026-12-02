@@ -3,10 +3,10 @@
 """Z11 K1 deneyi — sonuçları ölçüm tablosuna yazar ve zaman çizelgesi grafiğini çizer (Kişi 2).
 
 Girdi : kanit/kirilma-deneyi/{olaylar.log, K1a/K1b/K1c_sayim.json, K1a/K1b_zaman_kutulari.csv}
-Çıktı : kanit/grafikler/kisi2_k1_kafka_kesinti.png
+Çıktı : kanit/grafikler/k1_kafka_kesinti.png
         kanit/kirilma-deneyi/K1_ozet.json
         kanit/olcumler.csv  ('kirilma' satırları; varsa yenilenir)
-Çalıştırma: python3 analiz/kisi2_kirilma_k1.py
+Çalıştırma: python3 analiz/kirilma_k1.py
 """
 import csv, json, re
 from datetime import datetime, timedelta, timezone
@@ -171,5 +171,5 @@ fig.text(0.01, 0.01, "Kaynak: kanit/kirilma-deneyi/ (K1a/K1b sayım ve zaman kut
          fontsize=7.5, color=IK)
 fig.subplots_adjust(left=0.07, right=0.98, top=0.86, bottom=0.08)
 (KOK / "kanit/grafikler").mkdir(exist_ok=True)
-fig.savefig(KOK / "kanit/grafikler/kisi2_k1_kafka_kesinti.png")
+fig.savefig(KOK / "kanit/grafikler/k1_kafka_kesinti.png")
 print(json.dumps(ozet, ensure_ascii=False, indent=1))

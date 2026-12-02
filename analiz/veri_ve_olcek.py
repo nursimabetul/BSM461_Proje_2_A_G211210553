@@ -11,11 +11,11 @@ Yeni bir Spark/Kafka koşusu YAPMAZ. Girdileri depodaki kanıtlardan okur:
   kanit/olcumler/sensorler.csv              boyut tablosu
 
 Üretir:
-  kanit/olcumler/kisi2_olcek_hesabi.csv / .json   Z1 hesap tablosu (her satırda formül ve kaynak)
-  kanit/olcumler/kisi2_kusur_ornekleri.json       dört kusurun veriden örnekleri ve sayıları
+  kanit/olcumler/olcek_hesabi.csv / .json   Z1 hesap tablosu (her satırda formül ve kaynak)
+  kanit/olcumler/kusur_ornekleri.json       dört kusurun veriden örnekleri ve sayıları
   kanit/olcumler.csv                              'olcek' ve 'kusur' deney satırları eklenir (varsa yenilenir)
 
-Çalıştırma (depo kökünde, yalnız standart kütüphane):  python3 analiz/kisi2_veri_ve_olcek.py
+Çalıştırma (depo kökünde, yalnız standart kütüphane):  python3 analiz/veri_ve_olcek.py
 """
 import csv, json, re, statistics as st
 from collections import Counter
@@ -114,10 +114,10 @@ ekle("kit", "toplu_json", toplu_bayt / GB, "GB", "ölçülen dosya baytı", "kan
 ekle("kit", "esik_toplu_json", esik(toplu_bayt), "bant", "H1 §7", "H1 §7")
 ekle("kit", "kit_kac_saniyelik_gercek_veri", toplu_kayit / hiz, "s", f"{toplu_kayit} ÷ {hiz}", "hesap")
 
-with open(O / "kisi2_olcek_hesabi.csv", "w", encoding="utf-8", newline="") as f:
+with open(O / "olcek_hesabi.csv", "w", encoding="utf-8", newline="") as f:
     w = csv.DictWriter(f, fieldnames=list(satir[0]))
     w.writeheader(); w.writerows(satir)
-(O / "kisi2_olcek_hesabi.json").write_text(json.dumps({
+(O / "olcek_hesabi.json").write_text(json.dumps({
     "girdiler": {"grup": GRUP, "ortalama_hiz_olay_s": hiz, "tepe_kat": tepe_kat, "saklama_gun": saklama_gun,
                  "bayt_olay_toplu": bayt_olay, "bayt_olay_akis_ortalama": st.mean(akis_bayt),
                  "bayt_olay_akis_min": min(akis_bayt), "bayt_olay_akis_max": max(akis_bayt),
@@ -165,7 +165,7 @@ kusur = {
                     "ornek_null": kalite["ornekler"]["null_degerli_kayit"],
                     "kaynak": "kanit/olcumler/iot_veri_kalitesi.json"},
 }
-(O / "kisi2_kusur_ornekleri.json").write_text(json.dumps(kusur, ensure_ascii=False, indent=1, default=str), encoding="utf-8")
+(O / "kusur_ornekleri.json").write_text(json.dumps(kusur, ensure_ascii=False, indent=1, default=str), encoding="utf-8")
 
 # ── 5. Ortak ölçüm tablosuna satırlar (grubun biçimi) ────────────────────────
 yeni = []

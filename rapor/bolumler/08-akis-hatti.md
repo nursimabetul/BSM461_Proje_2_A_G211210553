@@ -3,12 +3,12 @@
 ## Ne yaptık?
 
 **Kafka konusu.** Sensör olayları `sensorler` konusuna 3 bölümle ve `sensor_id` anahtarıyla yazılıyor. Üretici `acks=all`
-ve idempotent (kitte tek broker olduğu için `acks=all` tek kopyanın onayı demek; Bölüm 6). Kişi 3 aynı üreticiyi 1, 3 ve 6
+ve idempotent (kitte tek broker olduğu için `acks=all` tek kopyanın onayı demek; Bölüm 6). Zeynep aynı üreticiyi 1, 3 ve 6
 bölümlü konularla, her bölüme bir tüketici koyarak çalıştırdı (`kanit/ham çıktı kanıtlar/partition deneyleri/`). 3 bölümde
 tüketicilerin okuduğu mesajlar 4.058 / 3.473 / 4.268 (en dolu ÷ ortalama 1,09), 6 bölümde 1.581 ile 2.369 arası (1,21).
 Tek tüketicili okumada 1, 3 ve 6 bölüm arasında hız farkı yok (11.000 mesaj, 3,4–3,8 s; `kanit/partition_deneyleri_1.png`).
 
-**Akış işi** (`is/akis_iskelet.py`, Kişi 3) Kafka'dan okuyup iki soruyu cevaplıyor: her 1 dakikalık olay zamanı penceresinde
+**Akış işi** (`is/akis_iskelet.py`, Zeynep) Kafka'dan okuyup iki soruyu cevaplıyor: her 1 dakikalık olay zamanı penceresinde
 bölgelerin ortalama sıcaklık, nem ve titreşimi; bölge başına olay hızı ve olay zamanı ile işleme zamanı arasındaki gecikme.
 Ayarlar:
 
@@ -30,12 +30,12 @@ Table: Tablo 8.1 — Watermark süresine göre sayılmayan geçerli olay. Kaynak
 | Watermark 20 dk | 1.316 (%4,48) | 2.506 (%8,53) |
 | **Watermark 30 dk** | **0 (%0)** | **0 (%0)** |
 
-![Şekil 8.1 — Watermark süresi ile kaçırılan geçerli olay oranı. Kaynak: `kanit/grafikler/kisi2_watermark_deneyi.png`](../kanit/grafikler/kisi2_watermark_deneyi.png){width=14cm}
+![Şekil 8.1 — Watermark süresi ile kaçırılan geçerli olay oranı. Kaynak: `kanit/grafikler/watermark_deneyi.png`](../kanit/grafikler/watermark_deneyi.png){width=14cm}
 
 **Yeniden başlatma deneyi.** Kafka'dan S3'e Parquet yazan bir akış işini 120. saniyede Spark kapsayıcısını zorla yeniden
 başlatarak kestik; iş aynı checkpoint ile devam etti. Sonunda S3'teki her satırın Kafka koordinatını (bölüm, ofset)
 konudakilerle eşleştirdik: Kafka'da 23.604 mesaj, S3'te 23.604 satır; kayıp 0, aynı ofsetin iki kez yazılması 0
-(`kanit/akis_deneyleri_kisi2.md` §2).
+(`kanit/akis_deneyleri.md` §2).
 
 ## Neden böyle yaptık?
 
@@ -46,7 +46,7 @@ dengesiz (1,21) ve tek tüketicide hız kazancı yok.
 
 Gerçek ölçekte 3 bölüm yetmez. Tepe giriş 480.000 olay/s, 68,9 MB/s (Bölüm 4); 3 bölümde her bölüm ve onu okuyan tek görev
 160.000 olay/s (~23 MB/s) taşımak zorunda kalır. Gereken sayı = tepe hız ÷ bir görevin bir bölümden sürdürebildiği hız.
-İkinci terimi kitte ölçemedik: Kişi 3'ün tek tüketici testinde 3,4 s'lik sürenin 3,3 s'si tüketici grubunun dengelenmesi
+İkinci terimi kitte ölçemedik: Zeynep'in tek tüketici testinde 3,4 s'lik sürenin 3,3 s'si tüketici grubunun dengelenmesi
 (rebalance), yani okuma hızı ölçülmüş sayılmaz. Bu yüzden üretim için bir sayı uydurmuyoruz. Bölüm sayısı sonradan artırılınca
 sıra bozulduğu için üretimde bu ölçüm yapılmalı ve sayı ilk günden tepeye ve büyümeye göre seçilmelidir.
 

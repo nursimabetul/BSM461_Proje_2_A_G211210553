@@ -17,12 +17,12 @@ from pyspark.sql import SparkSession, functions as F
 ap = argparse.ArgumentParser()
 ap.add_argument("--kip", choices=["akis", "dogrula"], required=True)
 ap.add_argument("--konu", default="k2_restart")
-ap.add_argument("--yol", default="s3a://islenmis/kisi2_restart")
+ap.add_argument("--yol", default="s3a://islenmis/restart")
 ap.add_argument("--rapor", default="kanit/akis-deneyi/R_dogrulama.json")
 a = ap.parse_args()
 CIKTI, CHECKPOINT = f"{a.yol}/cikti", f"{a.yol}/_checkpoint"
 
-spark = SparkSession.builder.appName(f"kisi2-restart-{a.kip}").getOrCreate()
+spark = SparkSession.builder.appName(f"restart-{a.kip}").getOrCreate()
 spark.sparkContext.setLogLevel("WARN")
 KAFKA = {"kafka.bootstrap.servers": "kafka:29092", "subscribe": a.konu, "startingOffsets": "earliest"}
 
@@ -31,7 +31,7 @@ if a.kip == "akis":
          .select("partition", "offset", F.col("value").cast("string").alias("deger"), "timestamp")
          .writeStream.format("parquet").outputMode("append")
          .option("path", CIKTI).option("checkpointLocation", CHECKPOINT)
-         .trigger(processingTime="5 seconds").queryName("kisi2_restart").start())
+         .trigger(processingTime="5 seconds").queryName("restart").start())
     print(f"restart akışı başladı: {a.konu} → {CIKTI} (checkpoint {CHECKPOINT})", flush=True)
     q.awaitTermination()
 else:

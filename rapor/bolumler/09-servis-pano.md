@@ -2,7 +2,7 @@
 
 ## Ne yaptık?
 
-**Servis deposu: MongoDB 7.0** (Kişi 1). 3 milyon ham olay MongoDB'ye kopyalanmıyor; ham, temiz ve karantina verisi
+**Servis deposu: MongoDB 7.0** (Nursima). 3 milyon ham olay MongoDB'ye kopyalanmıyor; ham, temiz ve karantina verisi
 S3/Delta'da kalıyor. MongoDB'ye yalnız hazır sonuçlar yazılıyor:
 
 - Toplu: beş sonuç koleksiyonu (model anomali oranı, model ve kurulum yılına göre sensör ortalaması, bölge × saat deseni,
@@ -30,12 +30,12 @@ Table: Tablo 9.1 — Servis sorguları ve ölçülen gecikme (3 tur × 1.000 tek
 | Tüm bölgelerin saatlik deseni | `(kosu_id, bolge, saat)` | 1,02 | 2,27 | 50 ms |
 | Gece–gündüz karşılaştırması | `(kosu_id, bolge)` | 0,41 | 1,04 | 50 ms |
 
-**Pano** (Kişi 1, `araclar/iot_pano.py`, `localhost:8050`). Python ile yazılmış, yalnız MongoDB'yi okuyan bir web sayfası.
+**Pano** (Nursima, `araclar/iot_pano.py`, `localhost:8050`). Python ile yazılmış, yalnız MongoDB'yi okuyan bir web sayfası.
 "Toplu sonuçlar" ve "Akış sonuçları" olmak üzere iki görünümü var ve açık sekmeyi 30 saniyede bir yeniden okuyor (Şekil 9.1).
 Akış görünümü pencere ve bölge seçtiriyor; sonuçları "güncellenebilir" diye işaretliyor, çünkü `update` kipinde bir pencere
 30 dk boyunca değişebilir (Bölüm 8). MongoDB okunamazsa son görüntü korunuyor ve güncel olmadığı yazılıyor.
 
-![Şekil 9.1 — Panonun toplu görünümü: 2.988.010 temiz olay, 200 sensör, 50.021 anomali; model bazında anomali oranı. Bu ekran akış görünümü eklenmeden önce alındı. Kaynak: `kanit/iot_pano_genel.png` (Kişi 1)](../kanit/iot_pano_genel.png){width=15.5cm}
+![Şekil 9.1 — Panonun toplu görünümü: 2.988.010 temiz olay, 200 sensör, 50.021 anomali; model bazında anomali oranı. Bu ekran akış görünümü eklenmeden önce alındı. Kaynak: `kanit/iot_pano_genel.png` (Nursima)](../kanit/iot_pano_genel.png){width=15.5cm}
 
 ## Neden böyle yaptık?
 

@@ -20,8 +20,8 @@ Kaynak: her haftanın Tuzak Köşesi tablosu (yönerge: "bu bölümün kaynağı
 
 ## 2. Canlı deney K1 — "Akış çalışırken Kafka durursa?" (30 Kasım 2026, MacBook Air M2, Docker 29.10.1)
 
-Düzen: `kanit/kirilma-deneyi/k1_kafka_durdur.sh` (tek komut). Sayım: `araclar/kisi2_kirilma_say.py` (konuyu baştan okur).
-Özet ve grafik: `analiz/kisi2_kirilma_k1.py` → `kanit/kirilma-deneyi/K1_ozet.json`, `kanit/grafikler/kisi2_k1_kafka_kesinti.png`.
+Düzen: `kanit/kirilma-deneyi/k1_kafka_durdur.sh` (tek komut). Sayım: `araclar/kirilma_say.py` (konuyu baştan okur).
+Özet ve grafik: `analiz/kirilma_k1.py` → `kanit/kirilma-deneyi/K1_ozet.json`, `kanit/grafikler/k1_kafka_kesinti.png`.
 Üretici: kit varsayılanı `acks=all`, idempotent. Kayıp ve çiftin temiz sayılması için geç/kirli/tekrar oranları 0.
 
 | Parça | Ne yapıldı | Sonuç (ölçülen) | Kanıt |

@@ -26,25 +26,25 @@ Toplu iş (`is/toplu_is.py`) dört adımda çalışıyor:
 **Spark UI.** Ham veriyi okuyan aşama 16 görevle çalıştı. Her görev 29,2 MiB ve yaklaşık 213.000 kayıt okudu, 2–3 s sürdü
 (`Stages-tasks.png`). Ardından gelen karıştırma aşaması 8 görevle (`spark.sql.shuffle.partitions=8`) 113,1 MiB okudu (Şekil 7.1).
 
-![Şekil 7.1 — Toplu işin Spark UI aşama listesi: 16 görevlik okuma, 8 görevlik karıştırma. Açıklama ve gönderim zamanı sütunları kırpıldı. Kaynak: `kanit/Spark UI Ekran Görüntüleri/Completed-stages.png` (Kişi 3)](../gorseller/spark_ui_asamalar.png){width=15cm}
+![Şekil 7.1 — Toplu işin Spark UI aşama listesi: 16 görevlik okuma, 8 görevlik karıştırma. Açıklama ve gönderim zamanı sütunları kırpıldı. Kaynak: `kanit/Spark UI Ekran Görüntüleri/Completed-stages.png` (Zeynep)](../gorseller/spark_ui_asamalar.png){width=15cm}
 
-**Karıştırma bölüm sayısı: 8 mi, 16 mı?** Kişi 3 iki toplu soruyu 8 ve 16 karıştırma bölümüyle üçer kez koştu. Bu ölçümün
+**Karıştırma bölüm sayısı: 8 mi, 16 mı?** Zeynep iki toplu soruyu 8 ve 16 karıştırma bölümüyle üçer kez koştu. Bu ölçümün
 ham kaydı yalnız bir ekran görüntüsüydü ve ısınma koşusu ayrı değildi. Bu yüzden deneyi kayıtlı olarak yeniden yaptık
 (`kanit/bolum-deneyi/k5_bolum_deneyi.sh`): aynı iki sorgu, her koşu yeni bir Spark oturumunda, önce bir ısınma sonra bir ölçüm;
 üç tur, sıra tur tur değişerek (8,16 · 16,8 · 8,16). Veri aynı üreticiyle ve grup koduyla MacBook Air M2'de yeniden üretildi
 (Docker'a 8 çekirdek, 7,24 GB bellek); temiz tabloda 2.987.991 kayıt var, grubun tablosundan 19 kayıt az. On iki koşunun
 hepsi aynı sonucu verdi (sonuç özeti tek).
 
-Table: Tablo 7.1 — `spark.sql.shuffle.partitions` karşılaştırması: iki toplu sorunun toplam süresi (s). Kaynak: `kanit/partition_deneyleri_2.png` (Kişi 3, yalnız ekran görüntüsü); `kanit/bolum-deneyi/K5_20261201T202415/kosular.jsonl`, `olcumler.csv` (deney=bolum).
+Table: Tablo 7.1 — `spark.sql.shuffle.partitions` karşılaştırması: iki toplu sorunun toplam süresi (s). Kaynak: `kanit/partition_deneyleri_2.png` (Zeynep, yalnız ekran görüntüsü); `kanit/bolum-deneyi/K5_20261201T202415/kosular.jsonl`, `olcumler.csv` (deney=bolum).
 
 | Ölçüm | Bölüm | Koşu 1 | Koşu 2 | Koşu 3 | En iyi | Ortanca | Görev (toplu 1 + 2) |
 |-------------------|--------|--------|--------|--------|--------|----------|------------------|
-| Kişi 3 (Windows) | 8 | 5,96 | 5,64 | 5,55 | 5,55 | 5,64 | — |
-| Kişi 3 (Windows) | 16 | 6,34 | 6,58 | 7,04 | 6,34 | 6,58 | — |
+| Zeynep (Windows) | 8 | 5,96 | 5,64 | 5,55 | 5,55 | 5,64 | — |
+| Zeynep (Windows) | 16 | 6,34 | 6,58 | 7,04 | 6,34 | 6,58 | — |
 | Kayıtlı tekrar (Mac) | 8 | 3,67 | 4,04 | 4,06 | 3,67 | 4,04 | 126 + 181 |
 | Kayıtlı tekrar (Mac) | 16 | 3,77 | 3,47 | 3,67 | 3,47 | 3,67 | 126 + 181 |
 
-İki ölçüm ters yönde çıktı: Kişi 3'te 8 bölüm ortancada 0,94 s önde, kayıtlı tekrarda 16 bölüm 0,38 s önde. Aynı ayarın
+İki ölçüm ters yönde çıktı: Zeynep'in ölçümünde 8 bölüm ortancada 0,94 s önde, kayıtlı tekrarda 16 bölüm 0,38 s önde. Aynı ayarın
 koşuları arasındaki fark da 0,4 s'ye varıyor. Görev sayısı ise iki ayarda birebir aynı (126 + 181). Yani bu veri boyutunda
 ayar planı değiştirmiyor: AQE küçük karıştırma bölümlerini zaten birleştiriyor (`AQEShuffleRead`), 8 de 16 da aynı sayıda
 göreve iniyor. Süre farkı, koşular arasındaki doğal oynamadan büyük değil.

@@ -5,7 +5,7 @@
 Olay başına bayt sayısını iki bağımsız yoldan ölçtük. Toplu dosyada 430.702.406 bayt ÷ 3.000.000 kayıt = **143,57 bayt/olay**
 (satır sonu dahil). Kafka'dan okunan 20 mesajda ortalama 142,10 bayt (satır sonu hariç). Aradaki yaklaşık 1 bayt satır sonudur.
 Sıkıştırma oranını Bölüm 5'teki ölçümden aldık (Parquet-zstd = JSON × 0,0804). Hesap ve formüller:
-`analiz/kisi2_veri_ve_olcek.py`, `kanit/olcumler/kisi2_olcek_hesabi.csv`.
+`analiz/veri_ve_olcek.py`, `kanit/olcumler/olcek_hesabi.csv`.
 
 Table: Tablo 4.1 — Zarf arkası hacim hesabı (onluk birimler: 1 GB = 10⁹ bayt). 60.000 olay/s × 143,57 bayt × 86.400 s × saklama günü.
 
@@ -17,7 +17,7 @@ Table: Tablo 4.1 — Zarf arkası hacim hesabı (onluk birimler: 1 GB = 10⁹ ba
 | Günlük, Parquet-zstd | 60 GB | 598 GB | 6,0 TB |
 | 1.095 günlük arşiv, Parquet-zstd | 65,5 TB | 655 TB | 6,6 PB |
 
-![Şekil 4.1 — Hacimlerin H1 §7 eşik tablosundaki yeri. Kaynak: `kanit/grafikler/kisi2_z1_esik.png`](../kanit/grafikler/kisi2_z1_esik.png){width=16cm}
+![Şekil 4.1 — Hacimlerin H1 §7 eşik tablosundaki yeri. Kaynak: `kanit/grafikler/z1_esik.png`](../kanit/grafikler/z1_esik.png){width=16cm}
 
 ## Neden böyle yaptık?
 

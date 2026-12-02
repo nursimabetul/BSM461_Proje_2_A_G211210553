@@ -27,7 +27,7 @@ ap.add_argument("--isinma", type=int, default=1)
 ap.add_argument("--cikti", required=True, help="JSON satırlarının ekleneceği dosya")
 a = ap.parse_args()
 
-spark = SparkSession.builder.appName(f"kisi2-bolum-{a.bolum}-tur{a.tur}").getOrCreate()
+spark = SparkSession.builder.appName(f"bolum-{a.bolum}-tur{a.tur}").getOrCreate()
 spark.sparkContext.setLogLevel("WARN")
 spark.conf.set("spark.sql.shuffle.partitions", str(a.bolum))
 sc = spark.sparkContext

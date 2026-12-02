@@ -50,7 +50,7 @@ for TUR in 1 2 3; do
   if [ $((TUR % 2)) -eq 1 ]; then SIRA="8 16"; else SIRA="16 8"; fi
   for B in $SIRA; do
     not_al "TUR $TUR bolum=$B basliyor"
-    docker compose exec -T spark spark-submit is/kisi2_bolum_deneyi.py --bolum "$B" --tur "$TUR" --isinma 1 \
+    docker compose exec -T spark spark-submit is/bolum_deneyi.py --bolum "$B" --tur "$TUR" --isinma 1 \
       --cikti "$D/kosular.jsonl" > "$D/spark_b${B}_t${TUR}.log" 2>&1 || not_al "UYARI: bolum=$B tur=$TUR hata verdi"
     grep "^SONUC" "$D/spark_b${B}_t${TUR}.log" | tee -a "$OLAY"
   done

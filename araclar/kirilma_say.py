@@ -7,7 +7,7 @@ karşılaştırılınca kayıp (N - teslim edilen) ve çift (aynı mesajın bird
 Olayların olay_zamani'nı 10 saniyelik kutulara dağıtır: kayıp varsa hangi zaman aralığında olduğu görünür.
 
 Çalıştırma (araclar kapsayıcısında):
-  docker compose exec araclar python araclar/kisi2_kirilma_say.py --konu kirilma_k1a --etiket K1a \
+  docker compose exec araclar python araclar/kirilma_say.py --konu kirilma_k1a --etiket K1a \
       --uretici-toplam 24000 --cikti kanit/kirilma-deneyi
 Çıktı: <cikti>/<etiket>_sayim.json ve <etiket>_zaman_kutulari.csv
 """
@@ -27,7 +27,7 @@ ap.add_argument("--cikti", default="kanit/kirilma-deneyi")
 ap.add_argument("--bekle", type=float, default=15.0, help="bu kadar saniye yeni mesaj gelmezse dur")
 a = ap.parse_args()
 
-c = Consumer({"bootstrap.servers": KAFKA, "group.id": f"kisi2-sayim-{a.etiket}-{int(time.time())}",
+c = Consumer({"bootstrap.servers": KAFKA, "group.id": f"sayim-{a.etiket}-{int(time.time())}",
               "auto.offset.reset": "earliest", "enable.auto.commit": False})
 meta = c.list_topics(a.konu, timeout=15)
 if a.konu not in meta.topics or meta.topics[a.konu].error is not None:

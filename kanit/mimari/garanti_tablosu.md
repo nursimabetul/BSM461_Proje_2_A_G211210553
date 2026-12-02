@@ -1,7 +1,7 @@
 # Mimari ve garanti tablosu (Adım 15 · Z0) — SON HÂL
 
 Grup **G211210553** · Şablon 3 (IoT). Derleyen: Kişi 2 (Abdurrahman Doğan). İlk taslak 20 Kasım (git geçmişinde).
-Şema: `kanit/mimari/omurga_son.svg` / `.png` (sunum, yatay) ve `omurga_son_dikey.png` (rapor). Betik: `analiz/kisi2_mimari_son.py`.
+Şema: `kanit/mimari/omurga_son.svg` / `.png` (sunum, yatay) ve `omurga_son_dikey.png` (rapor). Betik: `analiz/mimari_son.py`.
 Raporun 3. bölümü ve **sunumun ilk slaytı** bu şemadan yapılır.
 
 ## 1. Kutular — ürün ve sürüm
