@@ -63,6 +63,8 @@ docker compose -f docker-compose.yml -f compose.iot-pano.yml --profile servis --
 ```
 
 Tarayıcıda `http://localhost:8050` → "Toplu sonuçlar": temiz olay sayısı, 200 sensör, model bazında anomali oranı.
+Not: ilk iki komut `kanit/olcumler/` altına yeni `iot_mongo_toplu_*` ve `iot_mongo_aktarim_*` dosyaları yazar; deneme klonunda
+bunları commit etmeyin.
 
 **6. Akış hattı** (iki ayrı terminal)
 
@@ -71,20 +73,23 @@ docker compose exec kafka /opt/kafka/bin/kafka-topics.sh --bootstrap-server loca
 docker compose exec spark python3 -m pip install -r /kit/araclar/iot_akis_mongo_gereksinimler.txt
 ```
 
-Terminal 1 — akış işi (iki akış sorusu; sonuçları MongoDB'ye yazar). Konsolda iş başladığını görünce 2. terminale geçin:
+Terminal 1 — akış işi (iki akış sorusu; sonuçları MongoDB'ye yazar). Konsolda iş başladığını görünce (açılış logları durulunca, 20–40 sn) 2. terminale geçin; akış işi çalışmaya devam eder:
 
 ```bash
 docker compose exec spark spark-submit is/iot_akis_mongo.py
 ```
 
-Terminal 2 — üretici (100 olay/s, 5 dk):
+Terminal 2 — üretici (100 olay/s, 5 dk; önce depo klasörüne `cd` ile girin):
 
 ```bash
 docker compose exec araclar python araclar/uretici.py --grup G211210553 --sablon iot --hiz 100 --sure 300
 ```
 
 Terminal 1'de `MONGO | ... | icerik=AYNI` satırları görünür; panoda "Akış sonuçları" bir iki dakika içinde dolar.
-Sonuçlar "güncellenebilir"dir: 30 dk watermark boyunca pencereler değişebilir (rapor Bölüm 8). Akış işini Ctrl+C ile durdurun.
+Sonuçlar "güncellenebilir"dir: 30 dk watermark boyunca pencereler değişebilir (rapor Bölüm 8). Üretici bitince akış işini Ctrl+C ile durdurun.
+Zararsız iki mesaj: üreticinin başında bir kez `Coordinator load in progress: retrying` görünebilir (Kafka'ya ilk bağlantıda
+geçici bekleme; üretici kendiliğinden tekrar dener). Ctrl+C'den sonra Docker Desktop "What's next: Debug this Compose error"
+yazabilir; iş elle durdurulduğu için görünür, hata değildir ("Akis durduruluyor; checkpoint ve MongoDB sonuclari korunuyor.").
 Akış işinin yalnız konsola yazan ilk hâli: `docker compose exec spark spark-submit is/akis_iskelet.py --sablon iot`.
 
 **7. Kapatmak**
